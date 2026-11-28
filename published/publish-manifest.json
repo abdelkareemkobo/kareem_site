@@ -49,6 +49,8 @@
     "blog/posts/speech_recognition/my_dream_job_at_tarteel.md",
     "blog/posts/tools_reviews/super_productivity_app.md",
     "blog/voice/arabic_turn_detection.md",
+    "en/about.md",
+    "en/index.md",
     "index.md",
     "papers.md",
     "publish.md",
@@ -405,6 +407,16 @@
       "note": "blog/voice/arabic_turn_detection.md",
       "permalink": "/blog/voice/arabic_turn_detection",
       "section": "blog"
+    },
+    {
+      "note": "en/about.md",
+      "permalink": "/en/about",
+      "section": "page"
+    },
+    {
+      "note": "en/index.md",
+      "permalink": "/en/index",
+      "section": "page"
     },
     {
       "note": "index.md",

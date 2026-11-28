@@ -82,6 +82,16 @@ export default (() => {
         {fileData.frontmatter?.series === "embedding" && <link rel="alternate" type="application/rss+xml" title="Embedding Models & Vector Search" href={`${baseDir}/blog/posts/nlp/embedding_world/index.xml`} />}
         {language.startsWith("ar") && <link rel="preload" href={`${baseDir}/static/fonts/noto-naskh-arabic-arabic-500-normal.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />}
         <link rel="preload" href={`${baseDir}/static/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />
+        {(() => {
+          const pairs: Record<string, [string, string]> = { "index": ["/", "/en/index.html"], "en/index": ["/", "/en/index.html"], "about": ["/about.html", "/en/about.html"], "en/about": ["/about.html", "/en/about.html"] }
+          const pair = pairs[String(fileData.slug)]
+          return pair ? <>
+            <link rel="alternate" hrefLang="ar" href={url.origin + pair[0]} />
+            <link rel="alternate" hrefLang="en" href={url.origin + pair[1]} />
+            <link rel="alternate" hrefLang="x-default" href={url.origin + pair[0]} />
+          </> : null
+        })()}
+        <link rel="apple-touch-icon" href={`${baseDir}/static/icon.png`} />
         <meta name="robots" content={fileData.slug === "404" ? "noindex, follow" : "max-image-preview:large"} />
         {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}
 

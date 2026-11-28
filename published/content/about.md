@@ -54,4 +54,5 @@ socialImage: /assets/9a80a90db120ccc59edca0a4.webp
 <li><a href="https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/">LinkedIn</a></li>
 <li><a href="https://scholar.google.com/citations?user=lF1wxvcAAAAJ">Google Scholar</a></li>
 </ul>
+<p>أرحّب بالعمل على مشاريع معالجة اللغة العربية والذكاء الاصطناعي التطبيقي. أسرع طريقة للتواصل معي هي البريد الإلكتروني.</p>
 </section>

@@ -672,6 +672,30 @@
     "force": true
   },
   {
+    "old": "/en/about",
+    "current": "/en/about.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/index",
+    "current": "/en/index.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en",
+    "current": "/en/index.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/",
+    "current": "/en/index.html",
+    "redirect": true,
+    "force": true
+  },
+  {
     "old": "/index",
     "current": "/",
     "redirect": true,

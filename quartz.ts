@@ -4,6 +4,7 @@ import Navigation from "./quartz/components/KareemNavigation"
 import Listing from "./quartz/components/KareemListing"
 import Contents from "./quartz/components/KareemContents"
 import Tags, { tagLabel } from "./quartz/components/KareemTags"
+import ArticleEnd from "./quartz/components/KareemArticleEnd"
 import { QuartzComponent } from "./quartz/components/types"
 import { h, cloneElement, toChildArray } from "preact"
 import { QuartzPageTypePluginInstance } from "./quartz/plugins/types"
@@ -52,6 +53,7 @@ navigation.afterDOMLoaded = `(() => {
   });
 })();`
 const listing = Listing()
+const articleEnd = ArticleEnd()
 const contents = Contents()
 const metadataWrappers = new Map<QuartzComponent, QuartzComponent>()
 const uiWrappers = new Map<QuartzComponent, QuartzComponent>()
@@ -117,7 +119,19 @@ function adaptUI(component: QuartzComponent): QuartzComponent {
     adapted = Object.assign(((props) => {
       const footer = component(props)
       if (!footer) return null
-      return cloneElement(footer, {}, [h("p", { dir: "rtl", class: "kareem-support" }, "يمكنك دعمي بدعوة صادقة!"), ...toChildArray(footer.props.children).slice(1)])
+      const en = String(props.fileData.frontmatter?.lang ?? "ar").startsWith("en")
+      const links: [string, string][] = [[en ? "Email" : "البريد", "mailto:kareem01095134688@gmail.com"], ["LinkedIn", "https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/"], ["GitHub", "https://github.com/abdelkareemkobo"], ["Google Scholar", "https://scholar.google.com/citations?user=lF1wxvcAAAAJ"], ["RSS", "/index.xml"]]
+      return cloneElement(footer, { dir: en ? "ltr" : "rtl", class: "kareem-footer" }, [
+        h("p", { class: "footer-name" }, en ? "Abdelkareem Elkhateb — AI engineer & Arabic NLP researcher" : "عبدالكريم الخطيب — مهندس ذكاء اصطناعي وباحث في معالجة اللغة العربية"),
+        h("ul", { class: "footer-links" }, links.map(([label, href]) => h("li", null, h("a", { href }, label)))),
+        h("p", { class: "kareem-support", dir: "rtl", lang: "ar" }, "يمكنك دعمي بدعوة صادقة!"),
+      ])
+    }) as QuartzComponent, component)
+  }
+  if (component.name === "PageTitle") {
+    adapted = Object.assign(((props) => {
+      const en = String(props.fileData.frontmatter?.lang ?? "ar").startsWith("en")
+      return en ? h("h2", { class: "page-title", dir: "ltr" }, h("a", { href: "/en/index.html" }, "Abdelkareem Elkhateb")) : component(props)
     }) as QuartzComponent, component)
   }
   if (component.name === "Backlinks") {
@@ -143,12 +157,23 @@ for (const slots of [layout.defaults, ...Object.values(layout.byPageType)]) {
   slots.header = [...(slots.header ?? []), navigation]
   slots.right = slots.right?.filter(component => component.name !== "TableOfContents")
   slots.beforeBody = [...(slots.beforeBody ?? []), contents]
-  slots.afterBody = [listing, ...(slots.afterBody ?? [])]
+  slots.afterBody = [listing, articleEnd, ...(slots.afterBody ?? [])]
   slots.beforeBody = slots.beforeBody?.map(component => {
     if (component.name !== "ContentMetadata") return component
     let wrapped = metadataWrappers.get(component)
     if (!wrapped) {
-      wrapped = Object.assign(((props) => props.fileData.frontmatter?.date ? component(props) : null) as QuartzComponent, component)
+      // Own date + reading time: one digit style, with a separator between them.
+      wrapped = Object.assign(((props) => {
+        const raw = props.fileData.frontmatter?.date
+        if (!raw) return null
+        const en = String(props.fileData.frontmatter?.lang ?? "ar").startsWith("en")
+        const date = new Date(String(raw))
+        const words = String(props.fileData.text ?? "").split(/\s+/).filter(Boolean).length
+        const minutes = Math.max(1, Math.round(words / 200))
+        const dateText = isNaN(date.getTime()) ? String(raw) : date.toLocaleDateString(en ? "en-US" : "ar-EG-u-nu-latn", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+        const readText = en ? `${minutes} min read` : minutes === 1 ? "دقيقة للقراءة" : minutes === 2 ? "دقيقتان للقراءة" : `${minutes} ${minutes <= 10 ? "دقائق" : "دقيقة"} للقراءة`
+        return h("p", { class: "content-meta", dir: en ? "ltr" : "rtl" }, h("time", { dateTime: isNaN(date.getTime()) ? undefined : date.toISOString().slice(0, 10) }, dateText), h("span", { class: "meta-sep", "aria-hidden": "true" }, " · "), h("span", null, readText))
+      }) as QuartzComponent, component)
       metadataWrappers.set(component, wrapped)
     }
     return wrapped
