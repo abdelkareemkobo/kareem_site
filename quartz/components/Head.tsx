@@ -43,6 +43,8 @@ export default (() => {
       "@type": "Person", "@id": `${url.origin}/#person`,
       name: "Abdelkareem Elkhateb", alternateName: "عبدالكريم الخطيب",
       url: `${url.origin}/about.html`, image: `${url.origin}/static/kareem.webp`, jobTitle: "Arabic NLP Researcher & AI Engineer",
+      knowsAbout: ["Arabic natural language processing", "Text embeddings", "Semantic search", "Retrieval-augmented generation", "Arabic speech recognition", "On-device AI", "Machine learning"],
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Kafrelsheikh University" }, nationality: { "@type": "Country", name: "Egypt" },
       sameAs: ["https://github.com/abdelkareemkobo", "https://scholar.google.com/citations?user=lF1wxvcAAAAJ", "https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/", "https://x.com/AbdelkareemElk1"],
     }
     const section = fileData.frontmatter?.section
@@ -78,7 +80,8 @@ export default (() => {
         <link rel="alternate" type="application/rss+xml" title="مدونة عبدالكريم" href={`${baseDir}/blog/feed.xml`} />
         <link rel="alternate" type="application/rss+xml" title="ملاحظات عبدالكريم" href={`${baseDir}/til/index.xml`} />
         {fileData.frontmatter?.series === "embedding" && <link rel="alternate" type="application/rss+xml" title="Embedding Models & Vector Search" href={`${baseDir}/blog/posts/nlp/embedding_world/index.xml`} />}
-        {language.startsWith("ar") && <link rel="preload" href={`${baseDir}/static/fonts/NotoNaskhArabic-Regular.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />}
+        {language.startsWith("ar") && <link rel="preload" href={`${baseDir}/static/fonts/noto-naskh-arabic-arabic-500-normal.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />}
+        <link rel="preload" href={`${baseDir}/static/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />
         <meta name="robots" content={fileData.slug === "404" ? "noindex, follow" : "max-image-preview:large"} />
         {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}
 
@@ -87,7 +90,7 @@ export default (() => {
         <meta property="og:type" content={dated ? "article" : "website"} />
         {dated && <meta property="article:published_time" content={dated} />}
         {dated && <meta property="article:modified_time" content={modified} />}
-        <meta property="og:locale" content={String(fileData.frontmatter?.lang ?? "ar").startsWith("ar") ? "ar_SA" : "en_US"} />
+        <meta property="og:locale" content={String(fileData.frontmatter?.lang ?? "ar").startsWith("ar") ? "ar_AR" : "en_US"} />
         <meta name="twitter:creator" content="@AbdelkareemElk1" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />

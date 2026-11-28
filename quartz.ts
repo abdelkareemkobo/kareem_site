@@ -6,12 +6,6 @@ import Contents from "./quartz/components/KareemContents"
 import Tags, { tagLabel } from "./quartz/components/KareemTags"
 import { QuartzComponent } from "./quartz/components/types"
 import { h, cloneElement, toChildArray } from "preact"
-import { createHash } from "node:crypto"
-import { transform } from "lightningcss"
-import { write } from "./quartz/plugins/emitters/helpers"
-import { FullSlug } from "./quartz/util/path"
-import { BuildCtx } from "./quartz/util/ctx"
-import { StaticResources } from "./quartz/util/resources"
 import { QuartzPageTypePluginInstance } from "./quartz/plugins/types"
 
 const config = await loadQuartzConfig({ analytics: process.env.KAREEM_PRODUCTION === "1" ? { provider: "google", tagId: "G-XFPC3M9TMG" } : null })
@@ -59,26 +53,6 @@ navigation.afterDOMLoaded = `(() => {
 })();`
 const listing = Listing()
 const contents = Contents()
-// Serve the full Things port once as a fingerprinted, cacheable stylesheet.
-const theme = config.plugins.transformers.find(plugin => plugin.name === "QuartzTheme")
-if (!theme?.externalResources) throw new Error("Things theme plugin is not enabled")
-const originalThemeResources = theme.externalResources
-let themeAssets: { resources: Partial<StaticResources>; css: Buffer; slug: FullSlug } | undefined
-function getThemeAssets(ctx: BuildCtx) {
-  if (themeAssets) return themeAssets
-  const resources = originalThemeResources!(ctx) ?? {}
-  let source = (resources.css ?? []).map(resource => resource.content).join("\n")
-  // The port splits selector commas inside this special Obsidian task marker.
-  for (const mode of ["dark", "light"]) source = source.replaceAll(`data-task=", html[saved-theme="${mode}"] "]`, 'data-task=","]')
-  // The Things 1.0.1 export also has one extra closing brace at this boundary.
-  source = source.replace(/\n}\n@layer quartz-themes-base \{/, "\n@layer quartz-themes-base {")
-  // Keep the port's trailing unlayered compatibility rules below site layout fixes.
-  const css = Buffer.from(transform({ filename: "things.css", code: Buffer.from(`@layer obsidian-theme { ${source} }`), minify: true }).code)
-  const slug = `static/things-${createHash("sha256").update(css).digest("hex").slice(0, 16)}` as FullSlug
-  return themeAssets = { resources, css, slug }
-}
-theme.externalResources = ctx => { const assets = getThemeAssets(ctx); return { ...assets.resources, css: [{ content: `/${assets.slug}.css` }] } }
-config.plugins.emitters.push({ name: "KareemThingsTheme", async *emit(ctx) { const assets = getThemeAssets(ctx); yield await write({ ctx, slug: assets.slug, ext: ".css", content: assets.css }) } })
 const metadataWrappers = new Map<QuartzComponent, QuartzComponent>()
 const uiWrappers = new Map<QuartzComponent, QuartzComponent>()
 function adaptUI(component: QuartzComponent): QuartzComponent {

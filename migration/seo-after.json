@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-10-14T12:37:00.039Z",
+  "measuredAt": "2026-11-28T18:37:44.350Z",
   "method": "Static output inspection; gzip estimates, not browser timing or field Core Web Vitals.",
   "oldQuarto": {
     "pages": 68,
@@ -38,11 +38,11 @@
     "sharedAssets": {
       "search.json": {
         "bytes": 730562,
-        "gzip": 201624
+        "gzip": 202439
       },
       "index.html": {
         "bytes": 54877,
-        "gzip": 14375
+        "gzip": 14459
       }
     }
   },
@@ -55,33 +55,33 @@
     "siteNameSchema": 1,
     "articleSchema": 61,
     "missingImageDimensions": 3,
-    "images": 71,
-    "htmlBytes": 3614328,
+    "images": 135,
+    "htmlBytes": 3419081,
     "homeResources": [
-      "./index.css",
-      "./prescript.js",
-      "./postscript.js"
+      "/index.css?v=37735fb40db51021",
+      "/prescript.js?v=de369e6d3ea3b2b6",
+      "/postscript.js?v=e2782638857368a8"
     ],
     "sharedAssets": {
       "index.css": {
-        "bytes": 41766,
-        "gzip": 8784
+        "bytes": 68183,
+        "gzip": 13291
       },
       "postscript.js": {
-        "bytes": 131872,
-        "gzip": 46454
+        "bytes": 109996,
+        "gzip": 38542
       },
       "static/contentIndex.json": {
-        "bytes": 542868,
-        "gzip": 188935
+        "bytes": 541746,
+        "gzip": 188868
       },
       "static/navigationIndex.json": {
-        "bytes": 22484,
-        "gzip": 5062
+        "bytes": 22438,
+        "gzip": 5061
       },
       "index.html": {
-        "bytes": 45590,
-        "gzip": 10120
+        "bytes": 32155,
+        "gzip": 8775
       }
     }
   },

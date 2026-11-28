@@ -15,33 +15,33 @@ configuration:
     fontOrigin: local
     cdnCaching: false
     typography:
-      header: Noto Sans Arabic
-      body: Noto Naskh Arabic
+      header: Kareem UI
+      body: Kareem Naskh
       code: monospace
     colors:
       lightMode:
-        light: '#fcfaf6'
-        lightgray: '#e5e5e5'
-        gray: '#b8b8b8'
-        darkgray: '#384a43'
-        dark: '#233c36'
-        secondary: '#176b63'
-        tertiary: '#9b6d3e'
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: '#fff23688'
+        light: '#fbf8f2'
+        lightgray: '#e4ddd0'
+        gray: '#a39d92'
+        darkgray: '#1f1d1a'
+        dark: '#1f1d1a'
+        secondary: '#8a4b22'
+        tertiary: '#b06a35'
+        highlight: rgba(138, 75, 34, 0.08)
+        textHighlight: '#e9c46a66'
       darkMode:
-        light: '#15201e'
-        lightgray: '#393639'
-        gray: '#646464'
-        darkgray: '#d1d8d0'
-        dark: '#f2eee5'
-        secondary: '#8ed3bd'
-        tertiary: '#dbb783'
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: '#b3aa0288'
+        light: '#161513'
+        lightgray: '#302d28'
+        gray: '#6f6a61'
+        darkgray: '#e9e4da'
+        dark: '#e9e4da'
+        secondary: '#d9a273'
+        tertiary: '#e6b98e'
+        highlight: rgba(217, 162, 115, 0.1)
+        textHighlight: '#b3aa0255'
 plugins:
 - source: ./node_modules/@quartz-themes/core
-  enabled: true
+  enabled: false
   order: 5
   options:
     theme: things
@@ -151,7 +151,7 @@ plugins:
     position: left
     priority: 50
 - source: github:quartz-community/graph
-  enabled: true
+  enabled: false
   options:
     globalGraph:
       fontSize: 0.95

@@ -39,7 +39,7 @@ export async function optimizeOutput(output) {
     const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 24)
     for (const width of [480, 960, 1440]) {
       if (width > info.width) continue
-      const encoded = await sharp(bytes).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: 88 }).toBuffer()
+      const encoded = await sharp(bytes).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: 80, effort: 5 }).toBuffer()
       if (encoded.length >= bytes.length * 0.85) continue
       const asset = `assets/responsive/${hash}-${width}.webp`
       await fs.mkdir(path.dirname(path.join(output, asset)), { recursive: true })
