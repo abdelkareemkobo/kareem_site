@@ -45,7 +45,7 @@ export default (() => {
         <div>
           <p class="author-name">{en ? "Abdelkareem Elkhateb" : "عبدالكريم الخطيب"}</p>
           <p>{t.bio}</p>
-          <p>{t.work} <a href="mailto:kareem01095134688@gmail.com">{t.email}</a> · <a href="https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/">LinkedIn</a> · <a href={en ? "/en/about.html" : "/about.html"}>{t.about}</a></p>
+          <p>{t.work} <a href="mailto:kareem01095134688@gmail.com">{t.email}</a> · <a href="https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/">LinkedIn</a> · <a href="https://www.youtube.com/@abdelkareemai">YouTube</a> · <a href={en ? "/en/about.html" : "/about.html"}>{t.about}</a></p>
         </div>
       </aside>
     </section>

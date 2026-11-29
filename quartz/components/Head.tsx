@@ -45,7 +45,7 @@ export default (() => {
       url: `${url.origin}/about.html`, image: `${url.origin}/static/kareem.webp`, jobTitle: "Arabic NLP Researcher & AI Engineer",
       knowsAbout: ["Arabic natural language processing", "Text embeddings", "Semantic search", "Retrieval-augmented generation", "Arabic speech recognition", "On-device AI", "Machine learning"],
       alumniOf: { "@type": "CollegeOrUniversity", name: "Kafrelsheikh University" }, nationality: { "@type": "Country", name: "Egypt" },
-      sameAs: ["https://github.com/abdelkareemkobo", "https://scholar.google.com/citations?user=lF1wxvcAAAAJ", "https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/", "https://x.com/AbdelkareemElk1"],
+      sameAs: ["https://github.com/abdelkareemkobo", "https://scholar.google.com/citations?user=lF1wxvcAAAAJ", "https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/", "https://x.com/AbdelkareemElk1", "https://www.youtube.com/@abdelkareemai"],
     }
     const section = fileData.frontmatter?.section
     const hub = section === "til" ? { name: "ملاحظات", url: `${url.origin}/til/index.html` } : section === "blog" ? { name: "المدونة", url: `${url.origin}/blog/feed.html` } : undefined

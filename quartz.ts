@@ -120,7 +120,7 @@ function adaptUI(component: QuartzComponent): QuartzComponent {
       const footer = component(props)
       if (!footer) return null
       const en = String(props.fileData.frontmatter?.lang ?? "ar").startsWith("en")
-      const links: [string, string][] = [[en ? "Email" : "البريد", "mailto:kareem01095134688@gmail.com"], ["LinkedIn", "https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/"], ["GitHub", "https://github.com/abdelkareemkobo"], ["Google Scholar", "https://scholar.google.com/citations?user=lF1wxvcAAAAJ"], ["RSS", "/index.xml"]]
+      const links: [string, string][] = [[en ? "Email" : "البريد", "mailto:kareem01095134688@gmail.com"], ["LinkedIn", "https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/"], ["GitHub", "https://github.com/abdelkareemkobo"], ["Google Scholar", "https://scholar.google.com/citations?user=lF1wxvcAAAAJ"], ["YouTube", "https://www.youtube.com/@abdelkareemai"], ["RSS", "/index.xml"]]
       return cloneElement(footer, { dir: en ? "ltr" : "rtl", class: "kareem-footer" }, [
         h("p", { class: "footer-name" }, en ? "Abdelkareem Elkhateb — AI engineer & Arabic NLP researcher" : "عبدالكريم الخطيب — مهندس ذكاء اصطناعي وباحث في معالجة اللغة العربية"),
         h("ul", { class: "footer-links" }, links.map(([label, href]) => h("li", null, h("a", { href }, label)))),

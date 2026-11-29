@@ -18,7 +18,7 @@ socialImage: kareem.webp
 <h1>Abdelkareem Elkhateb</h1>
 <p>I’m an AI engineer from Egypt working on Arabic language technology: text embeddings, semantic search and speech recognition. Most of my work comes back to one question: how do we make Arabic models smaller and faster, so they run in real products and on ordinary hardware, not only in labs?</p>
 <p>Most recently I was a Generative AI Engineer at Nancy AI, and before that I built medical AI applications at GraviLog. I write here about what I build and learn, mostly in English, sometimes in Arabic.</p>
-<p class="contact"><a href="mailto:kareem01095134688@gmail.com">Email</a> · <a href="https://github.com/abdelkareemkobo">GitHub</a> · <a href="https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=lF1wxvcAAAAJ">Google Scholar</a></p>
+<p class="contact"><a href="mailto:kareem01095134688@gmail.com">Email</a> · <a href="https://github.com/abdelkareemkobo">GitHub</a> · <a href="https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=lF1wxvcAAAAJ">Google Scholar</a> · <a href="https://www.youtube.com/@abdelkareemai">YouTube</a></p>
 </section>
 
 <section class="cv">

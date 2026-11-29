@@ -20,7 +20,7 @@ cssclasses:
 <h1>عبدالكريم الخطيب</h1>
 <p>أنا مهندس ذكاء اصطناعي من مصر، أعمل على معالجة اللغة العربية: نماذج التضمين، والبحث الدلالي، والتعرّف على الكلام. يشغلني سؤال واحد تقريباً: كيف نجعل نماذج العربية أصغر وأسرع، فتعمل في منتجات حقيقية وعلى أجهزة عادية، لا في المختبرات فقط؟</p>
 <p>عملت مؤخراً مهندس ذكاء اصطناعي توليدي في Nancy AI، وقبلها على تطبيقات طبية في GraviLog. وفي هذا الموقع أكتب بالعربية عمّا أتعلّمه وأجرّبه، وأترك ملاحظات صغيرة لنفسي ولمن يهمّه الأمر.</p>
-<p class="contact"><a href="mailto:kareem01095134688@gmail.com">البريد</a> · <a href="https://github.com/abdelkareemkobo">GitHub</a> · <a href="https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=lF1wxvcAAAAJ">Google Scholar</a></p>
+<p class="contact"><a href="mailto:kareem01095134688@gmail.com">البريد</a> · <a href="https://github.com/abdelkareemkobo">GitHub</a> · <a href="https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=lF1wxvcAAAAJ">Google Scholar</a> · <a href="https://www.youtube.com/@abdelkareemai">YouTube</a></p>
 </section>
 
 <section class="cv">
