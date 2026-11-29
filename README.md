@@ -2,6 +2,14 @@
 
 The personal website has been imported into Obsidian-readable Markdown. The original `Karem Site` Quarto checkout is untouched. The Arabic NLP book and `Abdelkareem-NNs` website are outside this migration.
 
+## Where things live
+
+The website code is kept **outside** the Obsidian vault (something in the vault deletes `.ts` files, which broke the build twice). The site's own notes stay editable in Obsidian:
+
+- Code and git repository: `~/Projects/kareem_site`
+- Site notes: `content/` in this repository, shown in the vault as the symlinked folder `06 Projects/Web & Content/kareemai.com`
+- Vault location: set `KAREEM_VAULT`, or put the vault path in a `.kareem-vault` file here (git-ignored). The publisher follows symlinked folders, so notes in `content/` and anywhere else in the vault are both found.
+
 ## Write anywhere in your Obsidian vault
 
 A Markdown note can live **anywhere in this vault**. Add only this property to publish it:

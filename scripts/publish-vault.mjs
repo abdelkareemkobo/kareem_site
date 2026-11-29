@@ -13,15 +13,31 @@ const external = ref => /^(?:[a-z][a-z\d+.-]*:|#|\/\/)/i.test(ref)
 const inside = (base, file) => file === base || file.startsWith(base + path.sep)
 const posix = file => file.split(path.sep).join('/')
 
+// Walks the vault. Symlinked folders are followed (each real folder once), so the
+// site's notes can live in the website repo and appear in the vault as a link.
+// `found.contentRoot` is the vault-side path of the project's content folder.
 export async function collectFiles(directory, projectRoot) {
   const found = []
+  const seen = new Set()
+  const contentReal = await fs.realpath(path.join(projectRoot, 'content')).catch(() => null)
+  found.contentRoot = path.join(projectRoot, 'content')
   async function walk(dir) {
+    const real = await fs.realpath(dir)
+    if (seen.has(real)) return
+    seen.add(real)
+    if (contentReal && real === contentReal) found.contentRoot = dir
     for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
       if (entry.name.startsWith('.') || ignored.has(entry.name)) continue
       if (dir === projectRoot && entry.name !== 'content') continue
       const file = path.join(dir, entry.name)
-      if (entry.isDirectory()) await walk(file)
-      else if (entry.isFile()) found.push(file)
+      let isDirectory = entry.isDirectory(), isFile = entry.isFile()
+      if (entry.isSymbolicLink()) {
+        const stat = await fs.stat(file).catch(() => null)
+        if (!stat) continue
+        isDirectory = stat.isDirectory(); isFile = stat.isFile()
+      }
+      if (isDirectory) await walk(file)
+      else if (isFile) found.push(file)
     }
   }
   await walk(directory)
@@ -29,8 +45,8 @@ export async function collectFiles(directory, projectRoot) {
 }
 
 export async function publishVault({ vaultRoot, projectRoot, target, manifestPath, persist = true }) {
-  const contentRoot = path.join(projectRoot, 'content')
   const all = await collectFiles(vaultRoot, projectRoot)
+  const contentRoot = all.contentRoot
   const fileSet = new Set(all)
   const notes = []
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Nairobi', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())

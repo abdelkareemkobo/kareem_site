@@ -23,7 +23,10 @@ export async function files(dir) {
   return result
 }
 
-export const vaultRoot = path.resolve(process.env.KAREEM_VAULT ?? path.join(root, '../../../..'))
+// Vault location: KAREEM_VAULT, else the git-ignored .kareem-vault file, else the
+// old layout where this project sat four folders deep inside the vault.
+const vaultFile = (await fs.readFile(path.join(root, '.kareem-vault'), 'utf8').catch(() => '')).trim()
+export const vaultRoot = path.resolve(process.env.KAREEM_VAULT ?? (vaultFile || path.join(root, '../../../..')))
 export async function stage() {
   let isVault = false
   try { await fs.access(path.join(vaultRoot, '.obsidian')); isVault = true } catch {}
