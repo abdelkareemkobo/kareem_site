@@ -6,7 +6,7 @@ import Contents from "./quartz/components/KareemContents"
 import Tags, { tagLabel } from "./quartz/components/KareemTags"
 import ArticleEnd from "./quartz/components/KareemArticleEnd"
 import { QuartzComponent } from "./quartz/components/types"
-import { h, cloneElement, toChildArray } from "preact"
+import { h, cloneElement } from "preact"
 import { QuartzPageTypePluginInstance } from "./quartz/plugins/types"
 
 const config = await loadQuartzConfig({ analytics: process.env.KAREEM_PRODUCTION === "1" ? { provider: "google", tagId: "G-XFPC3M9TMG" } : null })
