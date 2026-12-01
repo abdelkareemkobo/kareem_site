@@ -23,14 +23,19 @@ const icons: Record<string, string> = {
   seo: `<path d="M6 40h36"/><path d="M10 34l8-8 6 5 12-14"/><path d="M30 17h6v6"/><circle cx="17" cy="15" r="7" class="accent-stroke"/><path d="M22 20l5 5" class="accent-stroke"/>`,
 }
 
-type Project = { icon: string; name: string; ar: string; en: string; read?: string; model?: string; repo?: string; paper?: string; videoTitle?: string; downloads?: (s: Stats) => number | undefined; extra?: boolean }
+type Project = { icon: string; name: string; ar: string; en: string; read?: string; model?: string; repo?: string; paper?: string; videoTitle?: string; downloads?: (s: Stats) => number | undefined; extra?: boolean; snippet?: { lang: string; code: string } }
 const projects: Project[] = [
-  { icon: "ocr", name: "QARI-OCR", ar: "قراءة النصوص العربية من الصور والمخطوطات بنماذج لغوية متعددة الوسائط.", en: "Reads Arabic text from images and manuscripts with a multimodal LLM.", paper: "https://arxiv.org/abs/2506.02295" },
-  { icon: "embed", name: "Bojji & Zarra", ar: "نماذج تضمين عربية ثابتة، صغيرة وسريعة على المعالج.", en: "Small, fast static Arabic embeddings that run on a CPU.", read: "/blog/posts/minishlab/blog_zaraah.html", model: "https://huggingface.co/NAMAA-Space/bojji", downloads: s => (s.models?.["NAMAA-Space/bojji"] ?? 0) + (s.models?.["NAMAA-Space/zarra"] ?? 0) },
-  { icon: "falcon", name: "Sakr · صقر", ar: "نموذج بحجم 50 مليون معامل لتوليد بيانات عربية على المعالج.", en: "A 50M-parameter model that generates Arabic data on a CPU.", read: "/blog/posts/nlp/embedding_world/sakr_v1.html", model: "https://huggingface.co/Abdelkareem/sakr-50m-arabic-base", downloads: s => s.models?.["Abdelkareem/sakr-50m-arabic-base"] },
-  { icon: "tools", name: "Gemma Arabic tools", ar: "ضبط Gemma 3 لاستدعاء الأدوات بالعربية دون RAG.", en: "Gemma 3 fine-tuned to call tools from Arabic requests, no RAG.", read: "/blog/posts/nlp/gemma_tool_calling.html", model: "https://huggingface.co/Abdelkareem/gemma3-ar-toolcall-best-gguf", downloads: s => (s.models?.["Abdelkareem/gemma3-ar-toolcall-best-gguf"] ?? 0) + (s.models?.["Abdelkareem/functiongemma-ar-toolcall"] ?? 0) },
-  { icon: "run", name: "HyperRun", ar: "بحث وإجابة من التوثيق التقني، مستضاف ذاتياً.", en: "Self-hosted search and answers over technical docs.", read: "/blog/posts/nlp/embedding_world/hyperrun.html", repo: "https://github.com/abdelkareemkobo/hyperrun" },
-  { icon: "seo", name: "SEO Otter", ar: "أداة مفتوحة المصدر لتدقيق SEO ببيانات Search Console.", en: "Open-source SEO auditor built on Search Console data.", repo: "https://github.com/abdelkareemkobo/seo_otter", videoTitle: "SEO Otter" },
+  { icon: "ocr", name: "QARI-OCR", ar: "قراءة النصوص العربية من الصور والمخطوطات بنماذج لغوية متعددة الوسائط.", en: "Reads Arabic text from images and manuscripts with a multimodal LLM.", paper: "https://arxiv.org/abs/2506.02295", model: "https://huggingface.co/NAMAA-Space/Qari-OCR-0.4.0-VL-4B-Instruct" },
+  { icon: "embed", name: "Bojji & Zarra", ar: "نماذج تضمين عربية ثابتة، صغيرة وسريعة على المعالج.", en: "Small, fast static Arabic embeddings that run on a CPU.", read: "/blog/posts/minishlab/blog_zaraah.html", model: "https://huggingface.co/NAMAA-Space/bojji", downloads: s => (s.models?.["NAMAA-Space/bojji"] ?? 0) + (s.models?.["NAMAA-Space/zarra"] ?? 0),
+    snippet: { lang: "python", code: `from model2vec import StaticModel\n\nmodel = StaticModel.from_pretrained("NAMAA-Space/zarra")\nvectors = model.encode(["مرحباً بالعالم"])` } },
+  { icon: "falcon", name: "Sakr · صقر", ar: "نموذج بحجم 50 مليون معامل لتوليد بيانات عربية على المعالج.", en: "A 50M-parameter model that generates Arabic data on a CPU.", read: "/blog/posts/nlp/embedding_world/sakr_v1.html", model: "https://huggingface.co/Abdelkareem/sakr-50m-arabic-base", downloads: s => s.models?.["Abdelkareem/sakr-50m-arabic-base"],
+    snippet: { lang: "python", code: `from transformers import pipeline\n\ngenerate = pipeline("text-generation", model="Abdelkareem/sakr-50m-arabic-base")\nprint(generate("الذكاء الاصطناعي", max_new_tokens=40)[0]["generated_text"])` } },
+  { icon: "tools", name: "Gemma Arabic tools", ar: "ضبط Gemma 3 لاستدعاء الأدوات بالعربية دون RAG.", en: "Gemma 3 fine-tuned to call tools from Arabic requests, no RAG.", read: "/blog/posts/nlp/gemma_tool_calling.html", model: "https://huggingface.co/Abdelkareem/gemma3-ar-toolcall-best-gguf", downloads: s => (s.models?.["Abdelkareem/gemma3-ar-toolcall-best-gguf"] ?? 0) + (s.models?.["Abdelkareem/functiongemma-ar-toolcall"] ?? 0),
+    snippet: { lang: "bash", code: `huggingface-cli download Abdelkareem/gemma3-ar-toolcall-best-gguf --local-dir gemma-ar\nllama-cli -m gemma-ar/gemma-3-1b-it.Q4_K_M.gguf \\\n  --lora gemma-ar/gemma3_ar_toolcall_lora.gguf` } },
+  { icon: "run", name: "HyperRun", ar: "بحث وإجابة من التوثيق التقني، مستضاف ذاتياً.", en: "Self-hosted search and answers over technical docs.", read: "/blog/posts/nlp/embedding_world/hyperrun.html", repo: "https://github.com/abdelkareemkobo/hyperrun",
+    snippet: { lang: "bash", code: `git clone https://github.com/abdelkareemkobo/hyperrun\ncd hyperrun && uv sync` } },
+  { icon: "seo", name: "SEO Otter", ar: "أداة مفتوحة المصدر لتدقيق SEO ببيانات Search Console.", en: "Open-source SEO auditor built on Search Console data.", repo: "https://github.com/abdelkareemkobo/seo_otter", videoTitle: "SEO Otter",
+    snippet: { lang: "bash", code: `pip install git+https://github.com/abdelkareemkobo/seo_otter\nseo-otter-audit --help` } },
   { icon: "font", name: "Arabic font search", ar: "التعرّف على خطوط الكتب العربية القديمة بالبحث بصور DINOv3.", en: "Identifies fonts in historical Arabic books with DINOv3 image search.", read: "/blog/posts/nlp/dinvo3-for-arabic-scripts.html", extra: true },
   { icon: "gpu", name: "GPUVec", ar: "مقارنة أسعار وحدات GPU السحابية لاختيار الأرخص للتدريب والتشغيل.", en: "Compares cloud GPU prices to find the cheapest for training and inference.", read: "/blog/posts/life_style/gpuvec.html", extra: true },
 ]
@@ -79,6 +84,10 @@ const projectCard = (p: Project, en: boolean, s: Stats) => {
         {downloads ? <span class="pstat">↓ {short(downloads)} {t.dl}</span> : null}
         {stars ? <span class="pstat">★ {stars} {t.stars}</span> : null}
       </div>
+      {p.snippet && <details class="try">
+        <summary>{en ? "Try it" : "جرّبه"}</summary>
+        <div class="codebox" dir="ltr"><div class="codebox-bar"><span>{p.snippet.lang}</span><button type="button" class="copy" data-copy>{en ? "Copy" : "نسخ"}</button></div><pre><code>{p.snippet.code}</code></pre></div>
+      </details>}
     </div>
   </div>
 }
@@ -158,7 +167,7 @@ const journeySection = (en: boolean) => (
 )
 
 export default (() => {
-  const Home: QuartzComponent = ({ fileData }) => {
+  const Home: QuartzComponent = ({ fileData, allFiles }) => {
     const slug = String(fileData.slug)
     const s = readStats()
     if (slug === "publish") {
@@ -210,6 +219,12 @@ export default (() => {
     return <div class="home" dir={en ? "ltr" : "rtl"}>
       <section class="hero">
         <div class="hero-text">
+          {(() => {
+            // Announcement: the newest article (English homepage: newest English article).
+            const latest = allFiles.filter(f => f.frontmatter?.publish === true && f.frontmatter?.section === "blog" && f.frontmatter?.date && (!en || String(f.frontmatter?.lang ?? "").startsWith("en")))
+              .sort((a, b) => String(b.frontmatter?.date).localeCompare(String(a.frontmatter?.date)))[0]
+            return latest ? <a class="announce" href={`/${latest.slug}.html`}><span class="announce-tag">{en ? "New" : "جديد"}</span><span class="announce-text" dir="auto">{latest.frontmatter?.title}</span><span class="announce-arrow" aria-hidden="true">{en ? "→" : "←"}</span></a> : null
+          })()}
           <img class="hero-portrait" src="/static/avatar.webp" alt="" width="56" height="64" />
           <h1>{en ? "Abdelkareem Elkhateb" : "عبدالكريم الخطيب"}</h1>
           <p class="hero-line">{t.line}</p>
@@ -240,8 +255,25 @@ export default (() => {
     </div>
   }
 
+  // One delegated handler copies any snippet with a [data-copy] button.
+  const copyScript = `(() => {
+    if (window.kareemCopyReady) return; window.kareemCopyReady = true;
+    document.addEventListener('click', async (event) => {
+      const button = event.target instanceof Element ? event.target.closest('[data-copy]') : null;
+      if (!button) return;
+      const code = button.closest('.codebox, figure, pre')?.querySelector('code');
+      if (!code) return;
+      const text = code.innerText.replace(/\\n$/, '');
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+      if (!ok) { const area = document.createElement('textarea'); area.value = text; area.style.cssText = 'position:fixed;opacity:0'; document.body.append(area); area.select(); try { ok = document.execCommand('copy'); } catch {} area.remove(); }
+      if (!ok) return;
+      const label = button.textContent; button.textContent = document.documentElement.lang.startsWith('ar') ? 'تم النسخ ✓' : 'Copied ✓'; button.classList.add('copied');
+      setTimeout(() => { button.textContent = label; button.classList.remove('copied'); }, 1600);
+    });
+  })();`
   // Types the terminal one line at a time while it is visible; static for reduced motion.
-  Home.afterDOMLoaded = `(() => {
+  Home.afterDOMLoaded = copyScript + `(() => {
     const start = () => {
       const term = document.querySelector('.term');
       if (!term || term.dataset.ready) return;

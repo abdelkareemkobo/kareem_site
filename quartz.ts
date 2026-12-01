@@ -1,8 +1,8 @@
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
 import { PageTypeDispatcher } from "./quartz/plugins/pageTypes/dispatcher"
-import Navigation from "./quartz/components/KareemNavigation"
+import Navigation, { Social } from "./quartz/components/KareemNavigation"
 import Listing from "./quartz/components/KareemListing"
-import Contents, { SideContents } from "./quartz/components/KareemContents"
+import Contents, { SideContents, RecentSide } from "./quartz/components/KareemContents"
 import Tags, { tagLabel } from "./quartz/components/KareemTags"
 import ArticleEnd from "./quartz/components/KareemArticleEnd"
 import Home from "./quartz/components/KareemHome"
@@ -23,18 +23,33 @@ for (const entry of config.plugins.pageTypes ?? []) if (entry.layout === "tag") 
   })
 }
 const navigation = Navigation()
+const social = Social()
 navigation.afterDOMLoaded = `(() => {
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  window.kareemApplyTheme = () => {
+    const mode = localStorage.getItem("theme") ?? "auto";
+    const theme = mode === "auto" ? (system.matches ? "dark" : "light") : mode;
+    document.documentElement.setAttribute("saved-theme", theme);
+    document.body.classList.remove("theme-light", "theme-dark");
+    document.body.classList.add("theme-" + theme);
+    const ar = document.documentElement.lang.startsWith("ar");
+    const names = ar ? { light: "الوضع الفاتح", dark: "الوضع الداكن", auto: "تلقائي حسب النظام" } : { light: "Light theme", dark: "Dark theme", auto: "Auto (system)" };
+    for (const button of document.querySelectorAll("button.darkmode")) { button.dataset.mode = mode; button.title = names[mode]; button.setAttribute("aria-label", names[mode]); }
+    document.dispatchEvent(new CustomEvent("themechange", { detail: { theme } }));
+  };
+  window.kareemApplyTheme();
   if (window.kareemHeaderReady) return;
   window.kareemHeaderReady = true;
+  document.addEventListener("nav", () => window.kareemApplyTheme());
+  system.addEventListener("change", () => { if (!localStorage.getItem("theme")) window.kareemApplyTheme(); });
   document.addEventListener("click", event => {
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest("button.darkmode")) {
-      const theme = document.documentElement.getAttribute("saved-theme") === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("saved-theme", theme);
-      localStorage.setItem("theme", theme);
-      document.body.classList.remove("theme-light", "theme-dark");
-      document.body.classList.add("theme-" + theme);
-      document.dispatchEvent(new CustomEvent("themechange", { detail: { theme } }));
+      // Cycle light -> dark -> auto (follow the system) -> light.
+      const mode = localStorage.getItem("theme") ?? "auto";
+      const next = mode === "light" ? "dark" : mode === "dark" ? "auto" : "light";
+      if (next === "auto") localStorage.removeItem("theme"); else localStorage.setItem("theme", next);
+      window.kareemApplyTheme();
     }
     const toggle = target?.closest(".explorer-toggle");
     const explorer = toggle?.closest(".explorer");
@@ -60,6 +75,7 @@ const home = Home()
 const backlinkTree = BacklinkTree()
 const contents = Contents()
 const sideContents = SideContents()
+const recentSide = RecentSide()
 const metadataWrappers = new Map<QuartzComponent, QuartzComponent>()
 const uiWrappers = new Map<QuartzComponent, QuartzComponent>()
 function adaptUI(component: QuartzComponent): QuartzComponent {
@@ -164,8 +180,9 @@ for (const slots of [layout.defaults, ...Object.values(layout.byPageType)]) {
   if (slots.footer) slots.footer = adaptUI(slots.footer)
   for (const position of ["left", "right", "beforeBody", "afterBody", "header"] as const) slots[position] = slots[position]?.map(adaptUI)
   slots.header = [...(slots.header ?? []), navigation]
+  if (slots.left?.length) slots.left = [slots.left[0], social, ...slots.left.slice(1)]
   slots.right = slots.right?.filter(component => component.name !== "TableOfContents")
-  slots.right = [sideContents, ...(slots.right ?? []).filter(component => component.name !== "Backlinks")]
+  slots.right = [sideContents, recentSide, ...(slots.right ?? []).filter(component => component.name !== "Backlinks")]
   slots.beforeBody = [...(slots.beforeBody ?? []), contents, home]
   slots.afterBody = [listing, articleEnd, backlinkTree, ...(slots.afterBody ?? [])]
   slots.beforeBody = slots.beforeBody?.map(component => {

@@ -22,7 +22,7 @@ export const SideContents = (() => {
   const Side: QuartzComponent = ({ fileData }) => {
     if (!hasToc(fileData)) return null
     const en = String(fileData.frontmatter?.lang ?? "ar").startsWith("en")
-    return <nav class="toc-side" dir={en ? "ltr" : "rtl"} aria-label={label(fileData)}>
+    return <nav class="toc-side side-col" dir={en ? "ltr" : "rtl"} aria-label={label(fileData)}>
       <p class="toc-side-title">{label(fileData)}</p>
       {entries(fileData)}
     </nav>
@@ -46,4 +46,23 @@ export const SideContents = (() => {
     setup();
   })();`
   return Side
+}) satisfies QuartzComponentConstructor
+
+// "Recent posts" under the side contents on wide screens (docs-style navigation between posts).
+export const RecentSide = (() => {
+  const Recent: QuartzComponent = ({ fileData, allFiles }) => {
+    if (!["blog", "til"].includes(String(fileData.frontmatter?.section)) || fileData.frontmatter?.listing) return null
+    const en = String(fileData.frontmatter?.lang ?? "ar").startsWith("en")
+    const recent = allFiles
+      .filter(f => f.slug !== fileData.slug && f.frontmatter?.publish === true && !f.frontmatter?.listing && f.frontmatter?.section === "blog" && f.frontmatter?.date)
+      .sort((a, b) => String(b.frontmatter?.date).localeCompare(String(a.frontmatter?.date)))
+      .slice(0, 6)
+    if (!recent.length) return null
+    return <nav class="recent-side side-col" dir={en ? "ltr" : "rtl"} aria-label={en ? "Recent posts" : "أحدث المقالات"}>
+      <p class="toc-side-title">{en ? "Recent posts" : "أحدث المقالات"}</p>
+      <ol>{recent.map(f => <li><a href={`/${f.slug}.html`} dir={String(f.frontmatter?.lang ?? "ar").startsWith("en") ? "ltr" : "rtl"}>{f.frontmatter?.title}</a></li>)}</ol>
+      <a class="recent-all" href={en ? "/blog/feed.html#en" : "/blog/feed.html"}>{en ? "All posts →" : "كل المقالات ←"}</a>
+    </nav>
+  }
+  return Recent
 }) satisfies QuartzComponentConstructor

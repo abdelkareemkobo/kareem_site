@@ -551,12 +551,12 @@ html[lang^="ar"] .kareem-contents summary { font-family: "Kareem UI", system-ui,
 /* Side contents: hidden on narrow screens. */
 .toc-side { display: none; }
 @media (min-width: 1180px) {
-  .page:has(.toc-side) { max-width: 1120px; }
-  .page:has(.toc-side) > #quartz-body { display: grid; grid-template-columns: minmax(0, 1fr) 230px; grid-template-areas: "left left" "center right" "footer footer"; column-gap: 64px; }
-  .page:has(.toc-side) > #quartz-body > .center { max-width: 720px; }
-  .page:has(.toc-side) > #quartz-body > .sidebar.right { grid-area: right; display: block; position: sticky; top: 24px; align-self: start; max-height: calc(100dvh - 48px); overflow-y: auto; padding: 36px 0 24px; border: 0; }
-  .page:has(.toc-side) .sidebar.right > :not(.toc-side) { display: none; }
-  .page:has(.toc-side) .kareem-contents { display: none; }
+  .page:has(.side-col) { max-width: 1120px; }
+  .page:has(.side-col) > #quartz-body { display: grid; grid-template-columns: minmax(0, 1fr) 230px; grid-template-areas: "left left" "center right" "footer footer"; column-gap: 64px; }
+  .page:has(.side-col) > #quartz-body > .center { max-width: 720px; }
+  .page:has(.side-col) > #quartz-body > .sidebar.right { grid-area: right; display: block; position: sticky; top: 24px; align-self: start; max-height: calc(100dvh - 48px); overflow-y: auto; padding: 36px 0 24px; border: 0; }
+  .page:has(.side-col) .sidebar.right > :not(.side-col) { display: none; }
+  .page:has(.side-col) .kareem-contents { display: none; }
   .toc-side { display: block; font-family: "Kareem UI", system-ui, sans-serif; }
   .toc-side-title { margin: 0 0 10px; font: 600 .72rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ed-ink); }
   .toc-side[dir="rtl"] .toc-side-title { font: 700 .85rem/1.6 "Kareem UI", system-ui, sans-serif; text-transform: none; letter-spacing: 0; }
@@ -846,3 +846,83 @@ html[lang^="ar"] .kareem-listing .listing-head h2 { font: 700 .95rem/1.6 "Kareem
 .lang-filter { box-shadow: 4px 4px 0 var(--card-shadow); background: var(--card-bg); border-radius: 0; }
 #quartz-body .note-year-label { color: var(--rust); font-family: var(--mono); }
 @media (max-width: 480px) { .research-stats li:last-child { flex-basis: 100%; } .research-stats li:last-child b { font-size: 1.05rem; } }
+
+/* ───────────── Docs-style additions (2026-12) ───────────── */
+/* 1 · "Try it" snippets on project cards. */
+.home .try { margin-top: 12px; }
+.home .try > summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; color: var(--ed-accent); font: 500 .8rem var(--mono); }
+.home .try > summary::-webkit-details-marker { display: none; }
+.home .try > summary::before { content: "›"; display: inline-block; transition: transform .15s; }
+.home[dir="rtl"] .try > summary::before { content: "‹"; }
+.home .try[open] > summary::before { transform: rotate(90deg); }
+.codebox { margin-top: 10px; border: 1px solid var(--card-line); background: var(--ed-paper); text-align: left; }
+.codebox-bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 4px 12px; border-bottom: 1px solid var(--card-line); color: var(--ed-muted); font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+.codebox pre { margin: 0; padding: 10px 12px; overflow-x: auto; background: none; border: 0; }
+.codebox code { font: 400 .76rem/1.7 var(--mono); color: var(--ed-ink); white-space: pre; background: none; padding: 0; }
+.copy { min-height: 26px; padding: 0 10px; border: 1px solid var(--card-line); background: var(--card-bg); color: var(--ed-ink); font: 500 .72rem "Kareem UI", system-ui, sans-serif; cursor: pointer; box-shadow: 2px 2px 0 var(--card-shadow); text-transform: none; letter-spacing: 0; }
+.copy:hover { border-color: var(--ed-accent); }
+.copy.copied { color: var(--ed-accent); }
+
+/* 2 · Article code blocks: language bar + always-visible copy button. */
+#quartz-body article figure[data-rehype-pretty-code-figure] { position: relative; }
+#quartz-body article figure[data-rehype-pretty-code-figure] > pre { position: relative; padding-top: 46px !important; }
+#quartz-body article figure[data-rehype-pretty-code-figure] > pre::before { content: attr(data-language); position: absolute; top: 0; left: 0; right: 0; height: 34px; padding: 0 14px; display: flex; align-items: center; border-bottom: 1px solid var(--ed-line); color: var(--ed-muted); font: 500 .7rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+#quartz-body article pre > .clipboard-button { opacity: 1 !important; top: 4px !important; right: 6px !important; margin: 0 !important; padding: 4px 6px !important; border: 1px solid var(--card-line) !important; border-radius: 0 !important; background: var(--card-bg) !important; box-shadow: 2px 2px 0 var(--card-shadow); z-index: 1; }
+#quartz-body article pre > .clipboard-button > svg { fill: var(--ed-muted); filter: none; width: 14px; height: 14px; }
+#quartz-body article pre > .clipboard-button:hover { border-color: var(--ed-accent); }
+#quartz-body article pre > .clipboard-button:hover > svg { fill: var(--ed-accent); }
+
+/* 3 · Recent posts under "On this page". */
+.recent-side { display: none; }
+@media (min-width: 1180px) {
+  .recent-side { display: block; margin-top: 32px; font-family: "Kareem UI", system-ui, sans-serif; }
+  .recent-side ol { list-style: none; margin: 0; padding: 0; border-inline-start: 1px solid var(--ed-line); }
+  .recent-side li { margin: 0; }
+  .recent-side ol a { display: block; padding: 5px 0; padding-inline: 14px 0; color: var(--ed-muted); font-size: .82rem; line-height: 1.55; text-decoration: none; unicode-bidi: plaintext; }
+  .recent-side ol a:hover { color: var(--ed-ink); }
+  .recent-side .recent-all { display: inline-block; margin-top: 10px; padding-inline-start: 14px; color: var(--ed-accent); font: 500 .78rem var(--mono); text-decoration: none; }
+  .recent-side[dir="rtl"] .toc-side-title { font: 700 .85rem/1.6 "Kareem UI", system-ui, sans-serif; text-transform: none; letter-spacing: 0; }
+}
+
+/* 4 · Header: profile icons and the Ctrl K hint. */
+.page > #quartz-body > .sidebar.left { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+.header-social { display: flex; align-items: center; gap: 6px; }
+.header-social a { width: 36px; height: 36px; display: grid; place-items: center; color: var(--ed-header-ink); border: 1px solid color-mix(in srgb, var(--ed-header-ink) 30%, transparent); background: color-mix(in srgb, var(--ed-header-ink) 8%, transparent); transition: border-color .15s; }
+.header-social a:hover { border-color: var(--ed-header-ink); }
+.header-social svg { margin: 0; }
+#quartz-body .sidebar.left .search-button::after { content: "Ctrl K"; margin-inline-start: auto; padding: 1px 5px; border: 1px solid color-mix(in srgb, var(--ed-header-ink) 35%, transparent); color: var(--ed-header-ink); opacity: .75; font: 500 .66rem/1.5 var(--mono); }
+#quartz-body .sidebar.left .search-button { min-width: 170px; gap: 8px; }
+@media (max-width: 720px) {
+  .header-social { display: none; }
+  .page > #quartz-body > .sidebar.left { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+  #quartz-body .sidebar.left .search-button { min-width: 36px; }
+  #quartz-body .sidebar.left .search-button::after { display: none; }
+}
+
+/* 5 · Grid texture on the hero band. */
+.home .hero { position: relative; isolation: isolate; }
+.home .hero::before { content: ""; position: absolute; inset: 0 -100vmax; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(color-mix(in srgb, var(--band-ink) 11%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--band-ink) 11%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.25)); mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.25)); }
+
+/* 6 · Announcement strip. */
+.home .announce { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; margin: 0 0 22px; padding-block: 6px; padding-inline: 6px 12px; background: var(--band-soft); border: 1px solid var(--band-line); box-shadow: 4px 4px 0 var(--band-shadow); color: var(--band-ink); text-decoration: none; font: 400 .88rem/1.5 "Kareem UI", system-ui, sans-serif; position: relative; z-index: 1; }
+.home .announce-tag { flex: none; padding: 1px 8px; background: var(--rust); color: #f6f3ea; font: 500 .7rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+.home .announce-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: plaintext; }
+.home .announce:hover { background: color-mix(in srgb, var(--band-soft) 80%, var(--band-ink)); }
+
+/* 7 · Docs-style callouts (> [!note], [!tip], [!warning], [!danger]…). */
+#quartz-body article .callout { --c: var(--ed-accent); margin: 1.6em 0; padding: 12px 16px 14px; border: 1px solid color-mix(in srgb, var(--c) 35%, var(--ed-line)); border-inline-start: 4px solid var(--c); border-radius: 0; background: color-mix(in srgb, var(--c) 7%, var(--ed-paper)); box-shadow: none; }
+#quartz-body article .callout[data-callout="tip"], #quartz-body article .callout[data-callout="success"], #quartz-body article .callout[data-callout="hint"] { --c: #3f7d4e; }
+#quartz-body article .callout[data-callout="warning"], #quartz-body article .callout[data-callout="caution"], #quartz-body article .callout[data-callout="attention"] { --c: #b7791f; }
+#quartz-body article .callout[data-callout="danger"], #quartz-body article .callout[data-callout="error"], #quartz-body article .callout[data-callout="bug"] { --c: #b3412e; }
+#quartz-body article .callout[data-callout="info"], #quartz-body article .callout[data-callout="question"], #quartz-body article .callout[data-callout="abstract"] { --c: #2f6f9f; }
+#quartz-body article .callout-title { display: flex; align-items: center; gap: 8px; color: var(--c); font: 600 .78rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+html[lang^="ar"] #quartz-body article .callout-title { font: 700 .92rem/1.6 "Kareem UI", system-ui, sans-serif; text-transform: none; letter-spacing: 0; }
+#quartz-body article .callout-title .callout-icon { background-color: var(--c); }
+#quartz-body article .callout-content { color: var(--ed-text); }
+#quartz-body article .callout-content > :first-child { margin-top: 6px; }
+
+/* 8 · Theme button: a small "A" badge in auto mode. */
+#quartz-body button.darkmode { position: relative; }
+#quartz-body button.darkmode[data-mode="auto"]::after { content: "A"; position: absolute; right: 2px; bottom: 1px; font: 600 .55rem/1 var(--mono); color: var(--ed-header-ink); }
