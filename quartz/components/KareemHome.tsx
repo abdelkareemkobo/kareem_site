@@ -17,10 +17,13 @@ const icons: Record<string, string> = {
   falcon: `<path d="M8 30c4-12 14-20 26-20 4 0 6 2 6 5 0 2-2 3-4 3l4 4c-3 2-7 2-10 0"/><path d="M8 30c6 2 12 2 18-2"/><path d="M14 38c6 0 12-2 16-6"/><circle cx="31" cy="16" r="1.6" class="accent-fill"/><path d="M36 18l4 4" class="accent-stroke"/>`,
   tools: `<path d="M8 10h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H20l-8 7v-7H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path d="M33 31l8 8" class="accent-stroke"/><circle cx="31" cy="29" r="4" class="accent-stroke"/><path d="M12 18h14M12 23h9"/>`,
   run: `<path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8"/><path d="M26 16l-7 11h7l-4 10 10-13h-7l4-8z" class="accent-stroke"/>`,
+  font: `<path d="M6 8h14a4 4 0 0 1 4 4v28a3 3 0 0 0-3-3H6z"/><path d="M42 8H28a4 4 0 0 0-4 4v28a3 3 0 0 1 3-3h15z"/><path d="M10 20c2-3 6-3 7 0s-3 6-7 6" class="accent-stroke"/><path d="M29 17h8M29 22h8M29 27h5"/>`,
+  gpu: `<rect x="10" y="10" width="28" height="28"/><rect x="17" y="17" width="14" height="14" class="accent-stroke"/><path d="M16 4v6M24 4v6M32 4v6M16 38v6M24 38v6M32 38v6M4 16h6M4 24h6M4 32h6M38 16h6M38 24h6M38 32h6"/>`,
+  pen: `<path d="M30 8l10 10-20 20H10V28z"/><path d="M26 12l10 10" class="accent-stroke"/><path d="M8 42h32"/>`,
   seo: `<path d="M6 40h36"/><path d="M10 34l8-8 6 5 12-14"/><path d="M30 17h6v6"/><circle cx="17" cy="15" r="7" class="accent-stroke"/><path d="M22 20l5 5" class="accent-stroke"/>`,
 }
 
-type Project = { icon: string; name: string; ar: string; en: string; read?: string; model?: string; repo?: string; paper?: string; videoTitle?: string; downloads?: (s: Stats) => number | undefined }
+type Project = { icon: string; name: string; ar: string; en: string; read?: string; model?: string; repo?: string; paper?: string; videoTitle?: string; downloads?: (s: Stats) => number | undefined; extra?: boolean }
 const projects: Project[] = [
   { icon: "ocr", name: "QARI-OCR", ar: "قراءة النصوص العربية من الصور والمخطوطات بنماذج لغوية متعددة الوسائط.", en: "Reads Arabic text from images and manuscripts with a multimodal LLM.", paper: "https://arxiv.org/abs/2506.02295" },
   { icon: "embed", name: "Bojji & Zarra", ar: "نماذج تضمين عربية ثابتة، صغيرة وسريعة على المعالج.", en: "Small, fast static Arabic embeddings that run on a CPU.", read: "/blog/posts/minishlab/blog_zaraah.html", model: "https://huggingface.co/NAMAA-Space/bojji", downloads: s => (s.models?.["NAMAA-Space/bojji"] ?? 0) + (s.models?.["NAMAA-Space/zarra"] ?? 0) },
@@ -28,7 +31,57 @@ const projects: Project[] = [
   { icon: "tools", name: "Gemma Arabic tools", ar: "ضبط Gemma 3 لاستدعاء الأدوات بالعربية دون RAG.", en: "Gemma 3 fine-tuned to call tools from Arabic requests, no RAG.", read: "/blog/posts/nlp/gemma_tool_calling.html", model: "https://huggingface.co/Abdelkareem/gemma3-ar-toolcall-best-gguf", downloads: s => (s.models?.["Abdelkareem/gemma3-ar-toolcall-best-gguf"] ?? 0) + (s.models?.["Abdelkareem/functiongemma-ar-toolcall"] ?? 0) },
   { icon: "run", name: "HyperRun", ar: "بحث وإجابة من التوثيق التقني، مستضاف ذاتياً.", en: "Self-hosted search and answers over technical docs.", read: "/blog/posts/nlp/embedding_world/hyperrun.html", repo: "https://github.com/abdelkareemkobo/hyperrun" },
   { icon: "seo", name: "SEO Otter", ar: "أداة مفتوحة المصدر لتدقيق SEO ببيانات Search Console.", en: "Open-source SEO auditor built on Search Console data.", repo: "https://github.com/abdelkareemkobo/seo_otter", videoTitle: "SEO Otter" },
+  { icon: "font", name: "Arabic font search", ar: "التعرّف على خطوط الكتب العربية القديمة بالبحث بصور DINOv3.", en: "Identifies fonts in historical Arabic books with DINOv3 image search.", read: "/blog/posts/nlp/dinvo3-for-arabic-scripts.html", extra: true },
+  { icon: "gpu", name: "GPUVec", ar: "مقارنة أسعار وحدات GPU السحابية لاختيار الأرخص للتدريب والتشغيل.", en: "Compares cloud GPU prices to find the cheapest for training and inference.", read: "/blog/posts/life_style/gpuvec.html", extra: true },
 ]
+type Paper = { title: string; year: number; venue: string; cites?: number; link: string; site: string }
+const research: { icon: string; ar: string; en: string; papers: Paper[] }[] = [
+  { icon: "ocr", ar: "تقنيات اللغة العربية", en: "Arabic language technology", papers: [
+    { title: "QARI-OCR: High-Fidelity Arabic Text Recognition through Multimodal LLM Adaptation", year: 2025, venue: "arXiv", cites: 11, link: "https://arxiv.org/abs/2506.02295", site: "arXiv" },
+  ] },
+  { icon: "pulse", ar: "الذكاء الاصطناعي الطبي", en: "Medical AI", papers: [
+    { title: "Explainable AI for Alzheimer’s Detection via Particle Swarm Optimization", year: 2023, venue: "IEEE Access", cites: 65, link: "https://www.researchgate.net/publication/375102394", site: "ResearchGate" },
+    { title: "Explainable Self-Supervised Learning for Medical Image Diagnosis Based on DINO V2", year: 2025, venue: "Scientific Reports", cites: 8, link: "https://www.nature.com/articles/s41598-025-15604-6", site: "Nature" },
+    { title: "Leverage DINOv2 on Parasitic Egg Detection", year: 2025, venue: "Springer ISBC", link: "https://link.springer.com/chapter/10.1007/978-3-031-87721-4_16", site: "Springer" },
+    { title: "Optimizing Medical Image Classification with Advanced Segmentation", year: 2024, venue: "ICFTAC", link: "https://www.researchgate.net/publication/390783955", site: "ResearchGate" },
+    { title: "AI-Powered ICare: Infant Cry Analysis and Speech Therapy", year: 2024, venue: "Egyptian Journal of AI", cites: 1, link: "https://www.researchgate.net/publication/384044186", site: "ResearchGate" },
+  ] },
+  { icon: "community", ar: "التعلّم الاتحادي ونماذج اللغة", en: "Federated learning & LLMs", papers: [
+    { title: "Flowertune: A Cross-Domain Benchmark for Federated Fine-Tuning of LLMs", year: 2026, venue: "NeurIPS 2026", cites: 11, link: "https://arxiv.org/abs/2506.02961", site: "arXiv" },
+  ] },
+]
+const allPapers = research.flatMap(g => g.papers)
+const drafts = [
+  { ar: "دليل معالجة اللغة العربية", en: "The Arabic NLP Handbook", arNote: "بناء أنظمة حديثة للعربية، من التحليل الصرفي إلى ضبط نماذج اللغة.", enNote: "Building modern Arabic systems, from morphology to fine-tuning LLMs." },
+  { ar: "المحوّلات الفعّالة", en: "Efficient Transformers", arNote: "التقطير والتكميم والتقليم لتشغيل النماذج على أجهزة محدودة.", enNote: "Distillation, quantisation and pruning for limited hardware." },
+  { ar: "الذكاء الاصطناعي في الإنتاج", en: "Production AI", arNote: "تشغيل النماذج وإدارتها ومراقبتها في أنظمة حقيقية.", enNote: "Serving, managing and monitoring models in real systems." },
+]
+const labels = (en: boolean) => en
+  ? { line: "AI engineer and Arabic NLP researcher. I build small, fast Arabic models that run on ordinary hardware.", projects: "Projects", writing: "Writing", contact: "Contact", downloads: "downloads of my models & datasets", papers: "research papers", models: "open models", projectsTitle: "Projects", read: "Read", model: "Model", code: "Code", paper: "Paper", video: "Video", dl: "downloads", stars: "stars", writingHref: "/blog/feed.html#en", allProjects: "All projects", drafts: "Writing in progress", draft: "In progress" }
+  : { line: "مهندس ذكاء اصطناعي وباحث في معالجة اللغة العربية. أبني نماذج عربية صغيرة وسريعة تعمل على أجهزة عادية.", projects: "المشاريع", writing: "المقالات", contact: "تواصل معي", downloads: "تنزيل لنماذجي وبياناتي", papers: "أوراق بحثية", models: "نموذجاً مفتوحاً", projectsTitle: "المشاريع", read: "اقرأ", model: "النموذج", code: "الكود", paper: "الورقة", video: "فيديو", dl: "تنزيل", stars: "نجمة", writingHref: "/blog/feed.html", allProjects: "كل المشاريع", drafts: "قيد الكتابة", draft: "قيد الكتابة" }
+
+const projectCard = (p: Project, en: boolean, s: Stats) => {
+  const t = labels(en)
+  const downloads = p.downloads?.(s)
+  const stars = p.repo ? s.repos?.[p.repo.split("/").pop()!] : undefined
+  const video = p.videoTitle ? s.videos?.find(v => v.title.startsWith(p.videoTitle!)) : undefined
+  return <div class="pcard">
+    <div class="pcard-icon">{svg(icons[p.icon])}</div>
+    <div class="pcard-body">
+      <h3>{p.name}</h3>
+      <p>{en ? p.en : p.ar}</p>
+      <div class="pcard-links">
+        {p.read && <a class="chip chip-solid" href={p.read}>{t.read}</a>}
+        {p.paper && <a class="chip chip-solid" href={p.paper}>{t.paper}</a>}
+        {p.model && <a class="chip" href={p.model}>{t.model}</a>}
+        {p.repo && <a class="chip" href={p.repo}>{t.code}</a>}
+        {video && <a class="chip" href={`https://www.youtube.com/watch?v=${video.id}`}>{t.video}</a>}
+        {downloads ? <span class="pstat">↓ {short(downloads)} {t.dl}</span> : null}
+        {stars ? <span class="pstat">★ {stars} {t.stars}</span> : null}
+      </div>
+    </div>
+  </div>
+}
 
 const terminal = [
   ["qari-ocr read manuscript.png", "→ Arabic text from a manuscript image · arXiv 2025"],
@@ -68,17 +121,92 @@ const journey: Stop[] = [
     notes: { ar: ["نماذج لتوليد الفن واستنساخ الصوت.", "تحسين أداء خدمات عقارية ويوتيوب."], en: ["Generative art models and voice cloning.", "Faster backends for real-estate and YouTube services."] } },
   { icon: "spark", when: { ar: "يوليو – أكتوبر 2026", en: "Jul – Oct 2026" }, role: { ar: "مهندس ذكاء اصطناعي توليدي", en: "Generative AI Engineer" }, org: "Nancy AI", where: { ar: "عن بُعد · دوام كامل", en: "Remote · Full-time" },
     notes: { ar: ["بناء منتجات بالذكاء الاصطناعي التوليدي."], en: ["Building generative AI products."] } },
+  { icon: "cap", when: { ar: "الآن", en: "Now" }, role: { ar: "ماجستير (قيد الدراسة)", en: "Master’s (in progress)" }, org: "Efficient transformers for Arabic NLP", where: { ar: "بحث", en: "Research" },
+    notes: { ar: ["تحسين كفاءة المحوّلات لمعالجة اللغة العربية."], en: ["Making transformers more efficient for Arabic NLP."] } },
 ]
+
+const journeySection = (en: boolean) => (
+      <section class="journey" id="journey">
+      <h2 class="home-label">{en ? "Experience" : "الخبرات"}</h2>
+      <ol class="journey-road">
+        {journey.map((stop, i) => <li class="stop reveal" style={`--i:${i}`}>
+          <div class="stop-node">{svg(stopIcons[stop.icon])}</div>
+          <details class="stop-card" open={!!stop.metrics || i === journey.length - 1}>
+            <summary>
+              <span class="stop-when">{en ? stop.when.en : stop.when.ar}</span>
+              <span class="stop-role">{en ? stop.role.en : stop.role.ar}</span>
+              <span class="stop-org">{stop.org} · {en ? stop.where.en : stop.where.ar}</span>
+            </summary>
+            <ul class="stop-notes">{(en ? stop.notes.en : stop.notes.ar).map(n => <li>{n}</li>)}</ul>
+            {stop.metrics && <div class="stop-metrics">{stop.metrics.map(m => <div class="metric">
+              <b dir="ltr"><span data-from={m.from}>{m.from}</span>{m.unit} → <span data-count-to={m.to} data-from={m.from}>{m.to}</span>{m.unit}</b>
+              <small>{en ? m.label.en : m.label.ar}</small>
+            </div>)}</div>}
+          </details>
+        </li>)}
+        <li class="stop stop-next reveal" style={`--i:${journey.length}`}>
+          <div class="stop-node">{svg(stopIcons.flag)}</div>
+          <div class="stop-card stop-cta">
+            <span class="stop-when">{en ? "Next" : "التالي"}</span>
+            <span class="stop-role">{en ? "Your Arabic NLP or applied AI project?" : "مشروعك القادم في NLP العربية أو الذكاء الاصطناعي التطبيقي؟"}</span>
+            <a class="btn-mini" href="mailto:kareem01095134688@gmail.com">{en ? "Get in touch" : "تواصل معي"}</a>
+          </div>
+        </li>
+      </ol>
+      <p class="journey-more"><a href={en ? "/en/about.html" : "/about.html"}>{en ? "Full CV" : "السيرة الكاملة"}</a></p>
+    </section>
+)
 
 export default (() => {
   const Home: QuartzComponent = ({ fileData }) => {
     const slug = String(fileData.slug)
+    const s = readStats()
+    if (slug === "publish") {
+      const en = String(fileData.frontmatter?.lang ?? "ar").startsWith("en")
+      const t = labels(en)
+      return <div class="home projects-page" dir={en ? "ltr" : "rtl"}>
+        <p class="projects-intro">{en ? "Things I built or helped build, with links to the write-ups. Most are open source." : "مشاريع بنيتها أو شاركت في بنائها، ومعها روابط لما كتبته عنها. أغلبها مفتوح المصدر."}</p>
+        <div class="projects-grid">{projects.map(p => projectCard(p, en, s))}</div>
+        <h2 class="home-label">{t.drafts}</h2>
+        <div class="projects-grid">{drafts.map(d => <div class="pcard pcard-draft">
+          <div class="pcard-icon">{svg(icons.pen)}</div>
+          <div class="pcard-body"><h3>{en ? d.en : d.ar}</h3><p>{en ? d.enNote : d.arNote}</p><span class="pstat">{t.draft}</span></div>
+        </div>)}</div>
+      </div>
+    }
+    if (slug === "about" || slug === "en/about") {
+      const en = slug === "en/about"
+      return <div class="home about-page" dir={en ? "ltr" : "rtl"}>
+        <p class="projects-intro">{en ? "I build smaller, faster Arabic models and AI systems that are used in real products. My interests are text embeddings, semantic search, on-device AI and Arabic speech recognition." : "أعمل على بناء نماذج عربية أصغر وأسرع، وأنظمة ذكاء اصطناعي تُستخدم في منتجات حقيقية. تدور اهتماماتي حول نماذج التضمين، والبحث الدلالي، وتشغيل النماذج على الأجهزة، والتعرّف على الكلام العربي."}</p>
+        {journeySection(en)}
+      </div>
+    }
+    if (slug === "papers") {
+      const en = String(fileData.frontmatter?.lang ?? "ar").startsWith("en")
+      const cites = allPapers.reduce((a, p) => a + (p.cites ?? 0), 0)
+      return <div class="home research-page" dir={en ? "ltr" : "rtl"}>
+        <p class="projects-intro">{en ? "Research on Arabic text recognition, explainable medical AI, federated fine-tuning and efficient NLP, bridging research and real use for under-served languages and fields." : "أبحاث في التعرّف على النصوص العربية، والذكاء الاصطناعي الطبي القابل للتفسير، والضبط الاتحادي لنماذج اللغة، وكفاءة معالجة اللغة؛ تصل بين البحث والتطبيق للغات والمجالات الأقل اهتماماً."}</p>
+        <ul class="research-stats">
+          <li><b>{allPapers.length}</b>{en ? "papers" : "أوراق بحثية"}</li>
+          <li><b>{cites}</b>{en ? "citations" : "استشهاداً"}</li>
+          <li><b dir="ltr">NeurIPS · Nature · IEEE</b>{en ? "selected venues" : "من أماكن النشر"}</li>
+        </ul>
+        {research.map(group => <section class="paper-group">
+          <h2 class="home-label">{en ? group.en : group.ar}</h2>
+          <div class="paper-list">{group.papers.map(p => <a class="paper-card" href={p.link}>
+            <span class="pcard-icon">{svg(stopIcons[group.icon] ?? icons[group.icon])}</span>
+            <span class="paper-body">
+              <span class="paper-meta" dir="ltr"><span class="paper-venue">{p.venue}</span><span>{p.year}</span>{p.cites ? <span>{p.cites} {en ? "citations" : "استشهاد"}</span> : null}</span>
+              <span class="paper-title" dir="ltr" lang="en">{p.title}</span>
+              <span class="chip">{p.site} ↗</span>
+            </span>
+          </a>)}</div>
+        </section>)}
+      </div>
+    }
     if (slug !== "index" && slug !== "en/index") return null
     const en = slug === "en/index"
-    const s = readStats()
-    const t = en
-      ? { line: "AI engineer and Arabic NLP researcher. I build small, fast Arabic models that run on ordinary hardware.", projects: "Projects", writing: "Writing", contact: "Contact", downloads: "downloads of my models & datasets", papers: "research papers", models: "open models", projectsTitle: "Projects", read: "Read", model: "Model", code: "Code", paper: "Paper", video: "Video", dl: "downloads", stars: "stars", writingHref: "/blog/feed.html#en" }
-      : { line: "مهندس ذكاء اصطناعي وباحث في معالجة اللغة العربية. أبني نماذج عربية صغيرة وسريعة تعمل على أجهزة عادية.", projects: "المشاريع", writing: "المقالات", contact: "تواصل معي", downloads: "تنزيل لنماذجي وبياناتي", papers: "أوراق بحثية", models: "نموذجاً مفتوحاً", projectsTitle: "المشاريع", read: "اقرأ", model: "النموذج", code: "الكود", paper: "الورقة", video: "فيديو", dl: "تنزيل", stars: "نجمة", writingHref: "/blog/feed.html" }
+    const t = labels(en)
     return <div class="home" dir={en ? "ltr" : "rtl"}>
       <section class="hero">
         <div class="hero-text">
@@ -92,7 +220,7 @@ export default (() => {
           </p>
           <ul class="hero-chips">
             {s.hfDownloads ? <li><b>{short(s.hfDownloads)}</b> {t.downloads}</li> : null}
-            <li><b>6</b> {t.papers}</li>
+            <li><b>{allPapers.length}</b> {t.papers}</li>
             {s.hfModelCount ? <li><b>{s.hfModelCount}</b> {t.models}</li> : null}
           </ul>
         </div>
@@ -104,58 +232,11 @@ export default (() => {
 
       <section class="projects-grid-wrap" id="projects">
         <h2 class="home-label">{t.projectsTitle}</h2>
-        <div class="projects-grid">{projects.map(p => {
-          const downloads = p.downloads?.(s)
-          const stars = p.repo ? s.repos?.[p.repo.split("/").pop()!] : undefined
-          const video = p.videoTitle ? s.videos?.find(v => v.title.startsWith(p.videoTitle!)) : undefined
-          return <div class="pcard">
-            <div class="pcard-icon">{svg(icons[p.icon])}</div>
-            <div class="pcard-body">
-              <h3>{p.name}</h3>
-              <p>{en ? p.en : p.ar}</p>
-              <div class="pcard-links">
-                {p.read && <a class="chip chip-solid" href={p.read}>{t.read}</a>}
-                {p.paper && <a class="chip chip-solid" href={p.paper}>{t.paper}</a>}
-                {p.model && <a class="chip" href={p.model}>{t.model}</a>}
-                {p.repo && <a class="chip" href={p.repo}>{t.code}</a>}
-                {video && <a class="chip" href={`https://www.youtube.com/watch?v=${video.id}`}>{t.video}</a>}
-                {downloads ? <span class="pstat">↓ {short(downloads)} {t.dl}</span> : null}
-                {stars ? <span class="pstat">★ {stars} {t.stars}</span> : null}
-              </div>
-            </div>
-          </div>
-        })}</div>
+        <div class="projects-grid">{projects.filter(p => !p.extra).map(p => projectCard(p, en, s))}</div>
+        <p class="journey-more"><a href="/publish.html">{t.allProjects}</a></p>
       </section>
 
-      <section class="journey" id="journey">
-        <h2 class="home-label">{en ? "Experience" : "الخبرات"}</h2>
-        <ol class="journey-road">
-          {journey.map((stop, i) => <li class="stop reveal" style={`--i:${i}`}>
-            <div class="stop-node">{svg(stopIcons[stop.icon])}</div>
-            <details class="stop-card" open={!!stop.metrics || i === journey.length - 1}>
-              <summary>
-                <span class="stop-when">{en ? stop.when.en : stop.when.ar}</span>
-                <span class="stop-role">{en ? stop.role.en : stop.role.ar}</span>
-                <span class="stop-org">{stop.org} · {en ? stop.where.en : stop.where.ar}</span>
-              </summary>
-              <ul class="stop-notes">{(en ? stop.notes.en : stop.notes.ar).map(n => <li>{n}</li>)}</ul>
-              {stop.metrics && <div class="stop-metrics">{stop.metrics.map(m => <div class="metric">
-                <b dir="ltr"><span data-from={m.from}>{m.from}</span>{m.unit} → <span data-count-to={m.to} data-from={m.from}>{m.to}</span>{m.unit}</b>
-                <small>{en ? m.label.en : m.label.ar}</small>
-              </div>)}</div>}
-            </details>
-          </li>)}
-          <li class="stop stop-next reveal" style={`--i:${journey.length}`}>
-            <div class="stop-node">{svg(stopIcons.flag)}</div>
-            <div class="stop-card stop-cta">
-              <span class="stop-when">{en ? "Next" : "التالي"}</span>
-              <span class="stop-role">{en ? "Your Arabic NLP or applied AI project?" : "مشروعك القادم في NLP العربية أو الذكاء الاصطناعي التطبيقي؟"}</span>
-              <a class="btn-mini" href="mailto:kareem01095134688@gmail.com">{en ? "Get in touch" : "تواصل معي"}</a>
-            </div>
-          </li>
-        </ol>
-        <p class="journey-more"><a href={en ? "/en/about.html" : "/about.html"}>{en ? "Full CV" : "السيرة الكاملة"}</a></p>
-      </section>
+      {journeySection(en)}
     </div>
   }
 
