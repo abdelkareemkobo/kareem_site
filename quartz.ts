@@ -5,6 +5,7 @@ import Listing from "./quartz/components/KareemListing"
 import Contents, { SideContents } from "./quartz/components/KareemContents"
 import Tags, { tagLabel } from "./quartz/components/KareemTags"
 import ArticleEnd from "./quartz/components/KareemArticleEnd"
+import Home from "./quartz/components/KareemHome"
 import { QuartzComponent } from "./quartz/components/types"
 import { h, cloneElement } from "preact"
 import { QuartzPageTypePluginInstance } from "./quartz/plugins/types"
@@ -54,6 +55,7 @@ navigation.afterDOMLoaded = `(() => {
 })();`
 const listing = Listing()
 const articleEnd = ArticleEnd()
+const home = Home()
 const contents = Contents()
 const sideContents = SideContents()
 const metadataWrappers = new Map<QuartzComponent, QuartzComponent>()
@@ -158,7 +160,7 @@ for (const slots of [layout.defaults, ...Object.values(layout.byPageType)]) {
   slots.header = [...(slots.header ?? []), navigation]
   slots.right = slots.right?.filter(component => component.name !== "TableOfContents")
   slots.right = [sideContents, ...(slots.right ?? [])]
-  slots.beforeBody = [...(slots.beforeBody ?? []), contents]
+  slots.beforeBody = [...(slots.beforeBody ?? []), contents, home]
   slots.afterBody = [listing, articleEnd, ...(slots.afterBody ?? [])]
   slots.beforeBody = slots.beforeBody?.map(component => {
     if (component.name !== "ContentMetadata") return component

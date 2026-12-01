@@ -1,0 +1,71 @@
+{
+  "models": {
+    "Abdelkareem/mbert_5_30_000": 62,
+    "Abdelkareem/t5-arabic-text-summarizationt5": 565,
+    "Abdelkareem/arabic_word_detection_wave2vec_pretrained": 0,
+    "Abdelkareem/arabart-finetuned-arabic-summarizer-EGY_alahram_news1": 618,
+    "Abdelkareem/arabic_tweets_spam_or_ham": 123,
+    "Abdelkareem/bert-large-arabertv02-arabic-finetuned-emotion": 574,
+    "Abdelkareem/xlm-roberta-base-finetuned-panx-ar": 105,
+    "Abdelkareem/xlm-roberta-base-finetuned-panx-de-fr": 77,
+    "Abdelkareem/xlm-roberta-base-finetuned-panx-fr": 337,
+    "Abdelkareem/xlm-roberta-base-finetuned-panx-it": 62,
+    "Abdelkareem/xlm-roberta-base-finetuned-panx-en": 302,
+    "Abdelkareem/xlm-roberta-base-finetuned-panx-all": 73,
+    "Abdelkareem/dino_paraistic-vit": 343,
+    "Abdelkareem/dinov2-base-iq-cancer": 306,
+    "Abdelkareem/arabic_colpali": 103,
+    "Abdelkareem/aracolpali": 25,
+    "Abdelkareem/jina_v3_distilled": 106,
+    "Abdelkareem/AraEuroBert-210M_distilled": 97,
+    "Abdelkareem/AraEuroBert-2.1B_distilled": 81,
+    "Abdelkareem/GATE-AraBert-v1_distilled": 177,
+    "Abdelkareem/Arabic-Triplet-Matryoshka-V2_distilled": 197,
+    "Abdelkareem/nomic-embed-text-v2-moe_distilled": 1048,
+    "Abdelkareem/Arabic-Retrieval-v1.0_distilled": 129,
+    "Abdelkareem/Abjd": 289,
+    "Abdelkareem/khatib-v0.1": 230,
+    "Abdelkareem/faster_masrawy": 106,
+    "Abdelkareem/functiongemma-ar-toolcall": 374,
+    "Abdelkareem/gemma3-ar-toolcall-gguf": 269,
+    "Abdelkareem/gemma3-ar-toolcall-best-gguf": 616,
+    "Abdelkareem/Ara-nemotron-3.5-asr-streaming-0.6b": 313,
+    "Abdelkareem/arabic-arz-asr-adapter": 36,
+    "Abdelkareem/arabic-modernbert-tokenizer": 0,
+    "Abdelkareem/sakr-50m-arabic-base": 39,
+    "Abdelkareem/supra-50m-arabic-sft-mix": 130,
+    "NAMAA-Space/bojji": 7789,
+    "NAMAA-Space/zarra": 456
+  },
+  "repos": {
+    "seo_otter": 11,
+    "hyperrun": 0
+  },
+  "hfModelCount": 34,
+  "hfDatasetCount": 25,
+  "hfDatasetDownloads": 24425,
+  "hfDownloads": 40582,
+  "videos": [
+    {
+      "id": "KGX2oiUu46I",
+      "title": "Black-Box On-Policy Distillation of Large Language Models | Microsoft Research | part 1",
+      "date": "2026-07-02"
+    },
+    {
+      "id": "Z8LuTyjqenI",
+      "title": "Recursive Language Models | DSPy Example",
+      "date": "2026-06-29"
+    },
+    {
+      "id": "AMZbVEM1-Ck",
+      "title": "SEO Otter | OpenSource SEO Auditor with AI",
+      "date": "2026-06-26"
+    },
+    {
+      "id": "c9eGsEohtkw",
+      "title": "Super Productivity افضل تطبيق للتخطيط اليومي وإدارة الوقت | 2026",
+      "date": "2026-06-24"
+    }
+  ],
+  "updated": "2026-12-01T11:00:41.444Z"
+}

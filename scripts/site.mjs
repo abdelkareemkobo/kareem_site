@@ -9,6 +9,7 @@ import { fromHtml } from 'hast-util-from-html'
 import { toHtml } from 'hast-util-to-html'
 import { publishVault } from './publish-vault.mjs'
 import { optimizeOutput } from './optimize-output.mjs'
+import { refreshStats } from './site-stats.mjs'
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 export async function files(dir) {
@@ -150,6 +151,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     await saveExport(manifest)
     process.exit(0)
   }
+  await refreshStats(root)
   await fs.rm('public', { recursive: true, force: true })
   await run(process.execPath, ['quartz/bootstrap-cli.mjs', 'build', '-d', '.publish-content'])
   await finish(manifest)

@@ -1,5 +1,7 @@
 import { QuartzComponent, QuartzComponentConstructor } from "./types"
 import { pathToRoot } from "../util/path"
+import fs from "node:fs"
+import path from "node:path"
 
 const isEnglish = (lang: unknown) => String(lang ?? "ar").startsWith("en")
 const dateOf = (note: any) => String(note.frontmatter?.modified ?? note.frontmatter?.updated ?? note.frontmatter?.date ?? "")
@@ -11,6 +13,8 @@ export default (() => {
     // Homepages: the latest writing (Arabic homepage shows everything, English homepage shows English).
     if (fileData.slug === "index" || fileData.slug === "en/index") {
       const english = fileData.slug === "en/index"
+      let videos: { id: string; title: string; date: string }[] = []
+      try { videos = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "site-stats.json"), "utf8")).videos ?? [] } catch {}
       const recent = published.filter(note => !english || isEnglish(note.frontmatter?.lang))
         .sort((a, b) => dateOf(b).localeCompare(dateOf(a))).slice(0, 8)
       return <section class="garden-recent" dir={english ? "ltr" : "rtl"}>
@@ -19,6 +23,11 @@ export default (() => {
         <p>{english
           ? <><a href="/blog/feed.html#en">All articles</a> · <a href="/til/index.html#en">Short notes</a></>
           : <><a href="/blog/feed.html">جميع المقالات</a> · <a href="/til/index.html">الملاحظات القصيرة</a></>}</p>
+        {videos.length > 0 && <div class="home-videos">
+          <h2>{english ? "On YouTube" : "على يوتيوب"}</h2>
+          <ul>{videos.map(v => <li><a href={`https://www.youtube.com/watch?v=${v.id}`} dir="auto"><span class="play" aria-hidden="true">▶</span>{v.title}</a><time>{v.date}</time></li>)}</ul>
+          <p><a href="https://www.youtube.com/@abdelkareemai">{english ? "All videos" : "كل الفيديوهات"}</a></p>
+        </div>}
       </section>
     }
 
