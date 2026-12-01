@@ -46,8 +46,8 @@ export default (() => {
     const en = slug === "en/index"
     const s = readStats()
     const t = en
-      ? { line: "AI engineer and Arabic NLP researcher. I build small, fast Arabic models that run on ordinary hardware.", projects: "Projects", writing: "Writing", contact: "Contact", downloads: "Hugging Face downloads", papers: "research papers", models: "open models", projectsTitle: "Projects", read: "Read", model: "Model", code: "Code", paper: "Paper", video: "Video", dl: "downloads", stars: "stars", writingHref: "/blog/feed.html#en" }
-      : { line: "مهندس ذكاء اصطناعي وباحث في معالجة اللغة العربية. أبني نماذج عربية صغيرة وسريعة تعمل على أجهزة عادية.", projects: "المشاريع", writing: "المقالات", contact: "تواصل معي", downloads: "تنزيل على Hugging Face", papers: "أوراق بحثية", models: "نموذجاً مفتوحاً", projectsTitle: "المشاريع", read: "اقرأ", model: "النموذج", code: "الكود", paper: "الورقة", video: "فيديو", dl: "تنزيل", stars: "نجمة", writingHref: "/blog/feed.html" }
+      ? { line: "AI engineer and Arabic NLP researcher. I build small, fast Arabic models that run on ordinary hardware.", projects: "Projects", writing: "Writing", contact: "Contact", downloads: "downloads of my models & datasets", papers: "research papers", models: "open models", projectsTitle: "Projects", read: "Read", model: "Model", code: "Code", paper: "Paper", video: "Video", dl: "downloads", stars: "stars", writingHref: "/blog/feed.html#en" }
+      : { line: "مهندس ذكاء اصطناعي وباحث في معالجة اللغة العربية. أبني نماذج عربية صغيرة وسريعة تعمل على أجهزة عادية.", projects: "المشاريع", writing: "المقالات", contact: "تواصل معي", downloads: "تنزيل لنماذجي وبياناتي", papers: "أوراق بحثية", models: "نموذجاً مفتوحاً", projectsTitle: "المشاريع", read: "اقرأ", model: "النموذج", code: "الكود", paper: "الورقة", video: "فيديو", dl: "تنزيل", stars: "نجمة", writingHref: "/blog/feed.html" }
     return <div class="home" dir={en ? "ltr" : "rtl"}>
       <section class="hero">
         <div class="hero-text">
