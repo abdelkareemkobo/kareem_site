@@ -587,7 +587,8 @@ html { background: #f1efe6; }
 html[saved-theme="dark"] { background: #101a15; }
 
 /* Coloured header band across the full width (name, search, theme). */
-.page > #quartz-body > .sidebar.left { background: var(--ed-header); box-shadow: 0 0 0 100vmax var(--ed-header); clip-path: inset(0 -100vmax); padding-block: 14px; margin-bottom: 0; }
+/* Full-width band without clip-path: clipping would also cut off the search panel and menu drawer that open from here. */
+.page > #quartz-body > .sidebar.left { background: none; border-image: linear-gradient(var(--ed-header), var(--ed-header)) fill 0 / 0 / 0 100vmax; padding-block: 14px; margin-bottom: 0; }
 .sidebar.left .page-title a { color: var(--ed-header-ink); }
 #quartz-body .sidebar.left .search-button, #quartz-body button.darkmode, #quartz-body .explorer .mobile-explorer { color: var(--ed-header-ink); border-color: color-mix(in srgb, var(--ed-header-ink) 30%, transparent); background: color-mix(in srgb, var(--ed-header-ink) 8%, transparent); }
 #quartz-body .sidebar.left .search-button p { color: var(--ed-header-ink); opacity: .8; }
@@ -901,12 +902,12 @@ html[lang^="ar"] .kareem-listing .listing-head h2 { font: 700 .95rem/1.6 "Kareem
 
 /* 5 · Grid texture on the hero band. */
 .home .hero { position: relative; isolation: isolate; }
-.home .hero::before { content: ""; position: absolute; inset: 0 -100vmax; z-index: -1; pointer-events: none;
+.home .hero::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; z-index: -1; pointer-events: none;
   background-image: linear-gradient(color-mix(in srgb, var(--band-ink) 11%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--band-ink) 11%, transparent) 1px, transparent 1px);
   background-size: 32px 32px; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.25)); mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.25)); }
 
 /* 6 · Announcement strip. */
-.home .announce { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; margin: 0 0 22px; padding-block: 6px; padding-inline: 6px 12px; background: var(--band-soft); border: 1px solid var(--band-line); box-shadow: 4px 4px 0 var(--band-shadow); color: var(--band-ink); text-decoration: none; font: 400 .88rem/1.5 "Kareem UI", system-ui, sans-serif; position: relative; z-index: 1; }
+.home .announce { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; margin: 0 0 22px; padding-block: 6px; padding-inline: 6px 12px; background: var(--band-soft); border: 1px solid var(--band-line); box-shadow: 4px 4px 0 var(--band-shadow); color: var(--band-ink); text-decoration: none; font: 400 .88rem/1.5 "Kareem UI", system-ui, sans-serif; position: relative; z-index: 1; }
 .home .announce-tag { flex: none; padding: 1px 8px; background: var(--rust); color: #f6f3ea; font: 500 .7rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
 .home .announce-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: plaintext; }
 .home .announce:hover { background: color-mix(in srgb, var(--band-soft) 80%, var(--band-ink)); }
@@ -926,3 +927,9 @@ html[lang^="ar"] #quartz-body article .callout-title { font: 700 .92rem/1.6 "Kar
 /* 8 · Theme button: a small "A" badge in auto mode. */
 #quartz-body button.darkmode { position: relative; }
 #quartz-body button.darkmode[data-mode="auto"]::after { content: "A"; position: absolute; right: 2px; bottom: 1px; font: 600 .55rem/1 var(--mono); color: var(--ed-header-ink); }
+/* Open menu drawer: visible close button and comfortable tap targets. */
+#quartz-body .explorer[aria-expanded="true"] .mobile-explorer { color: var(--ed-ink); background: var(--card-bg); border-color: var(--card-line); box-shadow: 3px 3px 0 var(--card-shadow); }
+#quartz-body .explorer[aria-expanded="true"] .mobile-explorer::after { font-size: 26px; color: var(--ed-ink); }
+.explorer[aria-expanded="true"] > .explorer-content { background: var(--card-bg); border-inline-start: 1px solid var(--card-line); }
+#quartz-body .sidebar .explorer .explorer-content a, #quartz-body .sidebar .explorer .folder-button { display: inline-block; padding-block: 6px; font-size: .98rem; color: var(--ed-ink); }
+#quartz-body .sidebar .explorer .folder-button { color: var(--ed-accent); }

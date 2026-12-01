@@ -45,10 +45,9 @@ navigation.afterDOMLoaded = `(() => {
   document.addEventListener("click", event => {
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest("button.darkmode")) {
-      // Cycle light -> dark -> auto (follow the system) -> light.
-      const mode = localStorage.getItem("theme") ?? "auto";
-      const next = mode === "light" ? "dark" : mode === "dark" ? "auto" : "light";
-      if (next === "auto") localStorage.removeItem("theme"); else localStorage.setItem("theme", next);
+      // Every click flips what is on screen. Until a visitor chooses, the site follows the system ("auto").
+      const shown = document.documentElement.getAttribute("saved-theme") === "dark" ? "dark" : "light";
+      localStorage.setItem("theme", shown === "dark" ? "light" : "dark");
       window.kareemApplyTheme();
     }
     const toggle = target?.closest(".explorer-toggle");
