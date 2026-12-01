@@ -773,3 +773,6 @@ body:is([data-slug="index"], [data-slug="en/index"]) #quartz-body article { max-
 }
 body:is([data-slug="index"], [data-slug="en/index"]) .page > #quartz-body .page-header { margin: 0; }
 .home .term code { unicode-bidi: normal; direction: ltr; }
+/* Listing thumbnails: fill the frame (the cards are <article>, so undo the prose image rule). */
+#quartz-body article.note-card .note-cover { display: block; padding: 0; line-height: 0; }
+#quartz-body article.note-card .note-cover img { display: block; width: 100%; height: 100%; margin: 0; max-width: none; object-fit: cover; object-position: center; border-radius: 0; }
