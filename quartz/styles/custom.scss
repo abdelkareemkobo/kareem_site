@@ -556,3 +556,119 @@ html[lang^="en"] #quartz-body article .intro h1, html[lang^="en"] .page-title { 
 html[lang^="en"] .sidebar, html[lang^="en"] .center, html[lang^="en"] footer { direction: ltr; }
 #quartz-body article .intro img.portrait { float: inline-start; display: block; width: 104px; height: 124px; max-width: none; object-fit: cover; border-radius: 6px; }
 @media (max-width: 720px) { #quartz-body article .intro img.portrait { width: 84px; height: 100px; margin-inline-end: 18px; } }
+
+/* ───────────── Clean reading (inspired by docs-style blogs, 2026-12) ───────────── */
+:root { --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+html[saved-theme="light"] body, html:not([saved-theme]) body { --ed-text: #3a3833; }
+html[saved-theme="dark"] body { --ed-text: #d6d0c4; }
+
+/* Get to the text quickly: no breadcrumbs, no divider, quiet tags. */
+.breadcrumb-container { display: none !important; }
+#quartz-body .center > article { border-top: 0; padding-top: 0; margin-block: 28px 48px; }
+#quartz-body .article-title { margin: 36px 0 12px; font: 700 clamp(1.75rem, 3.6vw, 2.3rem)/1.3 "Kareem UI", system-ui, sans-serif; }
+html[lang^="en"] #quartz-body .article-title { letter-spacing: -0.02em; }
+#quartz-body .content-meta { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font: 500 .78rem/1.6 var(--mono); color: var(--ed-accent); text-transform: uppercase; letter-spacing: .04em; }
+#quartz-body .content-meta::before { content: ""; width: 7px; height: 7px; background: var(--ed-accent); flex: none; }
+#quartz-body .content-meta .meta-sep { color: var(--ed-muted); }
+html[lang^="ar"] #quartz-body .content-meta { font-family: "Kareem UI", system-ui, sans-serif; letter-spacing: 0; text-transform: none; font-size: .85rem; }
+.page-header .tags { gap: 4px 12px; margin: 4px 0 0; }
+.page-header .tags a.tag-link, .page-header .tags a.internal.tag-link { border: 0; padding: 0; background: none; color: var(--ed-muted); font: 400 .78rem/1.8 var(--mono); }
+.page-header .tags a.tag-link:hover { color: var(--ed-accent); }
+
+/* Body text: clean sans, softer ink, comfortable size. */
+#quartz-body article, #quartz-body article :is(p, li, dd, blockquote) { font-family: "Kareem UI", system-ui, sans-serif; color: var(--ed-text); }
+#quartz-body article { --prose-size: 17.5px; line-height: 1.95; }
+#quartz-body article :is(p, li, dd, blockquote) { line-height: 1.95; }
+html[lang^="en"] #quartz-body article { --prose-size: 16.5px; }
+html[lang^="en"] #quartz-body article, html[lang^="en"] #quartz-body article :is(p, li, dd, blockquote) { font-size: 16.5px; line-height: 1.75; }
+#quartz-body article p { margin: 0 0 1em; }
+#quartz-body article :is(strong, b) { color: var(--ed-ink); font-weight: 700; }
+
+/* Headings: strong title, small clear section heads. */
+#quartz-body article h2 { font-size: 1.3rem; line-height: 1.5; margin: 2.2em 0 .6em; }
+#quartz-body article h3 { font-size: 1.08rem; line-height: 1.6; margin: 1.8em 0 .4em; }
+#quartz-body article h4 { font-size: 1rem; }
+html[lang^="en"] #quartz-body article :is(h2, h3) { letter-spacing: -0.01em; }
+
+/* Technical details in monospace: code, table headers. */
+#quartz-body article pre { font: 400 .82rem/1.7 var(--mono); background: color-mix(in srgb, var(--ed-card) 70%, var(--ed-paper)) !important; border: 1px solid var(--ed-line); border-radius: 6px; padding: 14px 16px; }
+#quartz-body article :not(pre) > code { font: 400 .84em/1.6 var(--mono); padding: .05em .35em; border-radius: 4px; }
+#quartz-body article table { font: 400 .88rem/1.75 "Kareem UI", system-ui, sans-serif; }
+#quartz-body article th { font: 600 .72rem/1.7 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--ed-ink); border-bottom: 1px solid var(--ed-ink); }
+#quartz-body article :is(th, td) { padding: 8px 12px; }
+#quartz-body article tr:nth-child(even) td { background: none; }
+
+/* Mobile contents box: compact. */
+.kareem-contents summary { font: 500 .78rem/1.8 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+html[lang^="ar"] .kareem-contents summary { font-family: "Kareem UI", system-ui, sans-serif; text-transform: none; letter-spacing: 0; font-size: .88rem; }
+
+/* Side contents: hidden on narrow screens. */
+.toc-side { display: none; }
+@media (min-width: 1180px) {
+  .page:has(.toc-side) { max-width: 1120px; }
+  .page:has(.toc-side) > #quartz-body { display: grid; grid-template-columns: minmax(0, 1fr) 230px; grid-template-areas: "left left" "center right" "footer footer"; column-gap: 64px; }
+  .page:has(.toc-side) > #quartz-body > .center { max-width: 720px; }
+  .page:has(.toc-side) > #quartz-body > .sidebar.right { grid-area: right; display: block; position: sticky; top: 24px; align-self: start; max-height: calc(100dvh - 48px); overflow-y: auto; padding: 36px 0 24px; border: 0; }
+  .page:has(.toc-side) .sidebar.right > :not(.toc-side) { display: none; }
+  .page:has(.toc-side) .kareem-contents { display: none; }
+  .toc-side { display: block; font-family: "Kareem UI", system-ui, sans-serif; }
+  .toc-side-title { margin: 0 0 10px; font: 600 .72rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ed-ink); }
+  .toc-side[dir="rtl"] .toc-side-title { font: 700 .85rem/1.6 "Kareem UI", system-ui, sans-serif; text-transform: none; letter-spacing: 0; }
+  .toc-side ol { list-style: none; margin: 0; padding: 0; border-inline-start: 1px solid var(--ed-line); }
+  .toc-side li { margin: 0; }
+  .toc-side li.depth-1 a { padding-inline-start: 26px; font-size: .8rem; }
+  .toc-side li.depth-2, .toc-side li.depth-3 { display: none; }
+  .toc-side a { display: block; padding: 4px 0 4px 14px; padding-inline: 14px 0; margin-inline-start: -1px; border-inline-start: 2px solid transparent; color: var(--ed-muted); font-size: .84rem; line-height: 1.6; text-decoration: none; background: none; unicode-bidi: plaintext; }
+  .toc-side a:hover { color: var(--ed-ink); }
+  .toc-side a[aria-current] { color: var(--ed-accent); border-inline-start-color: var(--ed-accent); font-weight: 500; }
+}
+
+/* ───────────── Palette + headings adapted from minish.ai (2026-12) ───────────── */
+@font-face { font-family: "Kareem Mono"; src: url("./static/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Kareem Mono"; src: url("./static/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+:root { --mono: "Kareem Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+html[saved-theme="light"] body, html:not([saved-theme]) body {
+  --ed-paper: #f1efe6; --ed-card: #faf8f3; --ed-ink: #1f241f; --ed-text: #353841; --ed-muted: #5f6470;
+  --ed-line: #d6d3c8; --ed-accent: #287058; --ed-date: #b8472a; --ed-code-inline: #e6e3d7;
+  --ed-header: #22634a; --ed-header-ink: #f6f3ea;
+}
+html[saved-theme="dark"] body {
+  --ed-paper: #101a15; --ed-card: #1b1f1a; --ed-ink: #f1ead8; --ed-text: #d3cdbb; --ed-muted: #9aa39b;
+  --ed-line: #2c3a33; --ed-accent: #7cbca3; --ed-date: #dc7550; --ed-code-inline: rgba(226, 236, 228, .08);
+  --ed-header: #1f4d3a; --ed-header-ink: #f1ead8;
+}
+html { background: #f1efe6; }
+html[saved-theme="dark"] { background: #101a15; }
+
+/* Coloured header band across the full width (name, search, theme). */
+.page > #quartz-body > .sidebar.left { background: var(--ed-header); box-shadow: 0 0 0 100vmax var(--ed-header); clip-path: inset(0 -100vmax); padding-block: 14px; margin-bottom: 0; }
+.sidebar.left .page-title a { color: var(--ed-header-ink); }
+#quartz-body .sidebar.left .search-button, #quartz-body button.darkmode, #quartz-body .explorer .mobile-explorer { color: var(--ed-header-ink); border-color: color-mix(in srgb, var(--ed-header-ink) 30%, transparent); background: color-mix(in srgb, var(--ed-header-ink) 8%, transparent); }
+#quartz-body .sidebar.left .search-button p { color: var(--ed-header-ink); opacity: .8; }
+#quartz-body .sidebar.left .search-button:hover, #quartz-body button.darkmode:hover { border-color: var(--ed-header-ink); }
+html[lang^="en"] .sidebar.left .page-title { font: 500 1.05rem/1.5 var(--mono); letter-spacing: -0.02em; }
+
+/* Menu: current page in accent. */
+.kareem-nav a[aria-current="page"] { color: var(--ed-accent); box-shadow: 0 2px 0 var(--ed-accent); }
+
+/* Headings: monospace on English pages (Arabic keeps Plex Sans Arabic). */
+html[lang^="en"] #quartz-body .article-title, html[lang^="en"] #quartz-body article :is(h1, h2, h3, h4) { font-family: var(--mono); font-weight: 500; letter-spacing: -0.03em; }
+html[lang^="en"] #quartz-body .article-title { font-size: clamp(1.8rem, 3.6vw, 2.4rem); line-height: 1.2; }
+html[lang^="en"] #quartz-body article h2 { font-size: 1.55rem; line-height: 1.3; margin: 1.6em 0 .5em; }
+html[lang^="en"] #quartz-body article h3 { font-size: 1.15rem; line-height: 1.4; }
+html[lang^="ar"] #quartz-body .article-title, html[lang^="ar"] #quartz-body article :is(h2, h3) { font-weight: 700; }
+html[lang^="ar"] #quartz-body article h2 { font-size: 1.45rem; }
+
+/* Date marker in the warm accent; links and code in the palette. */
+#quartz-body .content-meta { color: var(--ed-date); }
+#quartz-body .content-meta::before { background: var(--ed-date); }
+#quartz-body article a:where(:not([role="anchor"])) { color: var(--ed-accent); text-decoration-color: color-mix(in srgb, var(--ed-accent) 40%, transparent); }
+#quartz-body article :not(pre) > code { background: var(--ed-code-inline); border: 0; }
+#quartz-body article pre { background: var(--ed-card) !important; }
+html[saved-theme="dark"] #quartz-body article pre { border-color: rgba(168, 196, 174, .16); }
+#quartz-body article li::marker { color: var(--ed-muted); }
+#quartz-body article blockquote { border-inline-start-color: var(--ed-accent); }
+
+/* English homepage/About headings follow the same monospace style. */
+html[lang^="en"] #quartz-body article .intro h1 { font: 500 2.1rem/1.25 var(--mono); letter-spacing: -0.03em; }
+html[lang^="en"] #quartz-body article .cv h2 { font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; }

@@ -2,7 +2,7 @@ import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/conf
 import { PageTypeDispatcher } from "./quartz/plugins/pageTypes/dispatcher"
 import Navigation from "./quartz/components/KareemNavigation"
 import Listing from "./quartz/components/KareemListing"
-import Contents from "./quartz/components/KareemContents"
+import Contents, { SideContents } from "./quartz/components/KareemContents"
 import Tags, { tagLabel } from "./quartz/components/KareemTags"
 import ArticleEnd from "./quartz/components/KareemArticleEnd"
 import { QuartzComponent } from "./quartz/components/types"
@@ -55,6 +55,7 @@ navigation.afterDOMLoaded = `(() => {
 const listing = Listing()
 const articleEnd = ArticleEnd()
 const contents = Contents()
+const sideContents = SideContents()
 const metadataWrappers = new Map<QuartzComponent, QuartzComponent>()
 const uiWrappers = new Map<QuartzComponent, QuartzComponent>()
 function adaptUI(component: QuartzComponent): QuartzComponent {
@@ -156,6 +157,7 @@ for (const slots of [layout.defaults, ...Object.values(layout.byPageType)]) {
   for (const position of ["left", "right", "beforeBody", "afterBody", "header"] as const) slots[position] = slots[position]?.map(adaptUI)
   slots.header = [...(slots.header ?? []), navigation]
   slots.right = slots.right?.filter(component => component.name !== "TableOfContents")
+  slots.right = [sideContents, ...(slots.right ?? [])]
   slots.beforeBody = [...(slots.beforeBody ?? []), contents]
   slots.afterBody = [listing, articleEnd, ...(slots.afterBody ?? [])]
   slots.beforeBody = slots.beforeBody?.map(component => {

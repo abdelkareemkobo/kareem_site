@@ -20,24 +20,24 @@ configuration:
       code: monospace
     colors:
       lightMode:
-        light: '#fbf8f2'
-        lightgray: '#e4ddd0'
-        gray: '#a39d92'
-        darkgray: '#1f1d1a'
-        dark: '#1f1d1a'
-        secondary: '#8a4b22'
-        tertiary: '#b06a35'
-        highlight: rgba(138, 75, 34, 0.08)
+        light: '#f1efe6'
+        lightgray: '#d6d3c8'
+        gray: '#8a8f99'
+        darkgray: '#353841'
+        dark: '#1f241f'
+        secondary: '#287058'
+        tertiary: '#b8472a'
+        highlight: rgba(40, 112, 88, 0.08)
         textHighlight: '#e9c46a66'
       darkMode:
-        light: '#161513'
-        lightgray: '#302d28'
-        gray: '#6f6a61'
-        darkgray: '#e9e4da'
-        dark: '#e9e4da'
-        secondary: '#d9a273'
-        tertiary: '#e6b98e'
-        highlight: rgba(217, 162, 115, 0.1)
+        light: '#101a15'
+        lightgray: '#2c3a33'
+        gray: '#6f7a72'
+        darkgray: '#d3cdbb'
+        dark: '#f1ead8'
+        secondary: '#7cbca3'
+        tertiary: '#dc7550'
+        highlight: rgba(124, 188, 163, 0.1)
         textHighlight: '#b3aa0255'
 plugins:
 - source: ./node_modules/@quartz-themes/core
