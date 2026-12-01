@@ -1,9 +1,3 @@
-@font-face { font-family: "Kareem Naskh"; src: url("./static/fonts/noto-naskh-arabic-arabic-500-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
-@font-face { font-family: "Kareem Naskh"; src: url("./static/fonts/noto-naskh-arabic-latin-500-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Kareem Naskh"; src: url("./static/fonts/noto-naskh-arabic-arabic-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
-@font-face { font-family: "Kareem Naskh"; src: url("./static/fonts/noto-naskh-arabic-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Kareem Naskh"; src: url("./static/fonts/noto-naskh-arabic-arabic-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
-@font-face { font-family: "Kareem Naskh"; src: url("./static/fonts/noto-naskh-arabic-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Kareem UI"; src: url("./static/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
 @font-face { font-family: "Kareem UI"; src: url("./static/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Kareem UI"; src: url("./static/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
@@ -12,7 +6,7 @@
 @font-face { font-family: "Kareem UI"; src: url("./static/fonts/ibm-plex-sans-arabic-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
-  --bodyFont: "Kareem Naskh", Georgia, serif;
+  --bodyFont: "Kareem UI", system-ui, sans-serif;
   --headerFont: "Kareem UI", system-ui, sans-serif;
   --codeFont: ui-monospace, monospace;
   --font-text: var(--bodyFont);
@@ -97,19 +91,12 @@ article h1, article h2, article h3, article h4 { line-height: 1.55; }
 .explorer[aria-expanded="true"] .mobile-explorer svg { display: none; }
 .explorer[aria-expanded="true"] .mobile-explorer::after { content: "×"; font-size: 30px; line-height: 1; }
 .explorer .explorer-ul { max-height: calc(100dvh - 110px); }
-.kareem-contents, .kareem-graph, .kareem-backlinks { border: 1px solid var(--background-modifier-border); border-radius: 10px; padding: 12px 16px; background: var(--background-secondary); align-self: start; }
+.kareem-contents { border: 1px solid var(--background-modifier-border); border-radius: 10px; padding: 12px 16px; background: var(--background-secondary); align-self: start; }
 .kareem-contents { margin-top: 24px; }
-.kareem-contents summary, .kareem-graph summary, .kareem-backlinks summary { cursor: pointer; font: .85rem var(--headerFont); color: var(--text-muted); }
+.kareem-contents summary { cursor: pointer; font: .85rem var(--headerFont); color: var(--text-muted); }
 .kareem-contents ol { margin-block: 16px 0; padding-inline-start: 24px; }
 .kareem-contents li { margin-block: 6px; font-size: .95rem; }
 .kareem-contents li.depth-1 { margin-inline-start: 16px; }
-.kareem-graph { align-self: start; }
-.backlinks h3 { font-size: 1rem; margin-top: 0; }
-.kareem-backlinks .backlinks { margin-top: 16px; }
-.kareem-backlinks .backlinks h3 { display: none; }
-.kareem-backlinks ul { max-height: 320px; overflow-y: auto; padding-inline-start: 20px; }
-.kareem-backlinks li { margin-block: 10px; line-height: 1.6; }
-.kareem-backlinks a { overflow-wrap: anywhere; }
 .note-card { padding: 24px 0; border-bottom: 1px solid var(--background-modifier-border); }
 .note-card h3 { margin: 6px 0; line-height: 1.55; font-size: 1.35rem; }
 .note-card p { margin: 8px 0; line-height: 1.85; color: var(--text-muted); }
@@ -142,33 +129,20 @@ iframe { max-width: 100%; }
 .note-card p { font: 400 .95rem/1.85 var(--headerFont); }
 .note-card time { font: 400 .8rem var(--headerFont); }
 .note-card:hover { border-color: var(--text-accent); }
-.home-card h4 a { color: var(--text-normal); background: none; }
-a[href^="tel:"] { direction: ltr; unicode-bidi: isolate; }
 /* Keep the reading canvas continuous, without the Obsidian app frame. */
 #quartz-root.page { background: var(--background-primary); box-shadow: none; }
 #quartz-body > .center { background: transparent; }
 .darkmode { min-width: 32px; width: 32px; display: inline-flex; align-items: center; justify-content: center; }
 
-.kareem-backlinks > h2, .kareem-graph h3 { margin: 0 0 16px; font: 700 .95rem/1.7 "Kareem UI", system-ui, sans-serif; }
 .garden-recent { border-top: 1px solid var(--background-modifier-border); padding-top: 8px; margin-bottom: 48px; }
 .garden-recent ul { list-style: none; padding: 0; }
 .garden-recent li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding: 12px 0; border-bottom: 1px solid var(--background-modifier-border); }
 .garden-recent a { font: 400 .95rem/1.8 "Kareem UI", system-ui, sans-serif; }
 .garden-recent time { font: 400 .75rem/1.5 system-ui, sans-serif; direction: ltr; color: var(--text-muted); }
 /* Sidebar titles should read as links, not squeezed article headings. */
-#quartz-body .sidebar .backlinks ul { width: 100%; max-width: 100%; box-sizing: border-box; padding: 0; margin: 12px 0 0; list-style: none; overflow-x: hidden; }
-#quartz-body .sidebar .backlinks li { display: block; width: auto; max-width: 100%; min-width: 0; padding: 0; margin: 0 0 14px; text-align: start; }
-#quartz-body .sidebar .backlinks li a { display: block; width: auto; max-width: 100%; white-space: normal; word-break: normal; overflow-wrap: break-word; unicode-bidi: plaintext; text-align: start; font: 400 .85rem/1.8 "Kareem UI", system-ui, sans-serif; }
 #quartz-body .sidebar .explorer a { white-space: normal; word-break: normal; overflow-wrap: break-word; unicode-bidi: plaintext; font: 400 .85rem/1.8 "Kareem UI", system-ui, sans-serif; }
 #quartz-body .sidebar .explorer .folder-container { min-width: 0; }
 #quartz-body .sidebar .explorer .folder-button { font: 700 .85rem/1.8 "Kareem UI", system-ui, sans-serif; }
-.graph > .global-graph-outer { background: rgb(0 0 0 / 35%); backdrop-filter: blur(5px); }
-.graph > .global-graph-outer > .global-graph-container { width: min(1280px, 94vw); height: 88dvh; border-radius: 18px; background: var(--background-primary); border: 1px solid var(--background-modifier-border); box-shadow: 0 24px 80px #0004; overflow: hidden; }
-.graph-help { position: absolute; inset-block-start: 0; inset-inline: 0; z-index: 2; padding: 18px 64px 14px 24px; background: var(--background-primary); border-bottom: 1px solid var(--background-modifier-border); direction: rtl; pointer-events: none; font: 400 12px/1.8 "Kareem UI", system-ui, sans-serif; }
-.graph-help strong, .graph-help span { display: block; }
-.graph-help strong { font-size: 15px; color: var(--text-normal); }
-.graph-help span { color: var(--text-muted); }
-.graph-close { position: absolute; z-index: 3; top: 16px; right: 16px; width: 34px; height: 34px; border: 0; border-radius: 8px; background: var(--background-secondary); color: var(--text-normal); font-size: 26px; cursor: pointer; }
 /* Topic pages are reading collections rather than repeated tag clouds. */
 .tag-intro { margin: 8px 0 28px; color: var(--text-muted); font: 400 1rem/1.9 "Kareem UI", system-ui, sans-serif; }
 .tag-collection-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; font-size: .85rem; }
@@ -211,7 +185,7 @@ body, #quartz-root.page {
 /* Header: name, then a plain text menu. */
 .page { max-width: 760px; padding-inline: 28px; }
 .page > #quartz-body > .sidebar.left { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; padding-top: 32px; gap: 10px; }
-.page-title { font: 700 1.35rem/1.5 "Kareem Naskh", serif; }
+.page-title { font: 700 1.35rem/1.5 "Kareem UI", system-ui, sans-serif; }
 .page-title a { color: var(--ed-ink); background: none; }
 .sidebar.left .search { max-width: 200px; justify-self: end; }
 .sidebar.left .search-button, .darkmode, .explorer .mobile-explorer {
@@ -235,24 +209,18 @@ article a { color: var(--ed-accent); background: none; text-decoration: underlin
 article a:hover { text-decoration-color: var(--ed-accent); }
 article strong, article b { color: inherit; }
 article blockquote { border-inline-start: 2px solid var(--ed-accent); background: none; padding: 0 20px; color: var(--ed-muted); }
-.note-card h3, .garden-recent a, .explorer a, .backlinks a, .topic-grid > a { unicode-bidi: plaintext; }
+.note-card h3, .garden-recent a, .explorer a, .topic-grid > a { unicode-bidi: plaintext; }
 .tags a.internal.tag-link, a.tag-link { background: none; color: var(--ed-muted); border: 1px solid var(--ed-line); border-radius: 6px; padding: 0 8px; font: 400 .8rem/1.9 "Kareem UI", system-ui, sans-serif; }
 .breadcrumb-container, .content-meta { font: 400 .85rem "Kareem UI", system-ui, sans-serif; color: var(--ed-muted); }
 .page > #quartz-body > .sidebar.right { border-top: 0; }
-.kareem-contents, .kareem-backlinks, .kareem-graph { background: transparent; border-color: var(--ed-line); border-radius: 10px; }
-body:is([data-slug="index"], [data-slug="en/index"]) .sidebar.right, body:is([data-slug="index"], [data-slug="en/index"]) .kareem-contents, body:is([data-slug="about"], [data-slug="en/about"]) .kareem-contents { display: none; }
+.kareem-contents { background: transparent; border-color: var(--ed-line); border-radius: 10px; }
+body:is([data-slug="index"], [data-slug="en/index"]) .sidebar.right, body:is([data-slug="about"], [data-slug="en/about"]) .kareem-contents { display: none; }
 footer { border-top: 1px solid var(--ed-line); color: var(--ed-muted); }
 .note-card, .topic-grid > a { background: transparent; border-color: var(--ed-line); border-radius: 10px; box-shadow: none; }
 .note-card h3 a { color: var(--ed-ink); }
 
 /* Home + about: a letter, then a CV. */
-body:is([data-slug="index"], [data-slug="en/index"]) .breadcrumb-container, body:is([data-slug="index"], [data-slug="en/index"]) .article-title, body:is([data-slug="index"], [data-slug="en/index"]) .content-meta { display: none; }
-.intro { display: flow-root; padding-top: 44px; }
-.intro img.portrait { float: inline-start; width: 104px; height: 124px; object-fit: cover; border-radius: 6px; margin-block: 10px 12px; margin-inline: 0 28px; }
-body:is([data-slug="index"], [data-slug="en/index"]) .intro h1 { margin: 0 0 18px; border: 0; font: 700 2.1rem/1.45 "Kareem Naskh", serif; }
-.intro p { margin: 0 0 1em; font: 400 1.12rem/2.1 "Kareem Naskh", serif; }
-.intro .contact { clear: both; margin-top: 8px; font: 400 .95rem/2 "Kareem UI", system-ui, sans-serif; color: var(--ed-muted); }
-.intro .contact a { margin-inline-end: 4px; }
+body:is([data-slug="index"], [data-slug="en/index"]) .breadcrumb-container { display: none; }
 
 .cv h2, .garden-recent h2, body:is([data-slug="index"], [data-slug="en/index"]) article h2 {
   margin: 56px 0 18px; padding: 0; border: 0; font: 700 1.05rem/1.7 "Kareem UI", system-ui, sans-serif; color: var(--ed-muted);
@@ -269,11 +237,6 @@ body:is([data-slug="index"], [data-slug="en/index"]) .intro h1 { margin: 0 0 18p
 .cv-more { margin-top: 14px; font: 400 .95rem "Kareem UI", system-ui, sans-serif; }
 .cv-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; font: 400 1rem "Kareem UI", system-ui, sans-serif; }
 
-.topics { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ed-line); }
-.topics li { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--ed-line); max-width: none; line-height: 1.9; }
-.topics a { font-weight: 700; text-decoration: none; color: var(--ed-ink); font-family: "Kareem UI", system-ui, sans-serif; }
-.topics a:hover { color: var(--ed-accent); }
-.topics span { color: var(--ed-muted); }
 
 .garden-recent { border-top: 0; margin-block: 0 56px; padding: 0; }
 .garden-recent ul { border-top: 1px solid var(--ed-line); }
@@ -289,16 +252,12 @@ body:is([data-slug="index"], [data-slug="en/index"]) .intro h1 { margin: 0 0 18p
   .kareem-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 22px; }
   .kareem-nav a { white-space: nowrap; }
   article { font-size: 18px; }
-  .intro { padding-top: 28px; }
-  .intro img.portrait { width: 84px; height: 100px; margin-inline-end: 18px; }
-  body:is([data-slug="index"], [data-slug="en/index"]) .intro h1 { font-size: 1.7rem; }
   .cv-list > li { grid-template-columns: minmax(0, 1fr); }
   .cv-list time { grid-row: auto; grid-column: auto; text-align: start; padding: 0; order: -1; }
 }
 
 /* Blog index: compact rows grouped by year, small thumbnail at the side. */
 .kareem-listing { margin-top: 40px; }
-.kareem-listing > h2 { margin: 0 0 8px; border: 0; font: 700 1.05rem/1.7 "Kareem UI", system-ui, sans-serif; color: var(--ed-muted); }
 .note-year { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 0 20px; border-top: 1px solid var(--ed-line); }
 #quartz-body .note-year-label { margin: 0; padding-top: 22px; font: 700 1rem/1.6 "Kareem UI", system-ui, sans-serif; color: var(--ed-muted); }
 #quartz-body .note-grid { display: block; }
@@ -318,7 +277,7 @@ body:is([data-slug="index"], [data-slug="en/index"]) .intro h1 { margin: 0 0 18p
 .page-header { margin-top: 28px; }
 .breadcrumb-container { margin: 26px 0 6px; }
 .breadcrumb-element a { color: var(--ed-muted); background: none; }
-#quartz-body .article-title { margin: 8px 0 10px; font: 700 clamp(1.8rem, 4vw, 2.4rem)/1.5 "Kareem Naskh", serif; color: var(--ed-ink); }
+#quartz-body .article-title { margin: 8px 0 10px; font: 700 clamp(1.8rem, 4vw, 2.4rem)/1.5 "Kareem UI", system-ui, sans-serif; color: var(--ed-ink); }
 .content-meta { margin: 0 0 6px; }
 .page-header .tags { margin: 6px 0 0; gap: 6px; }
 #quartz-body .center > article { margin-block: 32px 56px; padding-top: 28px; border-top: 1px solid var(--ed-line); }
@@ -349,14 +308,14 @@ article hr::after { content: "⁂"; color: var(--ed-muted); letter-spacing: .4em
 }
 
 /* Body text always in Naskh with Arabic-friendly leading (overrides the theme's tight p rule). */
-#quartz-body article p, #quartz-body article li, #quartz-body article blockquote { font-family: "Kareem Naskh", serif; line-height: 2.05; }
+#quartz-body article p, #quartz-body article li, #quartz-body article blockquote { font-family: "Kareem UI", system-ui, sans-serif; line-height: 2.05; }
 #quartz-body article > p:first-of-type, #quartz-body article .markdown-preview-view > p:first-of-type { font-size: 1em; }
 html[lang^="en"] #quartz-body article p, html[lang^="en"] #quartz-body article li { font-family: system-ui, sans-serif; line-height: 1.85; }
 /* Keep the thumbnail on the same side for English posts too. */
 #quartz-body .note-card[dir="ltr"] { direction: rtl; }
 #quartz-body .note-card[dir="ltr"] .note-card-body { direction: ltr; text-align: left; }
-.intro .contact .external-icon, .cv-links .external-icon { display: none; }
-#quartz-body .cv-list p.org, #quartz-body .intro p.contact, #quartz-body .topics li { font-family: "Kareem UI", system-ui, sans-serif; line-height: 1.9; }
+.cv-links .external-icon { display: none; }
+#quartz-body .cv-list p.org { font-family: "Kareem UI", system-ui, sans-serif; line-height: 1.9; }
 /* Theme toggle: one centred icon, same box as search. */
 #quartz-body button.darkmode { width: 36px; min-width: 36px; height: 36px; padding: 0; margin: 0; display: inline-grid; place-items: center; border: 1px solid var(--ed-line); border-radius: 8px; background: transparent; color: var(--ed-muted); }
 #quartz-body button.darkmode:hover { color: var(--ed-ink); border-color: var(--ed-muted); }
@@ -365,12 +324,12 @@ html[lang^="en"] #quartz-body article p, html[lang^="en"] #quartz-body article l
 /* ───────────── Article prose (rich Markdown) ───────────── */
 #quartz-body article {
   --prose-size: 19px;
-  font: 400 var(--prose-size)/2 "Kareem Naskh", serif;
+  font: 400 var(--prose-size)/2 "Kareem UI", system-ui, sans-serif;
   color: var(--ed-ink);
   text-rendering: optimizeLegibility;
   font-kerning: normal;
 }
-#quartz-body article :is(p, li, dd, td, blockquote) { color: var(--ed-ink); font-family: "Kareem Naskh", serif; line-height: 2; }
+#quartz-body article :is(p, li, dd, td, blockquote) { color: var(--ed-ink); font-family: "Kareem UI", system-ui, sans-serif; line-height: 2; }
 #quartz-body article p { margin: 0 0 1.15em; }
 #quartz-body article :is(strong, b) { font-weight: 700; color: var(--ed-ink); }
 #quartz-body article em { font-style: normal; color: var(--ed-ink); text-decoration: underline dotted color-mix(in srgb, var(--ed-ink) 35%, transparent); text-underline-offset: 6px; }
@@ -456,13 +415,9 @@ html[lang^="en"] #quartz-body article, html[lang^="en"] #quartz-body article :is
 #quartz-body article .cv-list h3 { margin: 0; font-size: 1.08rem; line-height: 1.7; }
 #quartz-body article .cv-list :is(p:not(.org), li) { font-size: 1rem; line-height: 1.95; margin: 6px 0 0; }
 #quartz-body article .cv-list ul { margin: 6px 0 0; }
-#quartz-body article .cv-list > li, #quartz-body article .topics li { padding-inline-start: 0; }
+#quartz-body article .cv-list > li { padding-inline-start: 0; }
 #quartz-body article .cv-list > li::marker { content: none; }
-#quartz-body article .cv-list, #quartz-body article .topics, #quartz-body article .cv-links { padding-inline-start: 0; margin-bottom: 0; }
-#quartz-body article .intro h1 { font: 700 2.1rem/1.45 "Kareem UI", system-ui, sans-serif; }
-#quartz-body article .intro p { font-size: 1.1rem; line-height: 2.05; margin: 0 0 1em; }
-#quartz-body article .intro img.portrait { margin-block: 10px 12px; margin-inline: 0 28px; }
-@media (max-width: 720px) { #quartz-body article .intro h1 { font-size: 1.7rem; } }
+#quartz-body article .cv-list, #quartz-body article .cv-links { padding-inline-start: 0; margin-bottom: 0; }
 #quartz-body .explorer .mobile-explorer { color: var(--ed-muted); display: inline-grid; place-items: center; padding: 0; }
 #quartz-body .explorer .mobile-explorer svg { width: 18px; height: 18px; stroke: currentColor; fill: none; }
 #quartz-body .explorer .mobile-explorer:hover { color: var(--ed-ink); }
@@ -473,8 +428,6 @@ html[lang^="en"] #quartz-body article, html[lang^="en"] #quartz-body article :is
 #quartz-body article.note-card :is(p, time) { font-family: "Kareem UI", system-ui, sans-serif; line-height: 1.9; }
 #quartz-body article.note-card p { color: var(--ed-muted); margin: 0; }
 #quartz-body article.note-card li { padding: 0; }
-#quartz-body article .topics a { color: var(--ed-ink); font-weight: 700; text-decoration: none; font-family: "Kareem UI", system-ui, sans-serif; }
-#quartz-body article .topics a:hover { color: var(--ed-accent); }
 /* Search preview: each block follows its own language direction. */
 .search-layout .preview-container :is(p, li, h1, h2, h3, h4, blockquote) { unicode-bidi: plaintext; text-align: start; }
 .search-layout .result-card { unicode-bidi: plaintext; }
@@ -541,21 +494,14 @@ footer.kareem-footer a { color: var(--ed-muted); text-decoration: none; display:
 footer.kareem-footer a:hover { color: var(--ed-accent); }
 
 /* Projects and publications. */
-#quartz-body article .projects { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ed-line); }
-#quartz-body article .projects > li { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--ed-line); display: flex; flex-direction: column; gap: 2px; }
-#quartz-body article .projects > li > a, #quartz-body article .projects > li > b { font: 700 1.05rem/1.7 "Kareem UI", system-ui, sans-serif; color: var(--ed-ink); text-decoration: none; }
-#quartz-body article .projects > li > a:hover { color: var(--ed-accent); }
-#quartz-body article .projects span { font: 400 .98rem/1.9 "Kareem UI", system-ui, sans-serif; color: var(--ed-muted); }
 #quartz-body article .cv-list.pubs h3 { font-size: 1rem; line-height: 1.7; unicode-bidi: plaintext; text-align: start; }
 #quartz-body article .cv-list.pubs h3 a { color: var(--ed-ink); text-decoration: none; }
 #quartz-body article .cv-list.pubs h3 a:hover { color: var(--ed-accent); }
 
 /* English pages. */
-html[lang^="en"] #quartz-body article .intro p, html[lang^="en"] #quartz-body article :is(p, li) { font-family: "Kareem UI", system-ui, sans-serif; }
-html[lang^="en"] #quartz-body article .intro h1, html[lang^="en"] .page-title { font-family: "Kareem UI", system-ui, sans-serif; }
+html[lang^="en"] #quartz-body article :is(p, li) { font-family: "Kareem UI", system-ui, sans-serif; }
+html[lang^="en"] .page-title { font-family: "Kareem UI", system-ui, sans-serif; }
 html[lang^="en"] .sidebar, html[lang^="en"] .center, html[lang^="en"] footer { direction: ltr; }
-#quartz-body article .intro img.portrait { float: inline-start; display: block; width: 104px; height: 124px; max-width: none; object-fit: cover; border-radius: 6px; }
-@media (max-width: 720px) { #quartz-body article .intro img.portrait { width: 84px; height: 100px; margin-inline-end: 18px; } }
 
 /* ───────────── Clean reading (inspired by docs-style blogs, 2026-12) ───────────── */
 :root { --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
@@ -670,7 +616,6 @@ html[saved-theme="dark"] #quartz-body article pre { border-color: rgba(168, 196,
 #quartz-body article blockquote { border-inline-start-color: var(--ed-accent); }
 
 /* English homepage/About headings follow the same monospace style. */
-html[lang^="en"] #quartz-body article .intro h1 { font: 500 2.1rem/1.25 var(--mono); letter-spacing: -0.03em; }
 html[lang^="en"] #quartz-body article .cv h2 { font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; }
 
 /* ───────────── Landing page: hero, terminal, project cards (2026-12) ───────────── */
@@ -748,11 +693,8 @@ body:is([data-slug="index"], [data-slug="en/index"]) .garden-recent h2::after { 
 .home .pstat { color: var(--ed-muted); font: 400 .76rem var(--mono); direction: ltr; unicode-bidi: isolate; }
 
 /* Writing + YouTube lists. */
-.home-videos ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ed-line); }
-.home-videos li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--ed-line); }
 .home-videos a { color: var(--ed-ink); text-decoration: none; unicode-bidi: plaintext; font: 400 1rem/1.7 "Kareem UI", system-ui, sans-serif; }
 .home-videos a:hover { color: var(--ed-accent); }
-.home-videos .play { color: var(--rust); font-size: .7rem; margin-inline-end: 8px; }
 .home-videos time { color: var(--ed-muted); font: 400 .75rem var(--mono); }
 
 /* Home body sections sit in a readable width under the wide hero. */

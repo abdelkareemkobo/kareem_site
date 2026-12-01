@@ -16,7 +16,7 @@ configuration:
     cdnCaching: false
     typography:
       header: Kareem UI
-      body: Kareem Naskh
+      body: Kareem UI
       code: monospace
     colors:
       lightMode:

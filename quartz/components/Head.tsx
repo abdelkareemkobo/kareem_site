@@ -11,8 +11,10 @@ export default (() => {
     externalResources,
   }: QuartzComponentProps) => {
     const titleSuffix = cfg.pageTitleSuffix ?? ""
+    // Search results cut titles near 60 characters, so long titles drop the site-name suffix.
+    const baseTitle = String(fileData.frontmatter?.title ?? i18n(cfg.locale).propertyDefaults.title)
     const title =
-      String(fileData.frontmatter?.seoTitle ?? (fileData.frontmatter?.title ?? i18n(cfg.locale).propertyDefaults.title) + titleSuffix)
+      String(fileData.frontmatter?.seoTitle ?? (baseTitle.length + titleSuffix.length > 60 ? baseTitle : baseTitle + titleSuffix))
     const description =
       fileData.frontmatter?.socialDescription ??
       fileData.frontmatter?.description ??
@@ -80,8 +82,10 @@ export default (() => {
         <link rel="alternate" type="application/rss+xml" title="مدونة عبدالكريم" href={`${baseDir}/blog/feed.xml`} />
         <link rel="alternate" type="application/rss+xml" title="ملاحظات عبدالكريم" href={`${baseDir}/til/index.xml`} />
         {fileData.frontmatter?.series === "embedding" && <link rel="alternate" type="application/rss+xml" title="Embedding Models & Vector Search" href={`${baseDir}/blog/posts/nlp/embedding_world/index.xml`} />}
-        {language.startsWith("ar") && <link rel="preload" href={`${baseDir}/static/fonts/noto-naskh-arabic-arabic-500-normal.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />}
-        <link rel="preload" href={`${baseDir}/static/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />
+        {(language.startsWith("ar")
+          ? ["ibm-plex-sans-arabic-arabic-400-normal", "ibm-plex-sans-arabic-arabic-700-normal"]
+          : ["ibm-plex-sans-arabic-latin-400-normal", "jetbrains-mono-latin-500-normal"]
+        ).map(font => <link rel="preload" href={`${baseDir}/static/fonts/${font}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />)}
         {(() => {
           const pairs: Record<string, [string, string]> = { "index": ["/", "/en/index.html"], "en/index": ["/", "/en/index.html"], "about": ["/about.html", "/en/about.html"], "en/about": ["/about.html", "/en/about.html"] }
           const pair = pairs[String(fileData.slug)]
@@ -92,7 +96,10 @@ export default (() => {
           </> : null
         })()}
         <link rel="apple-touch-icon" href={`${baseDir}/static/icon.png`} />
-        <meta name="robots" content={fileData.slug === "404" ? "noindex, follow" : "max-image-preview:large"} />
+        <meta name="robots" content={
+          // Auto-generated folder listings and tag pages are thin duplicates: keep them out of search, follow their links.
+          fileData.slug === "404" || String(fileData.slug).startsWith("tags/") || String(fileData.slug) === "tags" || (String(fileData.slug).endsWith("/index") && fileData.frontmatter?.publish !== true)
+            ? "noindex, follow" : "max-image-preview:large"} />
         {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}
 
         <meta property="og:site_name" content={cfg.pageTitle}></meta>

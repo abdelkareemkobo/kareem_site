@@ -48,6 +48,37 @@ export async function optimizeOutput(output) {
     }
     return info
   }
+  // List thumbnails are shown at 128×96; a 256×192 crop keeps them sharp on retina screens.
+  const thumbs = new Map()
+  async function thumbnail(relative) {
+    if (thumbs.has(relative)) return thumbs.get(relative)
+    let result = null
+    try {
+      const bytes = await fs.readFile(path.join(output, relative))
+      const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 24)
+      const asset = `assets/thumbs/${hash}-256x192.webp`
+      await fs.mkdir(path.join(output, 'assets/thumbs'), { recursive: true })
+      await fs.writeFile(path.join(output, asset), await sharp(bytes, { animated: false }).rotate().resize(256, 192, { fit: 'cover', position: 'attention' }).webp({ quality: 72, effort: 5 }).toBuffer())
+      result = asset
+    } catch {}
+    thumbs.set(relative, result)
+    return result
+  }
+  const cards = new Map()
+  async function socialCard(relative) {
+    if (cards.has(relative)) return cards.get(relative)
+    let result = null
+    try {
+      const bytes = await fs.readFile(path.join(output, relative))
+      const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 24)
+      const asset = `assets/og/${hash}-1200x630.jpg`
+      await fs.mkdir(path.join(output, 'assets/og'), { recursive: true })
+      await fs.writeFile(path.join(output, asset), await sharp(bytes, { animated: false }).rotate().flatten({ background: '#f1efe6' }).resize(1200, 630, { fit: 'cover', position: 'attention' }).jpeg({ quality: 82, mozjpeg: true }).toBuffer())
+      result = asset
+    } catch {}
+    cards.set(relative, result)
+    return result
+  }
   // A small, correctly typed favicon replaces the old SVG stored in an .ico file.
   try { await sharp(path.join(output, 'static/favicon.ico')).resize(48, 48).png().toFile(path.join(output, 'static/favicon.png')) } catch {}
   const searchFile = path.join(output, 'static/contentIndex.json')
@@ -68,8 +99,10 @@ export async function optimizeOutput(output) {
     let hasMath = false
     let hasMermaid = false
     let hasCode = false
-    visit(tree, 'element', node => {
+    const thumbNodes = new Set()
+    visit(tree, 'element', (node, _index, parent) => {
       const p = node.properties
+      if (node.tagName === 'img' && parent?.tagName === 'a' && Array.isArray(parent.properties.className) && parent.properties.className.includes('note-cover')) thumbNodes.add(node)
       for (const key of node.tagName === 'link' ? ['href'] : node.tagName === 'script' ? ['src'] : []) {
         const local = localURL(p[key], file)
         if (local && assetVersions.has(local.relative)) p[key] = `/${local.relative}?v=${assetVersions.get(local.relative)}`
@@ -111,6 +144,10 @@ export async function optimizeOutput(output) {
       if (file === 'index.html' && index === 0) p.fetchPriority = 'high'
       const local = localURL(p.src, file)
       if (!local || !paths.has(local.relative)) continue
+      if (thumbNodes.has(node)) {
+        const small = await thumbnail(local.relative)
+        if (small) { p.src = '/' + small; p.width = 256; p.height = 192; delete p.srcSet; delete p.sizes; continue }
+      }
       const info = await imageInfo(local.relative)
       if (!info) continue
       if (!p.width && !p.height) { p.width = info.width; p.height = info.height }
@@ -121,15 +158,24 @@ export async function optimizeOutput(output) {
         p.sizes = '(max-width: 800px) calc(100vw - 32px), (max-width: 1200px) calc(100vw - 290px), 750px'
       }
     }
-    // Supply dimensions for social images without guessing remote image sizes.
+    // Social previews: a 1200×630 JPEG works on every network (WebP and multi-MB
+    // images often show no preview on LinkedIn/WhatsApp).
     let social
     visit(tree, 'element', node => { if (node.tagName === 'meta' && node.properties.property === 'og:image') social = node.properties.content })
     const socialFile = social && localURL(social, file)
     if (socialFile && paths.has(socialFile.relative)) {
-      const info = await imageInfo(socialFile.relative)
-      if (info) visit(tree, 'element', node => {
-        if (node.tagName === 'head') for (const [key, value] of [['width', info.width], ['height', info.height]]) node.children.push({ type: 'element', tagName: 'meta', properties: { property: 'og:image:' + key, content: String(value) }, children: [] })
-      })
+      const card = await socialCard(socialFile.relative)
+      if (card) {
+        const url = `https://kareemai.com/${card}`
+        visit(tree, 'element', node => {
+          const p = node.properties
+          if (node.tagName === 'meta' && ['og:image', 'og:image:url'].includes(p.property)) p.content = url
+          if (node.tagName === 'meta' && p.name === 'twitter:image') p.content = url
+          if (node.tagName === 'meta' && p.property === 'og:image:type') p.content = 'image/jpeg'
+          if (node.tagName === 'script' && p.type === 'application/ld+json') for (const child of node.children) if (child.type === 'text') child.value = child.value.replaceAll(social, url)
+          if (node.tagName === 'head') for (const [key, value] of [['width', 1200], ['height', 630]]) node.children.push({ type: 'element', tagName: 'meta', properties: { property: 'og:image:' + key, content: String(value) }, children: [] })
+        })
+      }
     }
     await fs.writeFile(target, toHtml(tree, { allowDangerousHtml: true }))
   }

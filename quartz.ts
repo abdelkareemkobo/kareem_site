@@ -118,7 +118,11 @@ function adaptUI(component: QuartzComponent): QuartzComponent {
     adapted = Object.assign(((props) => String(props.fileData.slug).startsWith("tags/") ? null : component(props)) as QuartzComponent, component)
   }
   if (component.name === "ArticleTitle") {
-    adapted = Object.assign(((props) => String(props.fileData.slug).startsWith("tags/") ? h("h1", { class: "article-title", dir: "rtl" }, tagLabel(String(props.fileData.slug).slice(5))) : component(props)) as QuartzComponent, component)
+    adapted = Object.assign(((props) => {
+      const slug = String(props.fileData.slug)
+      if (slug === "index" || slug === "en/index") return null // the hero has the page's only <h1>
+      return slug.startsWith("tags/") ? h("h1", { class: "article-title", dir: "rtl" }, tagLabel(slug.slice(5))) : component(props)
+    }) as QuartzComponent, component)
   }
   if (component.name === "Footer") {
     adapted = Object.assign(((props) => {

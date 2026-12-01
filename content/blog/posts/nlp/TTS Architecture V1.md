@@ -103,7 +103,7 @@ On Seed-TTS benchmark (WER ↓):
 Spark-TTS beats an 8B model with only **0.5B parameters**.
 #ai/voice/tts/paper
 
-# Inworld TTS-1 Paper — Study Notes
+## Inworld TTS-1 Paper — Study Notes
 
 ### What is Inworld TTS AI
 
