@@ -50,6 +50,19 @@ export async function refreshStats(root, { force = false } = {}) {
       .slice(0, 4)
   }
 
+  // Video thumbnails are served from the site itself, so pages make no requests to YouTube.
+  const thumbs = path.join(root, 'quartz', 'static', 'yt')
+  await fs.mkdir(thumbs, { recursive: true })
+  for (const video of next.videos ?? []) {
+    const target = path.join(thumbs, `${video.id}.jpg`)
+    if (await fs.access(target).then(() => true, () => false)) continue
+    await settle(`thumbnail ${video.id}`, async () => {
+      const response = await fetch(`https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`, { signal: AbortSignal.timeout(8000) })
+      if (!response.ok) throw new Error(String(response.status))
+      await fs.writeFile(target, Buffer.from(await response.arrayBuffer()))
+    })
+  }
+
   next.updated = new Date().toISOString()
   await fs.mkdir(path.dirname(file), { recursive: true })
   await fs.writeFile(file, JSON.stringify(next, null, 2) + '\n')

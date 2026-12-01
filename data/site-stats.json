@@ -43,8 +43,8 @@
   },
   "hfModelCount": 34,
   "hfDatasetCount": 25,
-  "hfDatasetDownloads": 24425,
-  "hfDownloads": 40582,
+  "hfDatasetDownloads": 24439,
+  "hfDownloads": 40596,
   "videos": [
     {
       "id": "KGX2oiUu46I",
@@ -67,5 +67,5 @@
       "date": "2026-06-24"
     }
   ],
-  "updated": "2026-12-01T11:00:41.444Z"
+  "updated": "2026-12-01T12:09:30.351Z"
 }

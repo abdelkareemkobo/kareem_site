@@ -39,6 +39,37 @@ const terminal = [
   ["seo-otter audit kareemai.com", "→ SEO audit from Search Console data"],
 ]
 
+
+// Career journey, oldest first. `metrics` count up when the stop scrolls into view.
+const stopIcons: Record<string, string> = {
+  cap: `<path d="M4 18l20-9 20 9-20 9z"/><path d="M12 22v10c0 3 6 6 12 6s12-3 12-6V22"/><path d="M44 18v12" class="accent-stroke"/><circle cx="44" cy="32" r="2" class="accent-fill"/>`,
+  match: `<path d="M8 6h18l6 6v30H8z"/><path d="M14 18h12M14 23h12M14 28h8"/><circle cx="34" cy="32" r="7" class="accent-stroke"/><path d="M31 32l2 2 4-4" class="accent-stroke"/>`,
+  community: `<circle cx="24" cy="12" r="5"/><circle cx="10" cy="34" r="5"/><circle cx="38" cy="34" r="5"/><path d="M21 16l-8 13M27 16l8 13M15 34h18" /><circle cx="24" cy="12" r="1.6" class="accent-fill"/>`,
+  building: `<path d="M8 42V16l12-6v32M20 42V20l20 6v16"/><path d="M4 42h40"/><path d="M13 20v2M13 27v2M13 34v2M27 29v2M33 29v2M27 35v2M33 35v2" class="accent-stroke"/>`,
+  pulse: `<path d="M24 41S6 30 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 12-18 23-18 23z"/><path d="M10 24h8l3-6 4 11 3-5h10" class="accent-stroke"/>`,
+  eye: `<path d="M4 24s7-13 20-13 20 13 20 13-7 13-20 13S4 24 4 24z"/><circle cx="24" cy="24" r="6" class="accent-stroke"/><circle cx="24" cy="24" r="2" class="accent-fill"/>`,
+  spark: `<path d="M20 6l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/><path d="M36 28l1.6 4.4L42 34l-4.4 1.6L36 40l-1.6-4.4L30 34l4.4-1.6z" class="accent-stroke"/>`,
+  flag: `<path d="M10 44V6"/><path d="M10 8h24l-5 7 5 7H10" class="accent-stroke"/>`,
+}
+type Stop = { icon: string; when: { ar: string; en: string }; role: { ar: string; en: string }; org: string; where: { ar: string; en: string }; notes: { ar: string[]; en: string[] }; metrics?: { from: number; to: number; unit: string; label: { ar: string; en: string } }[] }
+const journey: Stop[] = [
+  { icon: "cap", when: { ar: "2020 – 2024", en: "2020 – 2024" }, role: { ar: "بكالوريوس علوم الحاسب", en: "BSc Computer Science" }, org: "Kafrelsheikh University", where: { ar: "مصر · المعدل 3.54", en: "Egypt · GPA 3.54" },
+    notes: { ar: ["مشروع التخرج: تطبيق يحلّل بكاء الرضّع بالذكاء الاصطناعي."], en: ["Graduation project: an AI app that analyses infant cries."] } },
+  { icon: "match", when: { ar: "نوفمبر 2023 – مايو 2024", en: "Nov 2023 – May 2024" }, role: { ar: "مهندس تعلّم آلي", en: "Machine Learning Engineer" }, org: "Repotech", where: { ar: "عن بُعد", en: "Remote" },
+    notes: { ar: ["نظام ATS يطابق السير الذاتية مع الوظائف باستخدام NLP ونماذج اللغة."], en: ["An ATS that matches CVs to jobs with NLP and LLMs."] } },
+  { icon: "community", when: { ar: "نوفمبر 2024 – أكتوبر 2025", en: "Nov 2024 – Oct 2025" }, role: { ar: "باحث تعلّم آلي", en: "Machine Learning Researcher" }, org: "NAMAA Community", where: { ar: "مجتمع مفتوح المصدر · دوام جزئي", en: "Open source · Part-time" },
+    notes: { ar: ["نماذج عربية للغة والتضمين وOCR والتعرّف على الكلام.", "مشرف في مجتمع NAMAA."], en: ["Arabic LLMs, embeddings, OCR and speech models.", "Maintainer in the NAMAA community."] } },
+  { icon: "building", when: { ar: "أبريل – ديسمبر 2025", en: "Apr – Dec 2025" }, role: { ar: "مهندس ذكاء اصطناعي", en: "AI Engineer" }, org: "xBites", where: { ar: "منصة عقارية · عن بُعد", en: "Real-estate platform · Remote" },
+    notes: { ar: ["بحث دلالي عبر 500 مشروع، ومساعد RAG، ووكلاء متعددون."], en: ["Semantic search across 500 projects, a RAG assistant and multi-agent workflows."] },
+    metrics: [{ from: 30, to: 92, unit: "%", label: { ar: "دقة البحث", en: "search accuracy" } }, { from: 90, to: 15, unit: "s", label: { ar: "زمن سير العمل", en: "broker workflow" } }] },
+  { icon: "pulse", when: { ar: "أبريل – يوليو 2026", en: "Apr – Jul 2026" }, role: { ar: "مهندس ذكاء اصطناعي طبي", en: "AI Medical Engineer" }, org: "GraviLog", where: { ar: "الإمارات · عن بُعد · دوام جزئي", en: "UAE · Remote · Part-time" },
+    notes: { ar: ["تطبيقات طبية بالذكاء الاصطناعي باستخدام Python والتعلّم العميق."], en: ["Medical AI applications with Python and deep learning."] } },
+  { icon: "eye", when: { ar: "يوليو 2026", en: "Jul 2026" }, role: { ar: "مهندس رؤية حاسوبية", en: "Computer Vision Engineer" }, org: "Upwork", where: { ar: "عمل حر", en: "Freelance" },
+    notes: { ar: ["نماذج لتوليد الفن واستنساخ الصوت.", "تحسين أداء خدمات عقارية ويوتيوب."], en: ["Generative art models and voice cloning.", "Faster backends for real-estate and YouTube services."] } },
+  { icon: "spark", when: { ar: "يوليو – أكتوبر 2026", en: "Jul – Oct 2026" }, role: { ar: "مهندس ذكاء اصطناعي توليدي", en: "Generative AI Engineer" }, org: "Nancy AI", where: { ar: "عن بُعد · دوام كامل", en: "Remote · Full-time" },
+    notes: { ar: ["بناء منتجات بالذكاء الاصطناعي التوليدي."], en: ["Building generative AI products."] } },
+]
+
 export default (() => {
   const Home: QuartzComponent = ({ fileData }) => {
     const slug = String(fileData.slug)
@@ -95,6 +126,36 @@ export default (() => {
           </div>
         })}</div>
       </section>
+
+      <section class="journey" id="journey">
+        <h2 class="home-label">{en ? "Experience" : "الخبرات"}</h2>
+        <ol class="journey-road">
+          {journey.map((stop, i) => <li class="stop reveal" style={`--i:${i}`}>
+            <div class="stop-node">{svg(stopIcons[stop.icon])}</div>
+            <details class="stop-card" open={!!stop.metrics || i === journey.length - 1}>
+              <summary>
+                <span class="stop-when">{en ? stop.when.en : stop.when.ar}</span>
+                <span class="stop-role">{en ? stop.role.en : stop.role.ar}</span>
+                <span class="stop-org">{stop.org} · {en ? stop.where.en : stop.where.ar}</span>
+              </summary>
+              <ul class="stop-notes">{(en ? stop.notes.en : stop.notes.ar).map(n => <li>{n}</li>)}</ul>
+              {stop.metrics && <div class="stop-metrics">{stop.metrics.map(m => <div class="metric">
+                <b dir="ltr"><span data-from={m.from}>{m.from}</span>{m.unit} → <span data-count-to={m.to} data-from={m.from}>{m.to}</span>{m.unit}</b>
+                <small>{en ? m.label.en : m.label.ar}</small>
+              </div>)}</div>}
+            </details>
+          </li>)}
+          <li class="stop stop-next reveal" style={`--i:${journey.length}`}>
+            <div class="stop-node">{svg(stopIcons.flag)}</div>
+            <div class="stop-card stop-cta">
+              <span class="stop-when">{en ? "Next" : "التالي"}</span>
+              <span class="stop-role">{en ? "Your Arabic NLP or applied AI project?" : "مشروعك القادم في NLP العربية أو الذكاء الاصطناعي التطبيقي؟"}</span>
+              <a class="btn-mini" href="mailto:kareem01095134688@gmail.com">{en ? "Get in touch" : "تواصل معي"}</a>
+            </div>
+          </li>
+        </ol>
+        <p class="journey-more"><a href={en ? "/en/about.html" : "/about.html"}>{en ? "Full CV" : "السيرة الكاملة"}</a></p>
+      </section>
     </div>
   }
 
@@ -129,6 +190,39 @@ export default (() => {
       new IntersectionObserver(([e]) => { visible = e.isIntersecting && !document.hidden; }).observe(term);
       document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
       loop();
+    };
+    document.addEventListener('nav', start);
+    start();
+  })();
+  ;(() => {
+    // Journey: cards slide in, the road fills as you scroll, metrics count when visible.
+    const start = () => {
+      const road = document.querySelector('.journey-road');
+      if (!road || road.dataset.ready) return;
+      road.dataset.ready = '1';
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const stops = [...road.querySelectorAll('.reveal')];
+      const count = (el) => {
+        const from = +el.dataset.from, to = +el.dataset.countTo, t0 = performance.now(), dur = 1200;
+        const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      };
+      if (reduce) { stops.forEach(s => s.classList.add('in')); road.style.setProperty('--progress', 1); return; }
+      road.classList.add('animate');
+      const seen = new IntersectionObserver((entries) => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in'); seen.unobserve(e.target);
+        e.target.querySelectorAll('[data-count-to]').forEach(count);
+      }), { rootMargin: '0px 0px -12% 0px' });
+      stops.forEach(s => seen.observe(s));
+      let ticking = false;
+      const fill = () => { ticking = false; const r = road.getBoundingClientRect(); const p = (innerHeight * 0.7 - r.top) / r.height; road.style.setProperty('--progress', Math.max(0, Math.min(1, p)).toFixed(3)); };
+      const onScroll = () => {
+        if (!document.contains(road)) { removeEventListener('scroll', onScroll); return; } // left the page
+        if (!ticking) { ticking = true; requestAnimationFrame(fill); }
+      };
+      addEventListener('scroll', onScroll, { passive: true });
+      fill();
     };
     document.addEventListener('nav', start);
     start();

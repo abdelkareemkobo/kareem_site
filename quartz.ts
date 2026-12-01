@@ -6,6 +6,7 @@ import Contents, { SideContents } from "./quartz/components/KareemContents"
 import Tags, { tagLabel } from "./quartz/components/KareemTags"
 import ArticleEnd from "./quartz/components/KareemArticleEnd"
 import Home from "./quartz/components/KareemHome"
+import BacklinkTree from "./quartz/components/KareemBacklinks"
 import { QuartzComponent } from "./quartz/components/types"
 import { h, cloneElement } from "preact"
 import { QuartzPageTypePluginInstance } from "./quartz/plugins/types"
@@ -56,6 +57,7 @@ navigation.afterDOMLoaded = `(() => {
 const listing = Listing()
 const articleEnd = ArticleEnd()
 const home = Home()
+const backlinkTree = BacklinkTree()
 const contents = Contents()
 const sideContents = SideContents()
 const metadataWrappers = new Map<QuartzComponent, QuartzComponent>()
@@ -159,9 +161,9 @@ for (const slots of [layout.defaults, ...Object.values(layout.byPageType)]) {
   for (const position of ["left", "right", "beforeBody", "afterBody", "header"] as const) slots[position] = slots[position]?.map(adaptUI)
   slots.header = [...(slots.header ?? []), navigation]
   slots.right = slots.right?.filter(component => component.name !== "TableOfContents")
-  slots.right = [sideContents, ...(slots.right ?? [])]
+  slots.right = [sideContents, ...(slots.right ?? []).filter(component => component.name !== "Backlinks")]
   slots.beforeBody = [...(slots.beforeBody ?? []), contents, home]
-  slots.afterBody = [listing, articleEnd, ...(slots.afterBody ?? [])]
+  slots.afterBody = [listing, articleEnd, backlinkTree, ...(slots.afterBody ?? [])]
   slots.beforeBody = slots.beforeBody?.map(component => {
     if (component.name !== "ContentMetadata") return component
     let wrapped = metadataWrappers.get(component)

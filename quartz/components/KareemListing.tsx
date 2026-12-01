@@ -25,7 +25,10 @@ export default (() => {
           : <><a href="/blog/feed.html">جميع المقالات</a> · <a href="/til/index.html">الملاحظات القصيرة</a></>}</p>
         {videos.length > 0 && <div class="home-videos">
           <h2>{english ? "On YouTube" : "على يوتيوب"}</h2>
-          <ul>{videos.map(v => <li><a href={`https://www.youtube.com/watch?v=${v.id}`} dir="auto"><span class="play" aria-hidden="true">▶</span>{v.title}</a><time>{v.date}</time></li>)}</ul>
+          <div class="video-grid">{videos.map(v => <a class="vcard" href={`https://www.youtube.com/watch?v=${v.id}`}>
+            <span class="vthumb"><img src={`/static/yt/${v.id}.jpg`} alt="" width="320" height="180" loading="lazy" decoding="async" /><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span></span>
+            <span class="vbody"><span class="vtitle" dir="auto">{v.title}</span><time>{v.date}</time></span>
+          </a>)}</div>
           <p><a href="https://www.youtube.com/@abdelkareemai">{english ? "All videos" : "كل الفيديوهات"}</a></p>
         </div>}
       </section>
