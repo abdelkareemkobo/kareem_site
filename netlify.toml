@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build && npm run verify"
+  command = "bun install --frozen-lockfile && bun run build && bun run verify"
   publish = "public"
 
 [build.processing.html]
@@ -7,6 +7,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  BUN_VERSION = "1.4.5"
+  BUN_FLAGS = "--frozen-lockfile"
+  # Use the build command for installation if the image falls back to npm detection.
+  NPM_FLAGS = "--version"
   KAREEM_PUBLISHED_ONLY = "1"
 
 [context.production.environment]
@@ -53,7 +57,7 @@
     Cache-Control = "public, max-age=0, must-revalidate"
 
 [context.deploy-preview]
-  command = "npm run build && npm run verify && printf '/*\n  X-Robots-Tag: noindex\n' > public/_headers"
+  command = "bun install --frozen-lockfile && bun run build && bun run verify && printf '/*\n  X-Robots-Tag: noindex\n' > public/_headers"
 
 [context.branch-deploy]
-  command = "npm run build && npm run verify && printf '/*\n  X-Robots-Tag: noindex\n' > public/_headers"
+  command = "bun install --frozen-lockfile && bun run build && bun run verify && printf '/*\n  X-Robots-Tag: noindex\n' > public/_headers"

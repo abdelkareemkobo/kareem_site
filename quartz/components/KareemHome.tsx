@@ -176,6 +176,7 @@ export default (() => {
       return <div class="home projects-page" dir={en ? "ltr" : "rtl"}>
         <p class="projects-intro">{en ? "Things I built or helped build, with links to the write-ups. Most are open source." : "مشاريع بنيتها أو شاركت في بنائها، ومعها روابط لما كتبته عنها. أغلبها مفتوح المصدر."}</p>
         <div class="projects-grid">{projects.map(p => projectCard(p, en, s))}</div>
+        <p class="journey-more"><a href={en ? "/en/digital-art/index.html" : "/digital-art/index.html"}>{en ? "Explore Digital Art" : "تصفّح معرض الفن الرقمي"}</a></p>
         <h2 class="home-label">{t.drafts}</h2>
         <div class="projects-grid">{drafts.map(d => <div class="pcard pcard-draft">
           <div class="pcard-icon">{svg(icons.pen)}</div>
@@ -248,7 +249,7 @@ export default (() => {
       <section class="projects-grid-wrap" id="projects">
         <h2 class="home-label">{t.projectsTitle}</h2>
         <div class="projects-grid">{projects.filter(p => !p.extra).map(p => projectCard(p, en, s))}</div>
-        <p class="journey-more"><a href="/publish.html">{t.allProjects}</a></p>
+        <p class="journey-more"><a href="/publish.html">{t.allProjects}</a> · <a href={en ? "/en/digital-art/index.html" : "/digital-art/index.html"}>{en ? "Digital Art" : "فن رقمي"}</a></p>
       </section>
 
       {journeySection(en)}

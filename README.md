@@ -28,23 +28,23 @@ New notes default to `section: blog`. Use `section: til` for the TIL listing/fee
 
 Hidden folders, `.obsidian`, `.trash`, dependency/build folders, and Quartz runtime files are excluded. `content/` remains a convenient home for the imported website notes; it is no longer a required publishing location. The original Quarto copies remain unchanged.
 
-**A property change affects the next build/deployment.** It does not independently upload anything. While `npm run preview` is running, it watches notes and attachments throughout the vault and rebuilds on changes; refresh the browser to see them. Commit the refreshed approved export to the website repository to trigger deployment.
+**A property change affects the next build/deployment.** It does not independently upload anything. While `bun run preview` is running, it watches notes and attachments throughout the vault and rebuilds on changes; refresh the browser to see them. Commit the refreshed approved export to the website repository to trigger deployment.
 
 ## Preview locally
 
-From this project's folder, with Node 22+ installed:
+From this project's folder, with Bun 1.4.5 and Node 22+ installed:
 
 ```sh
-npm ci
-npm run preview
+bun install --frozen-lockfile
+bun run preview
 ```
 
-Open http://localhost:8088. Content edits rebuild the preview; refresh the browser afterward. Stop with Ctrl+C. To use another port: `PORT=8090 npm run preview`.
+Open http://localhost:8088. Content edits rebuild the preview; refresh the browser afterward. Stop with Ctrl+C. Set `PORT=8090 bun run preview` to use another port.
 
 ```sh
-npm run build
-npm run verify
-npm run typecheck
+bun run build
+bun run verify
+bun run typecheck
 ```
 
 The static website is generated in `public/`. Successful local builds also update `published/`, a portable copy containing only approved notes and their referenced media. This is generated automatically; edit the original Obsidian notes, not these copies. Verification checks every imported note's local links and embedded media, SEO metadata, JSON-LD, Arabic/English direction, RSS/sitemap presence, and exclusion of an unpublished note and unrelated attachment.
@@ -68,7 +68,7 @@ This is a working Quartz preview, not an exact copy of the Quarto theme. Portfol
 
 The website repository is `abdelkareemkobo/kareem_site`. Its `master` branch builds and deploys `public/` through `.github/workflows/deploy.yml` to the existing `kareemai.com` domain. Pull requests run verification without publishing.
 
-Before pushing, run `npm run build`, `npm run verify`, and `npm run typecheck`, then commit the updated `published/` export. Cloud builds use `KAREEM_PUBLISHED_ONLY=1` and never read the private vault. Only approved notes and referenced media belong in this public repository; keep unpublished notes in the vault outside this checkout.
+Before pushing, run `bun run build`, `bun run verify`, and `bun run typecheck`, then commit the updated `published/` export. Cloud builds use `KAREEM_PUBLISHED_ONLY=1` and never read the private vault. Only approved notes and referenced media belong in this public repository; keep unpublished notes in the vault outside this checkout.
 
 The Things theme uses pinned Quartz theme packages, a cached stylesheet, Arabic fonts, and responsive site navigation. Graph and backlinks are visible by default, with a bounded scrollable backlinks list. GitHub Pages retains legacy `.html` addresses with canonical, noindex redirect pages; these are browser redirects because Pages does not support custom HTTP redirect rules. RSS keeps the original article identities.
 
@@ -76,13 +76,13 @@ The original Quarto history and `gh-pages` branch are retained for rollback. `ne
 
 ## Implementation notes
 
-Quartz is based on the official v5.0.0 tag. Community plugins use official compiled npm releases pinned by `package-lock.json`; `scripts/setup-plugins.mjs` connects them to Quartz. This avoids the upstream Git installer's problem with spaces in vault paths. Small core adjustments add canonical/social metadata, per-page direction, shared frontmatter types, and support for the ignored publishing snapshot. Keep these changes when updating Quartz.
+Quartz is based on the official v5.0.0 tag. Community plugins use official compiled registry releases pinned by `bun.lock`. `scripts/setup-plugins.mjs` connects them to Quartz. This avoids the upstream Git installer's problem with spaces in vault paths. Small core adjustments add canonical/social metadata, per-page direction, shared frontmatter types, and support for the ignored publishing snapshot. Keep these changes when updating Quartz.
 
-`scripts/migrate-quarto.py` is an import record, not part of the publishing workflow. It refuses to overwrite existing notes. Publishing requires only Node/npm; Pandoc, Python, and Quarto are not required.
+`scripts/migrate-quarto.py` is an import record, not part of the publishing workflow. It refuses to overwrite existing notes. Bun installs dependencies and runs the project commands. Quartz and the publishing scripts run on Node.js.
 
 ## Regression checks
 
-`npm run test:publishing` exercises arbitrary vault locations, moving/renaming notes and images, duplicate basenames, image paths with spaces, aliases/headings/transclusions, and privacy. It also renders a real Quartz fixture before and after a move and confirms that full-content RSS keeps the same GUID and working image URLs. `npm run verify` runs these checks and audits the generated personal site.
+`bun run test:publishing` exercises arbitrary vault locations, moving/renaming notes and images, duplicate basenames, image paths with spaces, aliases/headings/transclusions, and privacy. It also renders a real Quartz fixture before and after a move and confirms that full-content RSS keeps the same GUID and working image URLs. `bun run verify` runs these checks and audits the generated personal site.
 
 ## SEO, performance and Arabic review — 14 October 2026
 

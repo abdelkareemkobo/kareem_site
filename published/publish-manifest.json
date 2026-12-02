@@ -49,7 +49,17 @@
     "blog/posts/speech_recognition/my_dream_job_at_tarteel.md",
     "blog/posts/tools_reviews/super_productivity_app.md",
     "blog/voice/arabic_turn_detection.md",
+    "digital-art/freebuds.md",
+    "digital-art/index.md",
+    "digital-art/khati.md",
+    "digital-art/watch-faces.md",
+    "digital-art/watch-gt4.md",
     "en/about.md",
+    "en/digital-art/freebuds.md",
+    "en/digital-art/index.md",
+    "en/digital-art/khati.md",
+    "en/digital-art/watch-faces.md",
+    "en/digital-art/watch-gt4.md",
     "en/index.md",
     "index.md",
     "papers.md",
@@ -151,6 +161,11 @@
     "assets/791bb7f14f810938c24a0fcd.webp",
     "assets/a3c56c87e2df2c2338d7774b.webp",
     "assets/f1203d423b9dac450618e9af.png",
+    "assets/4dcf15103fb5ad421dbaa891.png",
+    "assets/d8290a65b4fac9ff5d18b5f4.png",
+    "assets/7d6c7c495a61aa6b35ab440b.png",
+    "assets/fd10e25d1a17083312f21987.png",
+    "assets/e77a146fd55d9b51fc01ba4c.png",
     "assets/3c69dc492e850e0e0f753d91.webp",
     "assets/1d686d166c6d0ea6f62985ca.webp",
     "assets/f34a88c9de637741a036d1d7.webp",
@@ -408,9 +423,59 @@
       "section": "blog"
     },
     {
+      "note": "digital-art/freebuds.md",
+      "permalink": "/digital-art/freebuds",
+      "section": "digital-art"
+    },
+    {
+      "note": "digital-art/index.md",
+      "permalink": "/digital-art/index",
+      "section": "page"
+    },
+    {
+      "note": "digital-art/khati.md",
+      "permalink": "/digital-art/khati",
+      "section": "digital-art"
+    },
+    {
+      "note": "digital-art/watch-faces.md",
+      "permalink": "/digital-art/watch-faces",
+      "section": "digital-art"
+    },
+    {
+      "note": "digital-art/watch-gt4.md",
+      "permalink": "/digital-art/watch-gt4",
+      "section": "digital-art"
+    },
+    {
       "note": "en/about.md",
       "permalink": "/en/about",
       "section": "page"
+    },
+    {
+      "note": "en/digital-art/freebuds.md",
+      "permalink": "/en/digital-art/freebuds",
+      "section": "digital-art"
+    },
+    {
+      "note": "en/digital-art/index.md",
+      "permalink": "/en/digital-art/index",
+      "section": "page"
+    },
+    {
+      "note": "en/digital-art/khati.md",
+      "permalink": "/en/digital-art/khati",
+      "section": "digital-art"
+    },
+    {
+      "note": "en/digital-art/watch-faces.md",
+      "permalink": "/en/digital-art/watch-faces",
+      "section": "digital-art"
+    },
+    {
+      "note": "en/digital-art/watch-gt4.md",
+      "permalink": "/en/digital-art/watch-gt4",
+      "section": "digital-art"
     },
     {
       "note": "en/index.md",

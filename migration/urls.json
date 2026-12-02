@@ -672,8 +672,92 @@
     "force": true
   },
   {
+    "old": "/digital-art/freebuds",
+    "current": "/digital-art/freebuds.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/digital-art/index",
+    "current": "/digital-art/index.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/digital-art",
+    "current": "/digital-art/index.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/digital-art/",
+    "current": "/digital-art/index.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/digital-art/khati",
+    "current": "/digital-art/khati.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/digital-art/watch-faces",
+    "current": "/digital-art/watch-faces.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/digital-art/watch-gt4",
+    "current": "/digital-art/watch-gt4.html",
+    "redirect": true,
+    "force": true
+  },
+  {
     "old": "/en/about",
     "current": "/en/about.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/digital-art/freebuds",
+    "current": "/en/digital-art/freebuds.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/digital-art/index",
+    "current": "/en/digital-art/index.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/digital-art",
+    "current": "/en/digital-art/index.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/digital-art/",
+    "current": "/en/digital-art/index.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/digital-art/khati",
+    "current": "/en/digital-art/khati.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/digital-art/watch-faces",
+    "current": "/en/digital-art/watch-faces.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/digital-art/watch-gt4",
+    "current": "/en/digital-art/watch-gt4.html",
     "redirect": true,
     "force": true
   },

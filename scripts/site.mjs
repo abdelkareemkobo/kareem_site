@@ -36,7 +36,7 @@ export async function stage() {
     const exported = path.join(root, 'published')
     let manifest
     try { manifest = JSON.parse(await fs.readFile(path.join(exported, 'publish-manifest.json'), 'utf8')) }
-    catch { throw new Error('No Obsidian vault or publishing export found. Run npm run export inside your vault before pushing this website repository, or set KAREEM_VAULT to the vault folder.') }
+    catch { throw new Error('No Obsidian vault or publishing export found. Run bun run export before pushing this website repository, or set KAREEM_VAULT to the vault folder.') }
     await fs.rm(path.join(root, '.publish-content'), { recursive: true, force: true })
     await fs.cp(path.join(exported, 'content'), path.join(root, '.publish-content'), { recursive: true })
     await fs.mkdir(path.join(root, '.quartz'), { recursive: true })
@@ -155,9 +155,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   await fs.rm('public', { recursive: true, force: true })
   await run(process.execPath, ['quartz/bootstrap-cli.mjs', 'build', '-d', '.publish-content'])
   await finish(manifest)
-  if (manifest.records.some(record => record.source)) await saveExport(manifest)
+  const usesVault = manifest.records.some(record => record.source)
+  if (usesVault) await saveExport(manifest)
   if (mode === 'preview') {
     const { watch } = await import('chokidar')
+    const watchRoot = usesVault ? vaultRoot : path.join(root, 'published')
     const server = spawn(process.execPath, ['scripts/serve.mjs'], { cwd: root, stdio: 'inherit' })
     let busy = false, pending = false, timer
     async function rebuild() {
@@ -167,7 +169,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       catch (error) { console.error(error.message) }
       finally { busy = false; if (pending) { pending = false; rebuild() } }
     }
-    const watcher = watch(vaultRoot, { ignoreInitial: true, ignored: file => { const rel = path.relative(vaultRoot, file); return rel.split(path.sep).some(part => part.startsWith('.') || ['node_modules', '_site', '_book', '__pycache__'].includes(part)) || (file.startsWith(root + path.sep) && !file.startsWith(path.join(root, 'content'))); } }).on('all', () => { clearTimeout(timer); timer = setTimeout(rebuild, 300) })
+    const watcher = watch(watchRoot, { ignoreInitial: true, ignored: file => { const rel = path.relative(watchRoot, file); return rel.split(path.sep).some(part => part.startsWith('.') || ['node_modules', '_site', '_book', '__pycache__'].includes(part)) || (usesVault && file.startsWith(root + path.sep) && !file.startsWith(path.join(root, 'content'))); } }).on('all', () => { clearTimeout(timer); timer = setTimeout(rebuild, 300) })
     for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { server.kill(); watcher.close(); process.exit() })
   }
 }

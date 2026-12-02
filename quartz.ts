@@ -6,6 +6,7 @@ import Contents, { SideContents, RecentSide } from "./quartz/components/KareemCo
 import Tags, { tagLabel } from "./quartz/components/KareemTags"
 import ArticleEnd from "./quartz/components/KareemArticleEnd"
 import Home from "./quartz/components/KareemHome"
+import DigitalArt, { DigitalArtGallery, isDigitalArtGallery } from "./quartz/components/KareemDigitalArt"
 import BacklinkTree from "./quartz/components/KareemBacklinks"
 import { QuartzComponent } from "./quartz/components/types"
 import { h, cloneElement } from "preact"
@@ -21,6 +22,17 @@ for (const entry of config.plugins.pageTypes ?? []) if (entry.layout === "tag") 
     const title = tagLabel(page.slug.replace(/^tags\/?/, ""))
     return { ...page, title, data: { ...page.data, frontmatter: { ...page.data.frontmatter, title, tags: [], lang: "ar", dir: "rtl", comments: false, description: `تصفّح مقالات عبدالكريم الخطيب وتجاربه وملاحظاته حول ${title}.` } } }
   })
+}
+const folderPage = config.plugins.pageTypes?.find(entry => entry.layout === "folder")
+const contentPage = config.plugins.pageTypes?.find(entry => entry.layout === "content")
+if (folderPage && contentPage) {
+  const folderBody = folderPage.body
+  folderPage.body = options => {
+    const folder = folderBody(options)
+    const content = contentPage.body(undefined)
+    return Object.assign(((props) => isDigitalArtGallery(String(props.fileData.slug))
+      ? content(props) : folder(props)) as QuartzComponent, folder)
+  }
 }
 const navigation = Navigation()
 const social = Social()
@@ -71,6 +83,7 @@ navigation.afterDOMLoaded = `(() => {
 const listing = Listing()
 const articleEnd = ArticleEnd()
 const home = Home()
+const digitalArt = DigitalArt()
 const backlinkTree = BacklinkTree()
 const contents = Contents()
 const sideContents = SideContents()
@@ -182,8 +195,8 @@ for (const slots of [layout.defaults, ...Object.values(layout.byPageType)]) {
   if (slots.left?.length) slots.left = [slots.left[0], social, ...slots.left.slice(1)]
   slots.right = slots.right?.filter(component => component.name !== "TableOfContents")
   slots.right = [sideContents, recentSide, ...(slots.right ?? []).filter(component => component.name !== "Backlinks")]
-  slots.beforeBody = [...(slots.beforeBody ?? []), contents, home]
-  slots.afterBody = [listing, articleEnd, backlinkTree, ...(slots.afterBody ?? [])]
+  slots.beforeBody = [...(slots.beforeBody ?? []), contents, home, digitalArt]
+  slots.afterBody = [DigitalArtGallery, listing, articleEnd, backlinkTree, ...(slots.afterBody ?? [])]
   slots.beforeBody = slots.beforeBody?.map(component => {
     if (component.name !== "ContentMetadata") return component
     let wrapped = metadataWrappers.get(component)

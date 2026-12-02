@@ -1,4 +1,4 @@
-// Use the official, compiled npm releases, pinned by package-lock.json.
+// Use the official, compiled registry releases, pinned by bun.lock.
 // This also avoids Quartz 5's Git installer failing on vault paths with spaces.
 import fs from 'node:fs/promises'
 import path from 'node:path'

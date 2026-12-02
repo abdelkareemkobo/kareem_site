@@ -13,29 +13,29 @@
     "Abdelkareem/xlm-roberta-base-finetuned-panx-en": 302,
     "Abdelkareem/xlm-roberta-base-finetuned-panx-all": 73,
     "Abdelkareem/dino_paraistic-vit": 343,
-    "Abdelkareem/dinov2-base-iq-cancer": 306,
+    "Abdelkareem/dinov2-base-iq-cancer": 308,
     "Abdelkareem/arabic_colpali": 103,
     "Abdelkareem/aracolpali": 25,
-    "Abdelkareem/jina_v3_distilled": 106,
-    "Abdelkareem/AraEuroBert-210M_distilled": 97,
-    "Abdelkareem/AraEuroBert-2.1B_distilled": 81,
-    "Abdelkareem/GATE-AraBert-v1_distilled": 177,
-    "Abdelkareem/Arabic-Triplet-Matryoshka-V2_distilled": 197,
-    "Abdelkareem/nomic-embed-text-v2-moe_distilled": 1048,
+    "Abdelkareem/jina_v3_distilled": 108,
+    "Abdelkareem/AraEuroBert-210M_distilled": 98,
+    "Abdelkareem/AraEuroBert-2.1B_distilled": 82,
+    "Abdelkareem/GATE-AraBert-v1_distilled": 179,
+    "Abdelkareem/Arabic-Triplet-Matryoshka-V2_distilled": 198,
+    "Abdelkareem/nomic-embed-text-v2-moe_distilled": 1050,
     "Abdelkareem/Arabic-Retrieval-v1.0_distilled": 129,
     "Abdelkareem/Abjd": 289,
     "Abdelkareem/khatib-v0.1": 230,
     "Abdelkareem/faster_masrawy": 106,
-    "Abdelkareem/functiongemma-ar-toolcall": 374,
+    "Abdelkareem/functiongemma-ar-toolcall": 375,
     "Abdelkareem/gemma3-ar-toolcall-gguf": 269,
     "Abdelkareem/gemma3-ar-toolcall-best-gguf": 616,
-    "Abdelkareem/Ara-nemotron-3.5-asr-streaming-0.6b": 313,
+    "Abdelkareem/Ara-nemotron-3.5-asr-streaming-0.6b": 314,
     "Abdelkareem/arabic-arz-asr-adapter": 36,
     "Abdelkareem/arabic-modernbert-tokenizer": 0,
-    "Abdelkareem/sakr-50m-arabic-base": 39,
-    "Abdelkareem/supra-50m-arabic-sft-mix": 130,
-    "NAMAA-Space/bojji": 7789,
-    "NAMAA-Space/zarra": 456
+    "Abdelkareem/sakr-50m-arabic-base": 40,
+    "Abdelkareem/supra-50m-arabic-sft-mix": 131,
+    "NAMAA-Space/bojji": 7814,
+    "NAMAA-Space/zarra": 458
   },
   "repos": {
     "seo_otter": 11,
@@ -43,8 +43,8 @@
   },
   "hfModelCount": 34,
   "hfDatasetCount": 25,
-  "hfDatasetDownloads": 24439,
-  "hfDownloads": 40596,
+  "hfDatasetDownloads": 24465,
+  "hfDownloads": 40664,
   "videos": [
     {
       "id": "KGX2oiUu46I",
@@ -67,5 +67,5 @@
       "date": "2026-06-24"
     }
   ],
-  "updated": "2026-12-01T12:09:30.351Z"
+  "updated": "2026-12-02T21:31:26.447Z"
 }

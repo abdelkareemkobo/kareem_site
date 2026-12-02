@@ -2,6 +2,7 @@ import http from 'node:http'
 import handler from 'serve-handler'
 import fs from 'node:fs/promises'
 const port = Number(process.env.PORT ?? 8088)
+const host = process.env.KAREEM_PREVIEW_HOST ?? '127.0.0.1'
 http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost')
@@ -21,4 +22,4 @@ http.createServer(async (req, res) => {
     req.url = encodeURI(pathname) + url.search
     await handler(req, res, { public: 'public', cleanUrls: false, directoryListing: false })
   } catch { res.writeHead(500); res.end('Preview server error') }
-}).listen(port, '127.0.0.1', () => console.log(`Quartz preview: http://localhost:${port}`))
+}).listen(port, host, () => console.log(`Quartz preview: http://localhost:${port}`))

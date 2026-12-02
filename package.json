@@ -3,6 +3,7 @@
   "description": "🌱 publish your digital garden and notes as a website",
   "private": true,
   "version": "5.0.0",
+  "packageManager": "bun@1.4.5",
   "type": "module",
   "author": "jackyzha0 <j.zhao2k19@gmail.com>",
   "license": "MIT",
@@ -13,9 +14,9 @@
   },
   "scripts": {
     "quartz": "./quartz/bootstrap-cli.mjs",
-    "docs": "npx quartz build --serve -d docs",
-    "check": "tsc --noEmit && npx prettier . --check",
-    "format": "npx prettier . --write",
+    "docs": "./quartz/bootstrap-cli.mjs build --serve -d docs",
+    "check": "tsc --noEmit && prettier . --check",
+    "format": "prettier . --write",
     "test": "tsx --test",
     "profile": "0x -D prof ./quartz/bootstrap-cli.mjs build --concurrency=1",
     "build": "node scripts/site.mjs build",
@@ -27,7 +28,6 @@
     "export": "node scripts/site.mjs export"
   },
   "engines": {
-    "npm": ">=10.9.2",
     "node": ">=22"
   },
   "keywords": [
