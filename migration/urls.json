@@ -666,6 +666,12 @@
     "force": true
   },
   {
+    "old": "/blog/snapdragon-x2-npu-hybrid-llm",
+    "current": "/blog/snapdragon-x2-npu-hybrid-llm.html",
+    "redirect": true,
+    "force": true
+  },
+  {
     "old": "/blog/voice/arabic_turn_detection",
     "current": "/blog/voice/arabic_turn_detection.html",
     "redirect": true,
