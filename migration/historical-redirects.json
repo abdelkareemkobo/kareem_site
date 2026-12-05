@@ -1,4 +1,20 @@
 [
   { "old": "/blog/posts/minishlab/zaraah.html", "current": "/blog/posts/minishlab/blog_zaraah.html" },
-  { "old": "/index.html", "current": "/", "force": true }
+  { "old": "/index.html", "current": "/", "force": true },
+  { "old": "/lab/learn/index.html", "current": "/lab/index.html" },
+  { "old": "/lab/learn/1-audit-and-guards.html", "current": "/lab/index.html" },
+  { "old": "/lab/learn/2-graph-hygiene.html", "current": "/lab/index.html" },
+  { "old": "/lab/learn/3-silicon-kernels.html", "current": "/lab/index.html" },
+  { "old": "/lab/learn/4-reordering-prefetch.html", "current": "/lab/index.html" },
+  { "old": "/lab/learn/5-hybrid-multi-engine.html", "current": "/lab/index.html" },
+  { "old": "/lab/learn/6-speculative-breakers.html", "current": "/lab/index.html" },
+  { "old": "/lab/learn/7-long-context.html", "current": "/lab/index.html" },
+  { "old": "/en/lab/learn/index.html", "current": "/en/lab/index.html" },
+  { "old": "/en/lab/learn/1-audit-and-guards.html", "current": "/en/lab/index.html" },
+  { "old": "/en/lab/learn/2-graph-hygiene.html", "current": "/en/lab/index.html" },
+  { "old": "/en/lab/learn/3-silicon-kernels.html", "current": "/en/lab/index.html" },
+  { "old": "/en/lab/learn/4-reordering-prefetch.html", "current": "/en/lab/index.html" },
+  { "old": "/en/lab/learn/5-hybrid-multi-engine.html", "current": "/en/lab/index.html" },
+  { "old": "/en/lab/learn/6-speculative-breakers.html", "current": "/en/lab/index.html" },
+  { "old": "/en/lab/learn/7-long-context.html", "current": "/en/lab/index.html" }
 ]

@@ -1,0 +1,1735 @@
+{
+  "updated": "2026-12-05",
+  "tags": {
+    "end-to-end": {
+      "ar": "قياس كامل",
+      "en": "end-to-end"
+    },
+    "kernel-only": {
+      "ar": "نواة فقط",
+      "en": "kernel-only"
+    },
+    "physics-ceiling": {
+      "ar": "سقف الفيزياء",
+      "en": "physics ceiling"
+    },
+    "vendor-reported": {
+      "ar": "رقم المُصنِّع",
+      "en": "vendor-reported"
+    },
+    "in-progress": {
+      "ar": "قيد العمل",
+      "en": "in progress"
+    },
+    "target": {
+      "ar": "هدف",
+      "en": "target"
+    },
+    "pending-local": {
+      "ar": "بانتظار تشغيل محلي",
+      "en": "pending local run"
+    }
+  },
+  "gates": {
+    "cpuC": 85,
+    "dspC": 75
+  },
+  "recipes": [
+    {
+      "id": "llama-3-2-1b",
+      "hw": "x2",
+      "status": "verified",
+      "title": {
+        "en": "Llama-3.2-1B · Hexagon HMX + EAGLE-3",
+        "ar": "Llama-3.2-1B · معالجة HMX + فك EAGLE-3"
+      },
+      "subtitle": {
+        "en": "36.2× CPU prefill (1.92× Qualcomm HTP) and 257.6 tok/s lossless EAGLE-3 decode, 64/64 exact.",
+        "ar": "معالجة مسبقة 36.2× CPU ‏(1.92× Qualcomm HTP) وفك ترميز EAGLE-3 بلا خسارة بسرعة 257.6 tok/s بتطابق 64/64."
+      },
+      "model": {
+        "name": "Llama-3.2-1B",
+        "quant": "Q4_0 GGUF → W4A8 on HMX",
+        "engines": "Hexagon HMX ‖ Oryon CPU (SME + EAGLE-3 i8mm)"
+      },
+      "headline": {
+        "label": {
+          "ar": "المعالجة المسبقة pp512 (الوسيط)",
+          "en": "Prefill pp512 (median)"
+        },
+        "value": 13716.3,
+        "unit": "tok/s",
+        "tag": "end-to-end",
+        "receipt": "Measured Dec 5, 2026 · SC8480XP · R-LLAMA-PP512"
+      },
+      "mini": [
+        {
+          "label": {
+            "en": "vs Qualcomm HTP",
+            "ar": "مقابل Qualcomm HTP"
+          },
+          "value": "7.1k → 13.7k"
+        },
+        {
+          "label": {
+            "en": "Decode EAGLE-3",
+            "ar": "فك EAGLE-3"
+          },
+          "value": "115 → 257.6"
+        },
+        {
+          "label": {
+            "en": "Parity / Temp",
+            "ar": "التطابق / حرارة"
+          },
+          "value": "64/64 · 68.7°C"
+        }
+      ],
+      "compare": {
+        "value": 7137,
+        "unit": "tok/s",
+        "tag": "vendor-reported",
+        "ratio": 1.92,
+        "label": {
+          "ar": "معدل Qualcomm HTP المُعلَن (لم نُعِد قياسه)",
+          "en": "reported Qualcomm HTP rate (not re-measured by us)"
+        },
+        "receipt": "Vendor-reported figure · cited Dec 5, 2026 · R-LLAMA-HTP"
+      },
+      "baseline": {
+        "value": 379,
+        "unit": "tok/s",
+        "tag": "end-to-end",
+        "label": {
+          "ar": "أول خط أساس على CPU (قبل SME وHMX)",
+          "en": "First CPU baseline (before SME & HMX)"
+        },
+        "gain": "36.2×",
+        "receipt": "Measured Dec 4, 2026 · SC8480XP · R-LLAMA-BASE"
+      },
+      "stats": [
+        {
+          "label": {
+            "ar": "الذروة pp512",
+            "en": "Peak pp512"
+          },
+          "value": 13818.6,
+          "unit": "tok/s · 1.94× HTP",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 5, 2026 · SC8480XP · R-LLAMA-PP512"
+        },
+        {
+          "label": {
+            "ar": "فك ترميز EAGLE-3 (برمجة، بلا خسارة)",
+            "en": "Lossless EAGLE-3 decode (coding)"
+          },
+          "value": 257.58,
+          "unit": "tok/s · 2.23× base",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 4, 2026 · SC8480XP · R-LLAMA-EAGLE3"
+        },
+        {
+          "label": {
+            "ar": "فك ترميز M=1 عادي على Oryon",
+            "en": "Plain M=1 Oryon decode"
+          },
+          "value": 146.56,
+          "unit": "tok/s (from 115.5)",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 4, 2026 · SC8480XP · R-LLAMA-M1"
+        },
+        {
+          "label": {
+            "ar": "عبور واحد للأوزان في DRAM",
+            "en": "One DRAM pass of weights"
+          },
+          "value": 6.57,
+          "unit": "ms @ 136 GB/s",
+          "tag": "physics-ceiling",
+          "receipt": "Measured Dec 5, 2026 · SC8480XP · R-LLAMA-PP512"
+        }
+      ],
+      "ceiling": null,
+      "thermals": {
+        "cpuPeakC": 68.7,
+        "dspPeakC": 52.9,
+        "receipt": "Measured Dec 5, 2026 · SC8480XP · R-LLAMA-PP512"
+      },
+      "parity": {
+        "kind": "exact-greedy-ids",
+        "result": "64/64",
+        "detail": {
+          "ar": "كل التشغيلات الـ52 المقبولة طابقت مرجع CPU SME ‏(58.65 مليون قيمة متطابقة بايت لبايت؛ 105 اختبارات ناجحة).",
+          "en": "All 52 accepted runs matched fresh CPU SME references (58.65M byte-identical values; 105 tests passed)."
+        },
+        "receipt": "Measured Dec 5, 2026 · SC8480XP · R-LLAMA-PP512"
+      },
+      "rejected": [
+        {
+          "ar": "هدفا 14,500 tok/s و2.0× HTP كوسيط لم يتحققا بعد.",
+          "en": "The 14,500 tok/s and 2.0× HTP median stretch targets were not reached."
+        }
+      ],
+      "warnings": [
+        "thermal",
+        "rmmod",
+        "disclaimer"
+      ],
+      "story": "/blog/snapdragon-x2-npu-hybrid-llm.html",
+      "progress": {
+        "unit": "tok/s",
+        "metric": {
+          "en": "Prefill pp256/pp512",
+          "ar": "المعالجة المسبقة pp256/pp512"
+        },
+        "receipt": "Measured Dec 4-5, 2026 · SC8480XP · R-LLAMA-LADDER",
+        "steps": [
+          {
+            "label": {
+              "en": "First CPU baseline",
+              "ar": "أول خط أساس على CPU"
+            },
+            "value": 379,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Original single-engine CPU run (675 ms for 256 tokens, 115.5 tok/s decode). Starting baseline.",
+              "ar": "التشغيل الأصلي على المعالج وحده (675 ms لـ256 رمزًا، و115.5 tok/s فك ترميز). خط البداية."
+            }
+          },
+          {
+            "label": {
+              "en": "Oryon 32×32 SME (FMOPA)",
+              "ar": "Oryon 32×32 SME ‏(FMOPA)"
+            },
+            "value": 1229,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Switched to 4-ZA 512-bit SME matrix tiles reusing weights across the batch (3.2× CPU, 64/64 exact).",
+              "ar": "الانتقال إلى بلاطات 4-ZA SME بعرض 512 بت مع إعادة استخدام الأوزان عبر الدفعة (3.2× CPU، تطابق 64/64)."
+            }
+          },
+          {
+            "label": {
+              "en": "First FP16 HMX hybrid",
+              "ar": "أول هجين FP16 HMX"
+            },
+            "value": 1693,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Moved projections to Hexagon HMX in FP16 across 112 RPCs. Proved NPU compute was fast, but per-op RPC overhead dominated.",
+              "ar": "نقل الإسقاطات إلى Hexagon HMX بدقة FP16 عبر 112 استدعاء RPC. أثبت سرعة NPU لكن كلفة الاستدعاء لكل عملية كانت العائق."
+            }
+          },
+          {
+            "label": {
+              "en": "Qualcomm HTP (reported)",
+              "ar": "Qualcomm HTP (مُعلَن)"
+            },
+            "value": 7137,
+            "tag": "vendor-reported",
+            "why": {
+              "en": "Qualcomm published 7,137 tok/s for Llama-3.2-1B on its official HTP runtime (vendor-reported, not re-measured here).",
+              "ar": "أعلنت كوالكوم عن 7,137 tok/s لهذا النموذج على بيئة HTP الرسمية (رقم مُعلَن لم نُعِد قياسه هنا)."
+            }
+          },
+          {
+            "label": {
+              "en": "Persistent ring W8A8 + SME",
+              "ar": "حلقة مستمرة W8A8 + SME"
+            },
+            "value": 10933,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Replaced per-op RPCs with a persistent 1.5 us ring in W8A8 on HMX while Oryon SME ran attention. Surpassed Qualcomm HTP by 1.53×.",
+              "ar": "استبدال استدعاءات RPC المتكررة بحلقة مستمرة بزمن 1.5 ميكروثانية بدقة W8A8، متجاوزين رقم Qualcomm HTP بـ1.53×."
+            }
+          },
+          {
+            "label": {
+              "en": "Native 4-bit + 2-plane writeback",
+              "ar": "4 بت أصلية + كتابة على مستويين"
+            },
+            "value": 12912,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Weights stay 4-bit into on-chip VTCM (halving bytes moved) and write back in a 2-plane layout the CPU reads directly.",
+              "ar": "تبقى الأوزان بدقة 4 بت حتى ذاكرة VTCM الداخلية، وتُكتب النتائج بتخطيط يقرؤه المعالج مباشرة دون تحويل إضافي."
+            }
+          },
+          {
+            "label": {
+              "en": "True CPU ‖ NPU overlap",
+              "ar": "تداخل CPU ‖ NPU الحقيقي"
+            },
+            "value": 13716,
+            "tag": "end-to-end",
+            "why": {
+              "en": "NPU computes projections while Oryon runs KV-head-group attention concurrently. 36.2× CPU baseline, 1.92× reported HTP, 64/64 exact.",
+              "ar": "NPU يحسب الإسقاطات بينما Oryon ينفّذ الانتباه بالتوازي. سرعة 36.2× خط CPU و1.92× رقم HTP المعلن بتطابق 64/64."
+            }
+          }
+        ]
+      },
+      "delta": {
+        "before": 379,
+        "beforeShow": "379",
+        "beforeLabel": {
+          "en": "Before · CPU baseline",
+          "ar": "قبل · خط CPU"
+        },
+        "after": 13716.3,
+        "afterShow": "13,716",
+        "afterLabel": {
+          "en": "After · CPU ‖ NPU HMX",
+          "ar": "بعد · تداخل CPU ‖ NPU"
+        },
+        "unit": "tok/s",
+        "gain": {
+          "en": "36.2× · 1.92× HTP",
+          "ar": "36.2× · 1.92× HTP"
+        },
+        "kind": "verified"
+      },
+      "cardTitle": "Llama-3.2-1B",
+      "cardOpt": {
+        "en": "HMX prefill + EAGLE-3 decode",
+        "ar": "معالجة HMX + فك EAGLE-3"
+      },
+      "viz": {
+        "lanes": [
+          "NPU",
+          "CPU"
+        ],
+        "states": [
+          {
+            "id": "before",
+            "label": {
+              "en": "Before (Sequential)",
+              "ar": "قبل (تسلسلي)"
+            },
+            "rate": "12,912 tok/s pp512",
+            "caption": {
+              "en": "HMX projections finish, then the NPU waits while Oryon runs attention.",
+              "ar": "تنتهي إسقاطات HMX ثم ينتظر NPU حتى ينهي Oryon الانتباه."
+            },
+            "segs": [
+              [
+                0,
+                0,
+                34,
+                "npu",
+                "HMX QKV proj"
+              ],
+              [
+                1,
+                34,
+                32,
+                "cpu",
+                "attention"
+              ],
+              [
+                0,
+                34,
+                32,
+                "wait",
+                "wait"
+              ],
+              [
+                0,
+                66,
+                34,
+                "npu",
+                "HMX FFN"
+              ]
+            ]
+          },
+          {
+            "id": "after",
+            "label": {
+              "en": "After (Optimized)",
+              "ar": "بعد (مُحسَّن)"
+            },
+            "rate": "13,716 tok/s pp512",
+            "caption": {
+              "en": "CPU ‖ NPU overlap: Oryon runs KV-head-group attention while HMX computes the next projections.",
+              "ar": "تداخل CPU ‖ NPU: يحسب Oryon انتباه مجموعات الرؤوس بينما تحسب HMX الإسقاطات التالية."
+            },
+            "segs": [
+              [
+                0,
+                0,
+                47,
+                "npu",
+                "HMX QKV proj"
+              ],
+              [
+                0,
+                47,
+                47,
+                "npu",
+                "HMX FFN"
+              ],
+              [
+                1,
+                10,
+                41,
+                "cpu",
+                "KV-head attention"
+              ]
+            ]
+          }
+        ]
+      },
+      "reproduce": {
+        "cmd": "systemd-run --user --scope -p MemorySwapMax=0 \\\n  powerprofilesctl launch -p power-saver -- \\\n  taskset -c 6-17 llama-server -m Llama-3.2-1B-Instruct-Q4_0.gguf \\\n    -c 2048 -t 12 -tb 12 -nr \\\n    --spec-type ngram-mod --spec-ngram-mod-n-max 8",
+        "upstream": {
+          "en": "Upstream path: our ARMv8.6 CPU patches (vbfdotq_f32 BF16, MUL_MAT_ID 2×2 i8mm, Q5_K i8mm) are being prepared as open llama.cpp pull requests and packaged for Omarchy through omacom/omarchy-local-ai.",
+          "ar": "المسار المفتوح: رقع ARMv8.6 للمعالج (vbfdotq_f32 لـ BF16، و2×2 i8mm لـ MUL_MAT_ID، وi8mm لـ Q5_K) قيد التحضير كطلبات دمج مفتوحة في llama.cpp، وتُحزَم لـ Omarchy عبر omacom/omarchy-local-ai."
+        },
+        "experimental": {
+          "en": "Experimental: the HMX W4A8 CPU ‖ NPU prefill (13,716 tok/s) and our EAGLE-3 integration are not upstream yet. This command runs the CPU path.",
+          "ar": "تجريبي: معالجة HMX W4A8 المتداخلة (13,716 tok/s) ودمج EAGLE-3 ليست في المصدر الرئيسي بعد. هذا الأمر يشغّل مسار المعالج."
+        }
+      },
+      "board": "llama",
+      "links": [
+        "omarchy",
+        "local-ai",
+        "llamacpp",
+        "llama-hf",
+        "eagle3",
+        "mia"
+      ]
+    },
+    {
+      "id": "inkling-2-mini",
+      "hw": "x2",
+      "status": "verified",
+      "title": {
+        "ar": "Inkling-2-Mini · فك تخميني بلا خسارة",
+        "en": "Inkling-2-Mini · Lossless Spec Decode"
+      },
+      "subtitle": {
+        "en": "Several tokens per DRAM pass: 1.49× plain decode (45.61 tok/s), 64/64 exact.",
+        "ar": "عدة رموز في عبور واحد على الأوزان: 1.49× فك الترميز العادي (45.61 tok/s)، بتطابق 64/64."
+      },
+      "model": {
+        "name": "Inkling-2-Mini (26.4B looped MoE)",
+        "quant": "NVFP4 experts + Q4_0 (…-NVFP4-Q4_0-outq4.gguf)",
+        "engines": "Oryon CPU decode · Hexagon HVX kernel track"
+      },
+      "headline": {
+        "label": {
+          "ar": "فك تخميني K=4 (وسيط التشغيلات النظيفة)",
+          "en": "Spec decode K=4 (clean median)"
+        },
+        "value": 45.61,
+        "unit": "tok/s",
+        "tag": "end-to-end",
+        "receipt": "Measured Dec 5, 2026 · SC8480XP · R-INK-SPEC"
+      },
+      "mini": [
+        {
+          "label": {
+            "en": "Prefill pp256",
+            "ar": "معالجة pp256"
+          },
+          "value": "6.7 → 145.1"
+        },
+        {
+          "label": {
+            "en": "vs Plain M=1",
+            "ar": "مقابل M=1"
+          },
+          "value": "30.5 → 45.6"
+        },
+        {
+          "label": {
+            "en": "Parity",
+            "ar": "التطابق"
+          },
+          "value": "64/64"
+        }
+      ],
+      "compare": null,
+      "baseline": {
+        "value": 30.51,
+        "unit": "tok/s",
+        "tag": "end-to-end",
+        "label": {
+          "ar": "أفضل وسيط لفك الترميز العادي Q4_0 M=1",
+          "en": "Best plain Q4_0 M=1 decode median"
+        },
+        "gain": "1.49×",
+        "receipt": "Measured Dec 5, 2026 · SC8480XP · R-INK-SPEC"
+      },
+      "stats": [
+        {
+          "label": {
+            "ar": "K=12 (تشغيلة نظيفة واحدة)",
+            "en": "K=12 (single clean run)"
+          },
+          "value": 46.04,
+          "unit": "tok/s",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 5, 2026 · SC8480XP · R-INK-SPEC"
+        },
+        {
+          "label": {
+            "ar": "نواة HVX، طبقة MoE واحدة على DSP",
+            "en": "HVX kernel, one MoE layer, DSP-side"
+          },
+          "value": 328.1,
+          "unit": "µs · 109.2 GB/s",
+          "tag": "kernel-only",
+          "receipt": "Measured Dec 5, 2026 · SC8480XP · R-INK-HVX"
+        },
+        {
+          "label": {
+            "ar": "البايتات النشطة لكل رمز (Q4)",
+            "en": "Active bytes / token (Q4)"
+          },
+          "value": 2.9,
+          "unit": "GB",
+          "tag": "physics-ceiling",
+          "receipt": "Measured Dec 5, 2026 · SC8480XP · R-INK-BYTES"
+        }
+      ],
+      "ceiling": {
+        "value": 46.9,
+        "unit": "tok/s",
+        "tag": "physics-ceiling",
+        "basis": "2.900 GB/tok @ 136 GB/s",
+        "receipt": "Measured Dec 5, 2026 · SC8480XP · R-INK-BYTES",
+        "markers": [
+          {
+            "label": {
+              "ar": "عادي",
+              "en": "plain"
+            },
+            "value": 30.51
+          },
+          {
+            "label": {
+              "ar": "تخميني",
+              "en": "spec"
+            },
+            "value": 45.61
+          }
+        ]
+      },
+      "thermals": {
+        "cpuPeakC": 69.1,
+        "dspPeakC": 64.5,
+        "receipt": "Measured Dec 5, 2026 · SC8480XP · R-INK-HVX (CPU reference row)"
+      },
+      "parity": {
+        "kind": "exact-greedy-ids",
+        "result": "64/64",
+        "detail": {
+          "ar": "كل ذراع تخمينية طابقت المرجع التسلسلي الجشع 64/64.",
+          "en": "Every speculative arm matched the serial greedy oracle 64/64."
+        },
+        "receipt": "Measured Dec 5, 2026 · SC8480XP · R-INK-SPEC"
+      },
+      "caveat": {
+        "ar": "المكسب مقيس على مهمة «تعديل Python» التي تنسخ من الموجّه. في البرمجة المفتوحة بقي K=0 ولم يتحقق أي تسريع (28.7 مقابل 27.3 tok/s). السقف 46.9 سقف لفك الترميز العادي؛ الفك التخميني يقترب منه لأن البايتات تُشارَك بين الرموز المقبولة.",
+        "en": "The gain is measured on a prompt-copying \"Python edit\" workload. On open-ended coding the draft stayed at K=0 and gave no real speedup (28.7 vs 27.3 tok/s). 46.9 is the plain-decode ceiling; spec can approach it because weight bytes are shared across accepted tokens."
+      },
+      "rejected": [
+        {
+          "ar": "حدّ Cauchy-Schwarz الدقيق لرأس اللغة: متطابق تمامًا لكنه أبطأ (29.94 ← 28.54 tok/s).",
+          "en": "Exact Cauchy-Schwarz LM-head bound: bit-exact, but slower (29.94 → 28.54 tok/s)."
+        },
+        {
+          "ar": "مسار HVX على مستوى النموذج الكامل (Q8): 19.58 tok/s مقابل 24.57 tok/s على CPU.",
+          "en": "HVX path at full-model level (Q8): 19.58 tok/s vs 24.57 tok/s on CPU."
+        }
+      ],
+      "warnings": [
+        "thermal",
+        "memory",
+        "rmmod",
+        "disclaimer"
+      ],
+      "story": "/blog/snapdragon-x2-npu-hybrid-llm.html",
+      "progress": {
+        "unit": "tok/s",
+        "metric": {
+          "en": "Decode",
+          "ar": "فك الترميز"
+        },
+        "receipt": "Measured Dec 3–5, 2026 · SC8480XP · R-INK-SPEC",
+        "steps": [
+          {
+            "label": {
+              "en": "Stock llama.cpp",
+              "ar": "llama.cpp الافتراضي"
+            },
+            "value": 5,
+            "show": "5.0 · 6.7 pp",
+            "tag": "end-to-end",
+            "why": {
+              "en": "Out of the box: generic CPU kernels, 5.0 tok/s decode and 6.7 tok/s prefill. Nothing was tuned for this chip yet.",
+              "ar": "كما هو بلا تعديل: أنوية CPU عامة، 5.0 tok/s لفك الترميز و6.7 tok/s للمعالجة المسبقة. لا شيء مضبوط لهذه الشريحة بعد."
+            }
+          },
+          {
+            "label": {
+              "en": "Dec 3 hybrid",
+              "ar": "هجين 3 ديسمبر"
+            },
+            "value": 28.8,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Prefill went to the Hexagon NPU, and decode runs on the 12 Prime cores reading the same shared buffer, with no copies between them. That is the setup from the Dec 3 deep-dive.",
+              "ar": "انتقلت المعالجة المسبقة إلى Hexagon NPU، ويعمل فك الترميز على أنوية Prime الاثنتي عشرة وهي تقرأ المخزن المشترك نفسه بلا أي نسخ. هذا إعداد مقال 3 ديسمبر."
+            }
+          },
+          {
+            "label": {
+              "en": "Bit-exact barrier fusion",
+              "ar": "دمج الحواجز بتطابق تام"
+            },
+            "value": 30.51,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Each barrier is a red light where all 12 cores wait for the slowest one. Fusing small ops removed red lights without changing a single output bit.",
+              "ar": "كل حاجز إشارة حمراء تنتظر عندها الأنوية الاثنتا عشرة أبطأها. دمج العمليات الصغيرة أزال إشارات حمراء دون تغيير بت واحد في المخرجات."
+            }
+          },
+          {
+            "label": {
+              "en": "Expert-budgeted spec decode",
+              "ar": "فك تخميني بميزانية خبراء"
+            },
+            "value": 45.61,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Drafted tokens share one pass over the weights, and a cap on new experts keeps active bytes flat. Same output as plain decode, 64/64.",
+              "ar": "الرموز المقترحة تتشارك عبورًا واحدًا على الأوزان، وحدّ لعدد الخبراء الجدد يُبقي حجم الأوزان المقروءة ثابتًا. المخرجات نفسها كفك الترميز العادي، 64/64."
+            }
+          }
+        ]
+      },
+      "delta": {
+        "before": 5,
+        "beforeShow": "5.0",
+        "beforeLabel": {
+          "en": "Before · Stock llama.cpp",
+          "ar": "قبل · llama.cpp الافتراضي"
+        },
+        "after": 45.61,
+        "afterShow": "45.61",
+        "afterLabel": {
+          "en": "After · Spec K=4",
+          "ar": "بعد · تخميني K=4"
+        },
+        "unit": "tok/s",
+        "gain": {
+          "en": "9.1× faster",
+          "ar": "9.1× أسرع"
+        },
+        "kind": "verified"
+      },
+      "cardTitle": "Inkling-2-Mini",
+      "cardOpt": {
+        "en": "Lossless spec decode",
+        "ar": "فك تخميني بلا خسارة"
+      },
+      "viz": {
+        "lanes": [
+          "DRAM",
+          "CPU"
+        ],
+        "states": [
+          {
+            "id": "before",
+            "label": {
+              "en": "Before (M=1)",
+              "ar": "قبل (M=1)"
+            },
+            "rate": "30.5 tok/s",
+            "caption": {
+              "en": "1 DRAM trip = 1 token. Each token streams 2.90 GB of active weights.",
+              "ar": "رحلة DRAM واحدة = رمز واحد. كل رمز يقرأ 2.90 GB من الأوزان النشطة."
+            },
+            "segs": [
+              [
+                0,
+                0,
+                24,
+                "mem",
+                "token 1"
+              ],
+              [
+                0,
+                25,
+                24,
+                "mem",
+                "token 2"
+              ],
+              [
+                0,
+                50,
+                24,
+                "mem",
+                "token 3"
+              ],
+              [
+                0,
+                75,
+                24,
+                "mem",
+                "token 4"
+              ],
+              [
+                1,
+                0,
+                24,
+                "cpu",
+                "decode"
+              ],
+              [
+                1,
+                25,
+                24,
+                "cpu",
+                "decode"
+              ],
+              [
+                1,
+                50,
+                24,
+                "cpu",
+                "decode"
+              ],
+              [
+                1,
+                75,
+                24,
+                "cpu",
+                "decode"
+              ]
+            ]
+          },
+          {
+            "id": "after",
+            "label": {
+              "en": "After (K=4 spec decode)",
+              "ar": "بعد (فك تخميني K=4)"
+            },
+            "rate": "45.61 tok/s",
+            "caption": {
+              "en": "1 DRAM trip = up to 4 tokens. A cap on new experts keeps the trip short. Output stays 64/64 exact.",
+              "ar": "رحلة DRAM واحدة = حتى 4 رموز. سقف الخبراء الجدد يُبقي الرحلة قصيرة. المخرجات مطابقة 64/64."
+            },
+            "segs": [
+              [
+                1,
+                0,
+                8,
+                "cpu",
+                "draft"
+              ],
+              [
+                0,
+                8,
+                59,
+                "mem",
+                "1 trip, capped experts: 4 tokens"
+              ],
+              [
+                1,
+                8,
+                59,
+                "cpu",
+                "verify K=4"
+              ]
+            ]
+          }
+        ]
+      },
+      "reproduce": {
+        "cmd": "systemd-run --user --scope -p MemorySwapMax=0 \\\n  powerprofilesctl launch -p power-saver -- \\\n  taskset -c 6-17 llama-server -m Inkling-2-Mini-NVFP4-Q4_0-outq4.gguf \\\n    -c 2048 -t 12 -tb 12 -nr \\\n    --spec-type ngram-mod --spec-ngram-mod-n-max 8",
+        "upstream": {
+          "en": "Upstream path: our ARMv8.6 CPU patches (vbfdotq_f32 BF16, MUL_MAT_ID 2×2 i8mm, Q5_K i8mm) are being prepared as open llama.cpp pull requests and packaged for Omarchy through omacom/omarchy-local-ai.",
+          "ar": "المسار المفتوح: رقع ARMv8.6 للمعالج (vbfdotq_f32 لـ BF16، و2×2 i8mm لـ MUL_MAT_ID، وi8mm لـ Q5_K) قيد التحضير كطلبات دمج مفتوحة في llama.cpp، وتُحزَم لـ Omarchy عبر omacom/omarchy-local-ai."
+        },
+        "experimental": {
+          "en": "Experimental: the expert-budget cap behind 45.61 tok/s is not upstream yet. Upstream ngram-mod is lossless but expect near plain-decode speed.",
+          "ar": "تجريبي: سقف ميزانية الخبراء وراء 45.61 tok/s ليس في المصدر الرئيسي بعد. ngram-mod الرسمي بلا خسارة لكن توقّع سرعة قريبة من الفك العادي."
+        }
+      },
+      "board": "inkling",
+      "links": [
+        "omarchy",
+        "local-ai",
+        "llamacpp",
+        "mia"
+      ]
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "hw": "x2",
+      "status": "verified",
+      "title": {
+        "en": "Qwen4-35B-A3B · Async CPU ‖ NPU",
+        "ar": "Qwen4-35B-A3B · تداخل CPU ‖ NPU"
+      },
+      "subtitle": {
+        "en": "2.68× prefill (184.4 tok/s) and 32.1 tok/s plain decode on a 35B MoE laptop at 61.7 °C, 64/64 exact.",
+        "ar": "معالجة مسبقة 2.68× ‏(184.4 tok/s) وفك ترميز عادي 32.1 tok/s لنموذج 35B عند 61.7 °C، بتطابق 64/64."
+      },
+      "model": {
+        "name": "Qwen4-35B-A3B",
+        "quant": "UD-Q4_K_XL (33.75 GiB, 2 shards)",
+        "engines": "Hexagon HMX (async Q8_0) ‖ Oryon CPU (ARMv8.6 BFDOT + 2×2 i8mm MoE)"
+      },
+      "headline": {
+        "label": {
+          "ar": "المعالجة المسبقة pp214 (تداخل CPU ‖ NPU)",
+          "en": "Prefill pp214 (async CPU ‖ NPU)"
+        },
+        "value": 184.38,
+        "unit": "tok/s",
+        "tag": "end-to-end",
+        "receipt": "Measured Dec 5, 2026 · SC8480XP · R-QWEN-ASYNC"
+      },
+      "mini": [
+        {
+          "label": {
+            "en": "Plain M=1",
+            "ar": "M=1 عادي"
+          },
+          "value": "22.1 → 32.1"
+        },
+        {
+          "label": {
+            "en": "Spec K=8",
+            "ar": "تخميني K=8"
+          },
+          "value": "32.1 tok/s"
+        },
+        {
+          "label": {
+            "en": "Parity / Temp",
+            "ar": "التطابق / حرارة"
+          },
+          "value": "64/64 · 61°C"
+        }
+      ],
+      "compare": null,
+      "baseline": {
+        "value": 68.72,
+        "unit": "tok/s",
+        "tag": "end-to-end",
+        "label": {
+          "ar": "خط الأساس النظيف على CPU (pp256)",
+          "en": "Clean CPU baseline (pp256)"
+        },
+        "gain": "2.68×",
+        "receipt": "Measured Dec 5, 2026 · SC8480XP · R-QWEN-DECODE"
+      },
+      "stats": [
+        {
+          "label": {
+            "ar": "استدلال M=1 (تطابق 64/64)",
+            "en": "Reasoning M=1 (64/64 exact)"
+          },
+          "value": 32.06,
+          "unit": "tok/s · +45%",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 5, 2026 · SC8480XP · R-QWEN-ASYNC"
+        },
+        {
+          "label": {
+            "ar": "فك تخميني بلا خسارة (ngram-mod K=8)",
+            "en": "Lossless spec decode (ngram-mod K=8)"
+          },
+          "value": 32.11,
+          "unit": "tok/s · +12.6%",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 5, 2026 · SC8480XP · R-QWEN-SPEC"
+        },
+        {
+          "label": {
+            "ar": "استدلال pp39",
+            "en": "Reasoning pp39"
+          },
+          "value": 154.09,
+          "unit": "tok/s",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 5, 2026 · SC8480XP · R-QWEN-ASYNC"
+        },
+        {
+          "label": {
+            "ar": "نواة Q8_0 (405 استدعاءات على NPU)",
+            "en": "Dense Q8_0 (405 NPU calls)"
+          },
+          "value": 99.1,
+          "unit": "ms DSP",
+          "tag": "kernel-only",
+          "receipt": "Measured Dec 5, 2026 · SC8480XP · R-QWEN-M2"
+        }
+      ],
+      "milestone1": {
+        "ar": "نواة ring.gemm_q8_0 على Hexagon v81: الوضع الدقيق طابق مرجع FP32 في 3,727,360 / 3,727,360 مخرجًا. الوضع الاختياري بمقياس مشترك (W8A8) أنهى attn_qkv_gate عند M=256 في 1.95 ms شاملة تجهيز التفعيلات، أي 11.0× أفضل خط أساس على Oryon (21.54 ms)، بخطأ RMS نسبي 1.87%، وعند ذروة 49.4 °C على DSP. هذا قياس نواة واحدة، وتطابق الرموز على مستوى النموذج لم يُتحقق منه بعد.",
+        "en": "ring.gemm_q8_0 on Hexagon v81: the exact mode matched the scalar FP32 reference on 3,727,360 / 3,727,360 outputs. The opt-in common-scale (W8A8) mode ran attn_qkv_gate at M=256 in 1.95 ms including activation prep, 11.0× the best Oryon baseline (21.54 ms), at 1.87% normalized RMS error and a 49.4 °C DSP peak. This is one kernel; full-model token parity is not verified yet.",
+        "receipt": "Measured Dec 5, 2026 · SC8480XP · R-QWEN-M1"
+      },
+      "ceiling": {
+        "value": 47.02,
+        "unit": "tok/s",
+        "tag": "physics-ceiling",
+        "basis": "2,961.8 MB/tok @ 142 GB/s",
+        "receipt": "Roadmap note · Dec 5, 2026 · SC8480XP · R-QWEN-PLAN",
+        "markers": [
+          {
+            "label": {
+              "ar": "أول أساس",
+              "en": "baseline"
+            },
+            "value": 22.05
+          },
+          {
+            "label": {
+              "ar": "مُقاس الآن",
+              "en": "measured"
+            },
+            "value": 32.06
+          }
+        ],
+        "target": 42
+      },
+      "thermals": {
+        "cpuPeakC": 61.7,
+        "dspPeakC": 54.8,
+        "failedRunC": 89.6,
+        "failedNote": {
+          "ar": "تشغيلة 4.454 GHz تجاوزت حد 85 °C (وصلت 89.6 °C) فأُوقفت وأُهملت نتيجتها. الأرقام المنشورة من تشغيلات 2.611 GHz النظيفة (ذروة 66.4 °C).",
+          "en": "The 4.454 GHz run crossed the 85 °C gate (89.6 °C) and was stopped and discarded. Published numbers come from clean 2.611 GHz runs (66.4 °C peak)."
+        },
+        "receipt": "Measured Dec 5, 2026 · SC8480XP · R-QWEN-DECODE"
+      },
+      "parity": {
+        "kind": "exact-greedy-ids",
+        "result": "64/64",
+        "detail": {
+          "en": "64/64 exact greedy match on reasoning (245/245 chars), plus exact matches on pp256 and code refactor with ngram-mod K=8; 0 swap.",
+          "ar": "تطابق جشع تام 64/64 في الاستدلال (245/245 حرفًا)، وتطابق تام في pp256 وإعادة هيكلة الكود مع ngram-mod K=8، بدون أي swap."
+        },
+        "receipt": "Measured Dec 5, 2026 · SC8480XP · R-QWEN-ASYNC"
+      },
+      "rejected": [
+        {
+          "ar": "MTP بعمق 2 على CPU: دقيق لكنه أبطأ (17.83 / 22.40 tok/s) لأن التحقق محدود بالحوسبة على Oryon.",
+          "en": "CPU MTP depth 2: exact but slower (17.83 / 22.40 tok/s), because verification is compute-bound on Oryon."
+        }
+      ],
+      "roadmap": [
+        {
+          "state": "done",
+          "ar": "✓ المرحلة 1: نواة Q8_0 بحجم VTCM (ring.gemm_q8_0)",
+          "en": "✓ M1: VTCM-scaled Q8_0 dense kernel (ring.gemm_q8_0)"
+        },
+        {
+          "state": "done",
+          "ar": "✓ المرحلة 2: ربط 405 إسقاطات Q8_0 بشكل غير متزامن داخل llama.cpp",
+          "en": "✓ M2: async 405-op Q8_0 wiring into llama.cpp"
+        },
+        {
+          "state": "active",
+          "ar": "المرحلة 3: MTP بميزانية خبراء على HMX + CPU",
+          "en": "M3: expert-budgeted MTP on HMX + CPU"
+        },
+        {
+          "state": "next",
+          "ar": "المرحلة 4: نظافة المضيف (BF16/F32 وFlexCache)",
+          "en": "M4: host hygiene (BF16/F32 routers, FlexCache)"
+        },
+        {
+          "state": "next",
+          "ar": "المرحلة 5: Adreno والسياق الطويل",
+          "en": "M5: Adreno + long context"
+        }
+      ],
+      "warnings": [
+        "thermal",
+        "memory",
+        "rmmod",
+        "qwenenv",
+        "gpu",
+        "disclaimer"
+      ],
+      "story": "/blog/snapdragon-x2-npu-hybrid-llm.html",
+      "progress": {
+        "unit": "tok/s",
+        "metric": {
+          "en": "Prefill pp214",
+          "ar": "المعالجة المسبقة pp214"
+        },
+        "receipt": "Measured Dec 5, 2026 · SC8480XP · R-QWEN-LADDER",
+        "steps": [
+          {
+            "label": {
+              "en": "CPU baseline",
+              "ar": "خط أساس CPU"
+            },
+            "value": 68.72,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Clean 12-core Oryon baseline at 2.61 GHz (0 swap, 66 °C). Dense Q8_0 and scalar BF16 dominate wall time.",
+              "ar": "خط أساس نظيف على 12 نواة Oryon عند 2.61 GHz (بدون swap، 66 °C). تهيمن طبقات Q8_0 وBF16 القياسية على الزمن."
+            }
+          },
+          {
+            "label": {
+              "en": "Hexagon NPU Q8_0 (405 ops)",
+              "ar": "نوى Hexagon NPU لـ Q8_0"
+            },
+            "value": 101.48,
+            "tag": "end-to-end",
+            "why": {
+              "en": "All 405 dense Q8_0 projections moved to Hexagon v81 HMX in 1.68 GiB dma-buf (99 ms DSP) with 12-thread parallel packing.",
+              "ar": "نُقلت جميع إسقاطات Q8_0 الـ405 إلى Hexagon v81 HMX داخل 1.68 GiB dma-buf ‏(99 ms على DSP) مع تعبئة متوازية على 12 خيطًا."
+            }
+          },
+          {
+            "label": {
+              "en": "ARMv8.6 BFDOT kernel",
+              "ar": "نواة ARMv8.6 BFDOT"
+            },
+            "value": 157.56,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Per-op profiling caught 653 ms (33% of prefill) burning in a scalar C loop for BF16. A 19-line vbfdotq_f32 kernel sped ple_key up 29.6× and lifted M=1 decode past 30 tok/s.",
+              "ar": "كشف التتبع لكل عملية 653 ms (33% من المعالجة المسبقة) تضيع في حلقة C قياسية لـ BF16. نواة vbfdotq_f32 من 19 سطرًا سرّعت ple_key بمقدار 29.6× ورفعت فك الترميز فوق 30 tok/s."
+            }
+          },
+          {
+            "label": {
+              "en": "2×2 i8mm MoE + Q5_K",
+              "ar": "2×2 i8mm لـ MoE وQ5_K"
+            },
+            "value": 166.73,
+            "tag": "end-to-end",
+            "why": {
+              "en": "MoE MUL_MAT_ID hardcoded 1-row dot products and Q5_K lacked a 2-row i8mm kernel. Zero-copy 2×2 i8mm tiles sped up every Q4_K, Q5_K and Q6_K expert.",
+              "ar": "كانت MUL_MAT_ID تفرض ضرب صف واحد وتفتقر Q5_K لنواة i8mm لصفّين. بلاطات 2×2 i8mm بدون نسخ سرّعت جميع خبراء Q4_K وQ5_K وQ6_K."
+            }
+          },
+          {
+            "label": {
+              "en": "True Async CPU ‖ NPU",
+              "ar": "تداخل CPU ‖ NPU غير متزامن"
+            },
+            "value": 184.38,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Eager ring open removed a 26 ms wake spike, and non-blocking NPU submits let Oryon run independent CPU ops concurrently with Hexagon. 2.68× baseline at 61.7 °C.",
+              "ar": "فتح الحلقة مبكرًا أزال قفزة 26 ms، والإرسال غير الحاجز إلى NPU سمح لـ Oryon بتنفيذ عمليات مستقلة بالتوازي مع Hexagon. سرعة 2.68× عند 61.7 °C."
+            }
+          }
+        ]
+      },
+      "delta": {
+        "before": 68.72,
+        "beforeShow": "68.7",
+        "beforeLabel": {
+          "en": "Before · CPU baseline",
+          "ar": "قبل · خط CPU"
+        },
+        "after": 184.38,
+        "afterShow": "184.4",
+        "afterLabel": {
+          "en": "After · Async NPU+BFDOT",
+          "ar": "بعد · NPU+BFDOT"
+        },
+        "unit": "tok/s",
+        "gain": {
+          "en": "2.68× faster",
+          "ar": "2.68× أسرع"
+        },
+        "kind": "verified"
+      },
+      "cardTitle": "Qwen4-35B-A3B",
+      "cardOpt": {
+        "en": "Async CPU ‖ NPU + BFDOT",
+        "ar": "CPU ‖ NPU غير متزامن + BFDOT"
+      },
+      "viz": {
+        "lanes": [
+          "CPU",
+          "NPU"
+        ],
+        "states": [
+          {
+            "id": "before",
+            "label": {
+              "en": "Before (Sync CPU)",
+              "ar": "قبل (CPU متزامن)"
+            },
+            "rate": "68.7 tok/s pp214",
+            "caption": {
+              "en": "Everything on Oryon: dense Q8_0, a 653 ms scalar BF16 loop, and 1-row nrc=1 MoE dots.",
+              "ar": "كل شيء على Oryon: Q8_0 الكثيفة، وحلقة BF16 عددية تستهلك 653 ms، وضرب MoE بصف واحد nrc=1."
+            },
+            "segs": [
+              [
+                0,
+                0,
+                32,
+                "cpu",
+                "Q8_0 dense"
+              ],
+              [
+                0,
+                32,
+                21,
+                "wait",
+                "BF16 scalar 653 ms"
+              ],
+              [
+                0,
+                53,
+                47,
+                "cpu",
+                "MoE nrc=1 + rest"
+              ]
+            ]
+          },
+          {
+            "id": "after",
+            "label": {
+              "en": "After (Async CPU ‖ NPU)",
+              "ar": "بعد (CPU ‖ NPU غير متزامن)"
+            },
+            "rate": "184.4 tok/s pp214",
+            "caption": {
+              "en": "Dense Q8_0 runs on HMX while Oryon runs vbfdotq_f32 BF16 (29.6×) and 2×2 i8mm MoE tiles.",
+              "ar": "تعمل Q8_0 الكثيفة على HMX بينما ينفّذ Oryon BF16 عبر vbfdotq_f32 ‏(29.6×) وبلاطات MoE ‏2×2 i8mm."
+            },
+            "segs": [
+              [
+                1,
+                0,
+                9,
+                "npu",
+                "Q8_0 HMX"
+              ],
+              [
+                0,
+                0,
+                4,
+                "cpu",
+                "BF16"
+              ],
+              [
+                0,
+                4,
+                33,
+                "cpu",
+                "MoE 2×2 i8mm"
+              ]
+            ]
+          }
+        ]
+      },
+      "reproduce": {
+        "cmd": "systemd-run --user --scope -p MemorySwapMax=0 \\\n  powerprofilesctl launch -p power-saver -- \\\n  taskset -c 6-17 llama-server -m Qwen4-35B-A3B-UD-Q4_K_XL.gguf \\\n    -c 2048 -t 12 -tb 12 -nr \\\n    --spec-type ngram-mod --spec-ngram-mod-n-max 8",
+        "upstream": {
+          "en": "Upstream path: our ARMv8.6 CPU patches (vbfdotq_f32 BF16, MUL_MAT_ID 2×2 i8mm, Q5_K i8mm) are being prepared as open llama.cpp pull requests and packaged for Omarchy through omacom/omarchy-local-ai.",
+          "ar": "المسار المفتوح: رقع ARMv8.6 للمعالج (vbfdotq_f32 لـ BF16، و2×2 i8mm لـ MUL_MAT_ID، وi8mm لـ Q5_K) قيد التحضير كطلبات دمج مفتوحة في llama.cpp، وتُحزَم لـ Omarchy عبر omacom/omarchy-local-ai."
+        },
+        "experimental": {
+          "en": "Experimental: the async Hexagon NPU path behind 184.4 tok/s prefill is not upstream yet. Stock llama.cpp runs this command on Oryon only.",
+          "ar": "تجريبي: مسار Hexagon NPU غير المتزامن وراء 184.4 tok/s ليس في المصدر الرئيسي بعد. llama.cpp الافتراضي ينفّذ هذا الأمر على Oryon فقط."
+        }
+      },
+      "board": "qwen4",
+      "links": [
+        "omarchy",
+        "local-ai",
+        "llamacpp",
+        "unsloth-docs",
+        "unsloth-gguf",
+        "omlx-m4",
+        "omlx-m4pro",
+        "mia"
+      ]
+    },
+    {
+      "id": "qwen4-35b-a3b-rtx5090",
+      "hw": "5090",
+      "status": "in-progress",
+      "title": {
+        "en": "Qwen4-35B-A3B · RTX 5090 (32 GB)",
+        "ar": "Qwen4-35B-A3B · RTX 5090 ‏(32 GB)"
+      },
+      "subtitle": {
+        "en": "Fits 32 GB VRAM by parking 11.5 GB of engram tables in system RAM (vendor-reported, pending local run).",
+        "ar": "يتسع في 32 GB من VRAM بنقل 11.5 GB من جداول engram إلى ذاكرة النظام (مُعلَن، بانتظار تشغيل محلي)."
+      },
+      "model": {
+        "name": "Qwen4-35B-A3B",
+        "quant": "UD-Q4_K_XL GGUF",
+        "engines": "RTX 5090 (CUDA) · engram tables in CPU RAM"
+      },
+      "headline": {
+        "label": {
+          "en": "Plain decode (reported range)",
+          "ar": "فك ترميز عادي (النطاق المُعلَن)"
+        },
+        "value": "167–175",
+        "unit": "tok/s",
+        "tag": "vendor-reported",
+        "receipt": "Vendor-reported · cited Dec 5, 2026 · pending local run"
+      },
+      "mini": [
+        {
+          "label": {
+            "en": "Plain decode",
+            "ar": "فك عادي"
+          },
+          "value": "167–175"
+        },
+        {
+          "label": {
+            "en": "VRAM",
+            "ar": "VRAM"
+          },
+          "value": "24.7 GB"
+        },
+        {
+          "label": {
+            "en": "Engram RAM",
+            "ar": "ذاكرة Engram"
+          },
+          "value": "11.5 GB"
+        }
+      ],
+      "compare": null,
+      "baseline": null,
+      "stats": [
+        {
+          "label": {
+            "en": "MTP depth 2",
+            "ar": "MTP بعمق 2"
+          },
+          "value": 224,
+          "unit": "tok/s",
+          "tag": "vendor-reported",
+          "receipt": "Vendor-reported · cited Dec 5, 2026 · pending local run"
+        },
+        {
+          "label": {
+            "en": "GPU memory used",
+            "ar": "ذاكرة البطاقة المستخدمة"
+          },
+          "value": 24.7,
+          "unit": "GB VRAM",
+          "tag": "vendor-reported",
+          "receipt": "Vendor-reported · cited Dec 5, 2026 · pending local run"
+        },
+        {
+          "label": {
+            "en": "Engram tables on CPU",
+            "ar": "جداول engram على CPU"
+          },
+          "value": 11.5,
+          "unit": "GB RAM",
+          "tag": "vendor-reported",
+          "receipt": "Vendor-reported · cited Dec 5, 2026 · pending local run"
+        }
+      ],
+      "ceiling": null,
+      "thermals": null,
+      "parity": null,
+      "progress": null,
+      "caveat": {
+        "en": "These numbers are reported by others and are not measured on my machine yet. My RTX 5090 is busy with a training run; when it is free I will replace them with my own end-to-end receipts (median of at least 3 runs, exact-parity check, peak temperature).",
+        "ar": "هذه الأرقام نشرها آخرون ولم أقِسها على جهازي بعد. بطاقة RTX 5090 مشغولة الآن بتدريب؛ حين تتفرغ سأستبدلها بإيصالاتي الكاملة (وسيط 3 تشغيلات على الأقل، وفحص تطابق تام، وأعلى حرارة)."
+      },
+      "warnings": [
+        "vram"
+      ],
+      "story": "/blog/snapdragon-x2-npu-hybrid-llm.html",
+      "delta": {
+        "before": 171,
+        "beforeShow": "167–175",
+        "beforeLabel": {
+          "en": "Plain · vendor",
+          "ar": "عادي · المُصنِّع"
+        },
+        "after": 224,
+        "afterShow": "224",
+        "afterLabel": {
+          "en": "MTP ×2 · vendor",
+          "ar": "MTP ×2 · المُصنِّع"
+        },
+        "unit": "tok/s",
+        "gain": {
+          "en": "+30% w/ MTP",
+          "ar": "+30% مع MTP"
+        },
+        "kind": "vendor"
+      },
+      "cardTitle": "Qwen4-35B-A3B",
+      "cardOpt": {
+        "en": "MTP ×2 + Engram",
+        "ar": "MTP ×2 + Engram"
+      },
+      "viz": {
+        "lanes": [
+          "VRAM",
+          "RAM"
+        ],
+        "states": [
+          {
+            "id": "before",
+            "label": {
+              "en": "Plain decode",
+              "ar": "فك عادي"
+            },
+            "rate": "167–175 tok/s",
+            "caption": {
+              "en": "24.7 GB of hot weights in RTX 5090 VRAM, 11.5 GB Engram table in system RAM. One pass per token.",
+              "ar": "‏24.7 GB أوزان ساخنة في ذاكرة RTX 5090، و11.5 GB جدول Engram في ذاكرة النظام. عبور واحد لكل رمز."
+            },
+            "segs": [
+              [
+                0,
+                0,
+                49,
+                "mem",
+                "24.7 GB hot weights: token 1"
+              ],
+              [
+                0,
+                50,
+                49,
+                "mem",
+                "token 2"
+              ],
+              [
+                1,
+                0,
+                6,
+                "cpu",
+                "lookup"
+              ],
+              [
+                1,
+                50,
+                6,
+                "cpu",
+                "lookup"
+              ]
+            ]
+          },
+          {
+            "id": "after",
+            "label": {
+              "en": "MTP ×2",
+              "ar": "MTP ×2"
+            },
+            "rate": "224 tok/s",
+            "caption": {
+              "en": "Same memory split. MTP depth 2 checks two tokens per pass over the VRAM weights. Vendor-reported, pending local run.",
+              "ar": "التقسيم نفسه. يتحقق MTP بعمق 2 من رمزين في كل عبور. أرقام مُعلَنة، بانتظار قياس محلي."
+            },
+            "segs": [
+              [
+                0,
+                0,
+                76,
+                "mem",
+                "24.7 GB hot weights: 2 tokens"
+              ],
+              [
+                1,
+                0,
+                8,
+                "cpu",
+                "lookup"
+              ]
+            ]
+          }
+        ]
+      },
+      "reproduce": {
+        "cmd": "systemd-run --user --scope -p MemorySwapMax=0 \\\n  llama-server -m Qwen4-35B-A3B-UD-Q4_K_XL.gguf \\\n    -ngl 99 -c 2048 -fa on",
+        "upstream": {
+          "en": "Upstream path: stock llama.cpp CUDA build. Follow the Unsloth Qwen4 docs for the exact flags that keep the Engram table in system RAM and enable MTP.",
+          "ar": "المسار المفتوح: llama.cpp الرسمي بنسخة CUDA. اتبع توثيق Unsloth لـ Qwen4 للخيارات الدقيقة التي تُبقي جدول Engram في ذاكرة النظام وتفعّل MTP."
+        },
+        "experimental": {
+          "en": "Not yet run on our 5090. These numbers stay vendor-reported until we post local receipts.",
+          "ar": "لم نشغّله بعد على بطاقتنا. تبقى هذه الأرقام مُعلَنة حتى ننشر إيصالاتنا المحلية."
+        }
+      },
+      "board": "qwen4",
+      "links": [
+        "omarchy",
+        "local-ai",
+        "llamacpp",
+        "unsloth-docs",
+        "unsloth-gguf",
+        "omlx-m4",
+        "omlx-m4pro",
+        "mia"
+      ]
+    }
+  ],
+  "warnings": {
+    "thermal": {
+      "level": "danger",
+      "ar": "حد الحرارة: توقّف فوق 85 °C للمعالج أو 75 °C لـ DSP. لا تثبّت أنوية Prime على 4.45 GHz في التشغيلات الطويلة.",
+      "en": "Thermal gate: stop above 85 °C CPU or 75 °C DSP. Do not lock Prime cores to 4.45 GHz for long runs."
+    },
+    "memory": {
+      "level": "danger",
+      "ar": "الذاكرة: أبقِ dma-buf الخاص بـ NPU عند 6 GiB أو أقل وافحص MemAvailable أولًا. تحميل 23 GB على NPU شغّل systemd-oomd فأغلق كل التطبيقات وعلّق CDSP.",
+      "en": "Memory: keep NPU dma-buf at or below 6 GiB and check MemAvailable first. A 23 GB NPU load triggered systemd-oomd, killed the app scope and hung the CDSP."
+    },
+    "rmmod": {
+      "level": "warning",
+      "ar": "لا تشغّل rmmod fastrpc أبدًا؛ فهو يعطّل DSP الصوت حتى إعادة التشغيل. عند نفاد IOVA أعد تشغيل remoteproc الخاص بـ cdsp فقط.",
+      "en": "Never run rmmod fastrpc; it kills the audio DSP until reboot. If CDSP IOVA is exhausted, restart only the cdsp remoteproc."
+    },
+    "qwenenv": {
+      "level": "warning",
+      "ar": "مع ggml-hexagon الأصلي على Qwen4: اضبط DSPQUEUE_QUEUE_MONITOR=2 واستخدم -ot مرة واحدة فقط (الثانية تستبدل الأولى بصمت).",
+      "en": "Upstream ggml-hexagon on Qwen4: set DSPQUEUE_QUEUE_MONITOR=2 and use a single -ot (a second one silently replaces the first)."
+    },
+    "gpu": {
+      "level": "warning",
+      "ar": "لا تثبّت Adreno على حاكم performance؛ يرتفع الاختناق الحراري (715 ← 468 tok/s في pp256).",
+      "en": "Do not pin Adreno to the performance governor; it throttles (715 → 468 tok/s pp256)."
+    },
+    "disclaimer": {
+      "level": "tip",
+      "ar": "لينكس على Snapdragon X2 Elite تجريبي. هذه الخطوات قد تعلّق DSP حتى إعادة التشغيل؛ جرّبها على مسؤوليتك.",
+      "en": "Linux on Snapdragon X2 Elite is experimental. These steps can hang the DSP until reboot; run them at your own risk."
+    },
+    "vram": {
+      "level": "warning",
+      "ar": "تحقق من ذاكرة البطاقة الحرة وذاكرة النظام قبل التحميل، وراقب حرارة البطاقة. هذه الأرقام لم تُقَس محليًا بعد؛ اعتبرها نقطة بداية لا وعدًا.",
+      "en": "Check free VRAM and system RAM before loading, and watch GPU temperature. These numbers are not measured locally yet; treat them as a starting point, not a promise."
+    }
+  },
+  "rigs": [
+    {
+      "id": "x2",
+      "short": {
+        "ar": "Snapdragon X2 Elite · Omarchy",
+        "en": "Snapdragon X2 Elite · Omarchy"
+      },
+      "name": "Snapdragon X2 Elite · SC8480XP",
+      "device": {
+        "ar": "ASUS Zenbook A16 · Omarchy Linux",
+        "en": "ASUS Zenbook A16 · Omarchy Linux"
+      },
+      "rows": [
+        {
+          "k": {
+            "ar": "المعالج",
+            "en": "CPU"
+          },
+          "v": "18-core Oryon · 12 Prime up to 4.45 GHz"
+        },
+        {
+          "k": {
+            "ar": "وحدة NPU",
+            "en": "NPU"
+          },
+          "v": "Hexagon v81 · 8× HVX128 + HMX · 8 MB VTCM"
+        },
+        {
+          "k": {
+            "ar": "الرسوميات",
+            "en": "GPU"
+          },
+          "v": "Adreno X2-90"
+        },
+        {
+          "k": {
+            "ar": "الذاكرة",
+            "en": "Memory"
+          },
+          "v": "48 GB LPDDR5X · 136 GB/s spec · 142 GB/s measured"
+        }
+      ],
+      "note": {
+        "ar": "تستخدم وصفتا Llama وInkling قيمة 136 GB/s، وتستخدم وصفة Qwen4 القيمة المقاسة 142 GB/s. كل سقف يذكر القيمة التي استخدمها.",
+        "en": "Llama and Inkling ceilings use the 136 GB/s spec figure. Qwen4 uses the measured 142 GB/s. Every ceiling states which one it used."
+      }
+    },
+    {
+      "id": "5090",
+      "short": {
+        "ar": "RTX 5090 · 32 GB",
+        "en": "RTX 5090 · 32 GB"
+      },
+      "name": "NVIDIA GeForce RTX 5090",
+      "device": {
+        "ar": "حاسوب مكتبي · بطاقة واحدة",
+        "en": "Desktop · single GPU"
+      },
+      "rows": [
+        {
+          "k": {
+            "ar": "الذاكرة",
+            "en": "VRAM"
+          },
+          "v": "32 GB GDDR7"
+        },
+        {
+          "k": {
+            "ar": "عرض النطاق",
+            "en": "Bandwidth"
+          },
+          "v": "1,792 GB/s spec"
+        },
+        {
+          "k": {
+            "ar": "الحالة",
+            "en": "Status"
+          },
+          "v": {
+            "ar": "مشغول بتدريب الآن · القياسات المحلية لاحقًا",
+            "en": "Busy training · local runs pending"
+          }
+        }
+      ],
+      "note": {
+        "ar": "أرقام 5090 الحالية مُعلَنة من آخرين وموسومة بذلك. سأستبدلها بإيصالاتي حين ينتهي التدريب.",
+        "en": "Current 5090 numbers are reported by others and tagged that way. I will replace them with my own receipts when training finishes."
+      }
+    }
+  ],
+  "vizNote": {
+    "en": "Lane length scales with measured wall time for the same work. Splits inside a lane are approximate.",
+    "ar": "طول المسار يتناسب مع الزمن المقاس لنفس العمل. التقسيم داخل المسار تقريبي."
+  },
+  "boardNote": {
+    "en": "Reference estimates across chips. Prompts, quantizations, contexts and engines differ, so treat these as ballpark context rather than strict apples-to-apples.",
+    "ar": "تقديرات مرجعية عبر شرائح مختلفة. تختلف الموجّهات والتكميم والسياق والمحركات، فاعتبرها سياقًا تقريبيًا لا مقارنة مباشرة صارمة."
+  },
+  "boards": {
+    "qwen4": [
+      {
+        "chip": "Snapdragon X2 Elite",
+        "spec": {
+          "en": "35 W laptop · 142 GB/s · Omarchy Linux",
+          "ar": "محمول 35 واط · 142 GB/s · Omarchy Linux"
+        },
+        "result": "32.1 tok/s M=1 · 184.4 tok/s pp214",
+        "source": {
+          "en": "Measured by us · UD-Q4_K_XL · 64/64 exact · 61.7 °C",
+          "ar": "قياسنا · UD-Q4_K_XL · تطابق 64/64 · 61.7 °C"
+        },
+        "ours": true
+      },
+      {
+        "chip": "Apple M4",
+        "spec": {
+          "en": "32 GB · 120 GB/s",
+          "ar": "32 GB · 120 GB/s"
+        },
+        "result": "30.2 tok/s (1K) · 25.7 tok/s (4K)",
+        "source": {
+          "en": "External · oMLX 4-bit MTP",
+          "ar": "خارجي · oMLX 4-bit MTP"
+        }
+      },
+      {
+        "chip": "Apple M4 Pro",
+        "spec": {
+          "en": "64 GB · 273 GB/s",
+          "ar": "64 GB · 273 GB/s"
+        },
+        "result": "73.9 tok/s (1K) · 585 tok/s pp",
+        "source": {
+          "en": "External · oMLX 4-bit MTP",
+          "ar": "خارجي · oMLX 4-bit MTP"
+        }
+      },
+      {
+        "chip": "RTX 4090",
+        "spec": {
+          "en": "24 GB · 1,008 GB/s",
+          "ar": "24 GB · 1,008 GB/s"
+        },
+        "result": "127.6 plain · 149.6 tok/s d1",
+        "source": {
+          "en": "Community llama.cpp · host MoE offload",
+          "ar": "مجتمع llama.cpp · تفريغ MoE إلى المضيف"
+        }
+      },
+      {
+        "chip": "RTX 5090",
+        "spec": {
+          "en": "32 GB · 1,792 GB/s",
+          "ar": "32 GB · 1,792 GB/s"
+        },
+        "result": "168.6–174.9 plain · 224.0 tok/s d1",
+        "source": {
+          "en": "Unsloth llama.cpp · UD-Q4_K_XL",
+          "ar": "Unsloth llama.cpp · UD-Q4_K_XL"
+        }
+      }
+    ],
+    "llama": [
+      {
+        "chip": "Snapdragon X2 Elite · CPU ‖ NPU",
+        "spec": {
+          "en": "Omarchy Linux",
+          "ar": "Omarchy Linux"
+        },
+        "result": "13,716 tok/s pp512 · 257.6 tok/s EAGLE-3",
+        "source": {
+          "en": "Measured by us · 64/64 exact",
+          "ar": "قياسنا · تطابق 64/64"
+        },
+        "ours": true
+      },
+      {
+        "chip": "Qualcomm HTP runtime",
+        "spec": {
+          "en": "Official runtime",
+          "ar": "المشغّل الرسمي"
+        },
+        "result": "7,137 tok/s pp",
+        "source": {
+          "en": "Vendor-reported",
+          "ar": "مُعلَن من المُصنِّع"
+        }
+      },
+      {
+        "chip": "Snapdragon X2 Elite · Oryon CPU",
+        "spec": {
+          "en": "Our starting baseline",
+          "ar": "خط البداية لدينا"
+        },
+        "result": "379 tok/s pp · 115.5 tok/s decode",
+        "source": {
+          "en": "Measured by us",
+          "ar": "قياسنا"
+        }
+      }
+    ],
+    "inkling": [
+      {
+        "chip": "Snapdragon X2 Elite · K=4 spec",
+        "spec": {
+          "en": "Omarchy Linux",
+          "ar": "Omarchy Linux"
+        },
+        "result": "45.61 tok/s decode · 145.1 tok/s pp256",
+        "source": {
+          "en": "Measured by us · 64/64 exact",
+          "ar": "قياسنا · تطابق 64/64"
+        },
+        "ours": true
+      },
+      {
+        "chip": "Snapdragon X2 Elite · M=1 Oryon",
+        "spec": {
+          "en": "Q4_0 · barrier fusion",
+          "ar": "Q4_0 · دمج الحواجز"
+        },
+        "result": "30.51 tok/s decode",
+        "source": {
+          "en": "Measured by us · bit-exact",
+          "ar": "قياسنا · مطابق بتًا ببت"
+        }
+      },
+      {
+        "chip": "Stock llama.cpp CPU",
+        "spec": {
+          "en": "Baseline",
+          "ar": "خط الأساس"
+        },
+        "result": "5.0 tok/s decode · 6.7 tok/s pp256",
+        "source": {
+          "en": "Measured by us",
+          "ar": "قياسنا"
+        }
+      }
+    ]
+  },
+  "links": {
+    "omarchy": {
+      "href": "https://omarchy.org",
+      "label": {
+        "en": "Omarchy Linux",
+        "ar": "Omarchy Linux"
+      }
+    },
+    "local-ai": {
+      "href": "https://github.com/omacom/omarchy-local-ai",
+      "label": {
+        "en": "omacom/omarchy-local-ai",
+        "ar": "omacom/omarchy-local-ai"
+      }
+    },
+    "llamacpp": {
+      "href": "https://github.com/ggml-org/llama.cpp",
+      "label": {
+        "en": "ggml-org/llama.cpp",
+        "ar": "ggml-org/llama.cpp"
+      }
+    },
+    "unsloth-docs": {
+      "href": "https://unsloth.ai/docs/models/qwen4",
+      "label": {
+        "en": "Unsloth Qwen4 docs",
+        "ar": "توثيق Unsloth لـ Qwen4"
+      }
+    },
+    "unsloth-gguf": {
+      "href": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "label": {
+        "en": "Unsloth Qwen4-35B-A3B UD-Q4_K_XL GGUF",
+        "ar": "ملف Unsloth Qwen4-35B-A3B بصيغة UD-Q4_K_XL"
+      }
+    },
+    "llama-hf": {
+      "href": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct",
+      "label": {
+        "en": "Llama-3.2-1B-Instruct",
+        "ar": "Llama-3.2-1B-Instruct"
+      }
+    },
+    "eagle3": {
+      "href": "https://huggingface.co/ViezeVingertjes/Llama-3.2-1B-Instruct-EAGLE3",
+      "label": {
+        "en": "EAGLE-3 draft checkpoint",
+        "ar": "نقطة حفظ مسودة EAGLE-3"
+      }
+    },
+    "omlx-m4": {
+      "href": "https://omlx.ai/benchmarks/performance/9jw6v10h",
+      "label": {
+        "en": "oMLX Qwen4 benchmark: Apple M4",
+        "ar": "قياس oMLX لـ Qwen4 على Apple M4"
+      }
+    },
+    "omlx-m4pro": {
+      "href": "https://omlx.ai/benchmarks/performance/wwxyicpo",
+      "label": {
+        "en": "oMLX Qwen4 benchmark: Apple M4 Pro",
+        "ar": "قياس oMLX لـ Qwen4 على Apple M4 Pro"
+      }
+    },
+    "mia": {
+      "href": "https://mia-ai.net/models",
+      "label": {
+        "en": "Mia's AI Lab: inspiration for receipt-backed local-AI benchmarks",
+        "ar": "مختبر Mia للذكاء الاصطناعي: مصدر إلهام لقياسات محلية موثقة بإيصالات"
+      }
+    }
+  }
+}

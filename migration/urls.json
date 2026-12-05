@@ -351,6 +351,86 @@
     "redirect": true
   },
   {
+    "old": "/lab/learn/index.html",
+    "current": "/lab/index.html",
+    "redirect": true
+  },
+  {
+    "old": "/lab/learn/1-audit-and-guards.html",
+    "current": "/lab/index.html",
+    "redirect": true
+  },
+  {
+    "old": "/lab/learn/2-graph-hygiene.html",
+    "current": "/lab/index.html",
+    "redirect": true
+  },
+  {
+    "old": "/lab/learn/3-silicon-kernels.html",
+    "current": "/lab/index.html",
+    "redirect": true
+  },
+  {
+    "old": "/lab/learn/4-reordering-prefetch.html",
+    "current": "/lab/index.html",
+    "redirect": true
+  },
+  {
+    "old": "/lab/learn/5-hybrid-multi-engine.html",
+    "current": "/lab/index.html",
+    "redirect": true
+  },
+  {
+    "old": "/lab/learn/6-speculative-breakers.html",
+    "current": "/lab/index.html",
+    "redirect": true
+  },
+  {
+    "old": "/lab/learn/7-long-context.html",
+    "current": "/lab/index.html",
+    "redirect": true
+  },
+  {
+    "old": "/en/lab/learn/index.html",
+    "current": "/en/lab/index.html",
+    "redirect": true
+  },
+  {
+    "old": "/en/lab/learn/1-audit-and-guards.html",
+    "current": "/en/lab/index.html",
+    "redirect": true
+  },
+  {
+    "old": "/en/lab/learn/2-graph-hygiene.html",
+    "current": "/en/lab/index.html",
+    "redirect": true
+  },
+  {
+    "old": "/en/lab/learn/3-silicon-kernels.html",
+    "current": "/en/lab/index.html",
+    "redirect": true
+  },
+  {
+    "old": "/en/lab/learn/4-reordering-prefetch.html",
+    "current": "/en/lab/index.html",
+    "redirect": true
+  },
+  {
+    "old": "/en/lab/learn/5-hybrid-multi-engine.html",
+    "current": "/en/lab/index.html",
+    "redirect": true
+  },
+  {
+    "old": "/en/lab/learn/6-speculative-breakers.html",
+    "current": "/en/lab/index.html",
+    "redirect": true
+  },
+  {
+    "old": "/en/lab/learn/7-long-context.html",
+    "current": "/en/lab/index.html",
+    "redirect": true
+  },
+  {
     "old": "/blog/",
     "current": "/blog/feed.html",
     "redirect": true
@@ -786,8 +866,92 @@
     "force": true
   },
   {
+    "old": "/en/lab/index",
+    "current": "/en/lab/index.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/lab",
+    "current": "/en/lab/index.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/lab/",
+    "current": "/en/lab/index.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/lab/inkling-2-mini",
+    "current": "/en/lab/inkling-2-mini.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/lab/llama-3-2-1b",
+    "current": "/en/lab/llama-3-2-1b.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/lab/qwen4-35b-a3b-rtx5090",
+    "current": "/en/lab/qwen4-35b-a3b-rtx5090.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/lab/qwen4-35b-a3b",
+    "current": "/en/lab/qwen4-35b-a3b.html",
+    "redirect": true,
+    "force": true
+  },
+  {
     "old": "/index",
     "current": "/",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/lab/index",
+    "current": "/lab/index.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/lab",
+    "current": "/lab/index.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/lab/",
+    "current": "/lab/index.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/lab/inkling-2-mini",
+    "current": "/lab/inkling-2-mini.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/lab/llama-3-2-1b",
+    "current": "/lab/llama-3-2-1b.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/lab/qwen4-35b-a3b-rtx5090",
+    "current": "/lab/qwen4-35b-a3b-rtx5090.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/lab/qwen4-35b-a3b",
+    "current": "/lab/qwen4-35b-a3b.html",
     "redirect": true,
     "force": true
   },

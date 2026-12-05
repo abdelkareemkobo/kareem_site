@@ -50,7 +50,7 @@ export default (() => {
       sameAs: ["https://github.com/abdelkareemkobo", "https://scholar.google.com/citations?user=lF1wxvcAAAAJ", "https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/", "https://x.com/AbdelkareemElk1", "https://www.youtube.com/@abdelkareemai"],
     }
     const section = fileData.frontmatter?.section
-    const hub = section === "til" ? { name: "ملاحظات", url: `${url.origin}/til/index.html` } : section === "blog" ? { name: "المدونة", url: `${url.origin}/blog/feed.html` } : undefined
+    const hub = section === "til" ? { name: "ملاحظات", url: `${url.origin}/til/index.html` } : section === "blog" ? { name: "المدونة", url: `${url.origin}/blog/feed.html` } : section === "lab" ? (language.startsWith("en") ? { name: "Kobo Lab", url: `${url.origin}/en/lab/index.html` } : { name: "مختبر كوبو", url: `${url.origin}/lab/index.html` }) : undefined
     const breadcrumbs = [{ "@type": "ListItem", position: 1, name: "الرئيسية", item: url.origin + "/" }, ...(dated && hub ? [{ "@type": "ListItem", position: 2, name: hub.name, item: hub.url }] : []), { "@type": "ListItem", position: dated && hub ? 3 : 2, name: String(fileData.frontmatter?.title ?? title), item: socialUrl }]
     const schema = {
       "@context": "https://schema.org",

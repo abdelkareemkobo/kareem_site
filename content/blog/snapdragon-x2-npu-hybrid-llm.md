@@ -8,7 +8,7 @@ publish: true
 lang: en
 dir: ltr
 date: 2026-12-03
-modified: 2026-12-03
+modified: 2026-12-05
 tags:
   - ai-inference
   - qualcomm-snapdragon-x2-elite
@@ -16,12 +16,34 @@ tags:
   - hexagon-npu
   - oryon-cpu
   - llama-cpp
+  - snapdragon-x2-elite
+  - omarchy-linux
+  - local-llm
 socialImage: snapdragon-x2-npu-card.jpg
 ---
 
 In this guide, I explain my optimization for running **Inkling 2 Mini** (26.4B looped MoE, 48 logical layers, 128 experts, top-8 active) on my **Omarchy ASUS Zenbook A16** (`SC8480XP`, 18-core Oryon CPU, Hexagon v81 NPU, 48 GB LPDDR5X at `136 GB/s`) using `llama.cpp`, getting the benefit from both the NPU and the Oryon CPU on Linux.
 
 ![Snapdragon X2 Elite AI Inference with Hexagon NPU and Oryon CPU (248 tok/s Prefill, 30.5 tok/s Decode)](snapdragon-x2-npu-card.jpg)
+
+> [!tip] Latest receipts and recipes: Kobo Lab
+> This post is the Dec 3 snapshot. The newest measured numbers, such as Inkling 2 Mini at **45.61 tok/s** with lossless speculative decoding and Llama-3.2-1B prefill at **13,716 tok/s**, live in [Kobo Lab](/en/lab/index.html) with reproduce commands and safety notes. Start with the [Inkling-2-Mini recipe](/en/lab/inkling-2-mini.html).
+
+## Update (Dec 5, 2026): From 28.8 tok/s to 45.6 tok/s, 13.7k tok/s on Llama-1B, and 184 tok/s on Qwen4-35B
+
+Two days after this post, the Oryon + Hexagon work went further. The original Dec 3 story below is unchanged.
+
+Receipts, silicon lane diagrams, and reproduce commands now live in [Kobo Lab](/en/lab/index.html).
+
+- **Inkling 2 Mini decode: `28.8 -> 45.61 tok/s`.** Barrier fusion lifted plain M=1 decode to `30.51 tok/s`. Expert-budgeted `K=4` speculative decoding then reached `45.61 tok/s` with **64/64** exact output. [Recipe](/en/lab/inkling-2-mini.html)
+- **Llama-3.2-1B prefill: `13,716 tok/s` pp512.** HMX projections now overlap Oryon attention (`CPU ‖ NPU`), **1.92x** Qualcomm's vendor-reported `7,137 tok/s`. EAGLE-3 decode reaches `257.6 tok/s`. [Recipe](/en/lab/llama-3-2-1b.html)
+- **Qwen4-35B-A3B prefill: `68.7 -> 184.4 tok/s` pp214.** Async `CPU ‖ NPU`, a `vbfdotq_f32` BF16 kernel (**29.6x**), and `2x2 i8mm` MoE tiles. Plain decode is `32.1 tok/s` at `61.7 °C`, 64/64 exact. [Recipe](/en/lab/qwen4-35b-a3b.html)
+
+What happens next:
+
+- The ARMv8.6 CPU patches (`vbfdotq_f32` BF16, `MUL_MAT_ID 2x2 i8mm`, `Q5_K i8mm`) are being prepared as open pull requests to [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp).
+- Omarchy packaging goes through [omacom/omarchy-local-ai](https://github.com/omacom/omarchy-local-ai).
+- The Hexagon NPU paths stay experimental until they are clean enough to upstream.
 
 <style>
 .kchart{margin:1.25rem 0;padding:1rem 1.2rem;border:1px solid var(--lightgray,rgb(212,208,197));border-radius:12px;background:var(--light,transparent)}

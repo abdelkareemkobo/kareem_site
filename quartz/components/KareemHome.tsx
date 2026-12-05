@@ -36,6 +36,7 @@ const projects: Project[] = [
     snippet: { lang: "bash", code: `git clone https://github.com/abdelkareemkobo/hyperrun\ncd hyperrun && uv sync` } },
   { icon: "seo", name: "SEO Otter", ar: "أداة مفتوحة المصدر لتدقيق SEO ببيانات Search Console.", en: "Open-source SEO auditor built on Search Console data.", repo: "https://github.com/abdelkareemkobo/seo_otter", videoTitle: "SEO Otter",
     snippet: { lang: "bash", code: `pip install git+https://github.com/abdelkareemkobo/seo_otter\nseo-otter-audit --help` } },
+  { icon: "gpu", name: "Kobo Lab", ar: "وصفات محلية لنماذج اللغة بإيصالات قياس: Snapdragon X2 Elite على Omarchy Linux، وRTX 5090.", en: "Receipt-backed local LLM recipes: Snapdragon X2 Elite on Omarchy Linux, plus RTX 5090.", read: "/lab/index.html" },
   { icon: "font", name: "Arabic font search", ar: "التعرّف على خطوط الكتب العربية القديمة بالبحث بصور DINOv3.", en: "Identifies fonts in historical Arabic books with DINOv3 image search.", read: "/blog/posts/nlp/dinvo3-for-arabic-scripts.html", extra: true },
   { icon: "gpu", name: "GPUVec", ar: "مقارنة أسعار وحدات GPU السحابية لاختيار الأرخص للتدريب والتشغيل.", en: "Compares cloud GPU prices to find the cheapest for training and inference.", read: "/blog/posts/life_style/gpuvec.html", extra: true },
 ]
@@ -76,7 +77,7 @@ const projectCard = (p: Project, en: boolean, s: Stats) => {
       <h3>{p.name}</h3>
       <p>{en ? p.en : p.ar}</p>
       <div class="pcard-links">
-        {p.read && <a class="chip chip-solid" href={p.read}>{t.read}</a>}
+        {p.read && <a class="chip chip-solid" href={en && p.read.startsWith("/lab/") ? "/en" + p.read : p.read}>{t.read}</a>}
         {p.paper && <a class="chip chip-solid" href={p.paper}>{t.paper}</a>}
         {p.model && <a class="chip" href={p.model}>{t.model}</a>}
         {p.repo && <a class="chip" href={p.repo}>{t.code}</a>}
@@ -99,6 +100,7 @@ const terminal = [
   ["gemma-ar call_tool \"احجز موعداً غداً\"", "→ Arabic request to tool call, no RAG"],
   ["hyperrun ask \"how do I deploy?\"", "→ answer from your docs, self-hosted"],
   ["seo-otter audit kareemai.com", "→ SEO audit from Search Console data"],
+  ["cat lab/llama-3.2-1b-pp512.receipt", "→ 13,716 tok/s prefill on a laptop NPU · 1.92× reported HTP"],
 ]
 
 
@@ -176,7 +178,7 @@ export default (() => {
       return <div class="home projects-page" dir={en ? "ltr" : "rtl"}>
         <p class="projects-intro">{en ? "Things I built or helped build, with links to the write-ups. Most are open source." : "مشاريع بنيتها أو شاركت في بنائها، ومعها روابط لما كتبته عنها. أغلبها مفتوح المصدر."}</p>
         <div class="projects-grid">{projects.map(p => projectCard(p, en, s))}</div>
-        <p class="journey-more"><a href={en ? "/en/digital-art/index.html" : "/digital-art/index.html"}>{en ? "Explore Digital Art" : "تصفّح معرض الفن الرقمي"}</a></p>
+        <p class="journey-more"><a href={en ? "/en/lab/index.html" : "/lab/index.html"}>{en ? "Explore Kobo Lab" : "تصفّح مختبر كوبو"}</a> · <a href={en ? "/en/digital-art/index.html" : "/digital-art/index.html"}>{en ? "Explore Digital Art" : "تصفّح معرض الفن الرقمي"}</a></p>
         <h2 class="home-label">{t.drafts}</h2>
         <div class="projects-grid">{drafts.map(d => <div class="pcard pcard-draft">
           <div class="pcard-icon">{svg(icons.pen)}</div>
@@ -249,7 +251,7 @@ export default (() => {
       <section class="projects-grid-wrap" id="projects">
         <h2 class="home-label">{t.projectsTitle}</h2>
         <div class="projects-grid">{projects.filter(p => !p.extra).map(p => projectCard(p, en, s))}</div>
-        <p class="journey-more"><a href="/publish.html">{t.allProjects}</a> · <a href={en ? "/en/digital-art/index.html" : "/digital-art/index.html"}>{en ? "Digital Art" : "فن رقمي"}</a></p>
+        <p class="journey-more"><a href="/publish.html">{t.allProjects}</a> · <a href={en ? "/en/lab/index.html" : "/lab/index.html"}>{en ? "Kobo Lab" : "مختبر كوبو"}</a> · <a href={en ? "/en/digital-art/index.html" : "/digital-art/index.html"}>{en ? "Digital Art" : "فن رقمي"}</a></p>
       </section>
 
       {journeySection(en)}

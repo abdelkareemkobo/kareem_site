@@ -62,7 +62,17 @@
     "en/digital-art/watch-faces.md",
     "en/digital-art/watch-gt4.md",
     "en/index.md",
+    "en/lab/index.md",
+    "en/lab/inkling-2-mini.md",
+    "en/lab/llama-3-2-1b.md",
+    "en/lab/qwen4-35b-a3b-rtx5090.md",
+    "en/lab/qwen4-35b-a3b.md",
     "index.md",
+    "lab/index.md",
+    "lab/inkling-2-mini.md",
+    "lab/llama-3-2-1b.md",
+    "lab/qwen4-35b-a3b-rtx5090.md",
+    "lab/qwen4-35b-a3b.md",
     "papers.md",
     "publish.md",
     "til/index.md",
@@ -490,9 +500,59 @@
       "section": "page"
     },
     {
+      "note": "en/lab/index.md",
+      "permalink": "/en/lab/index",
+      "section": "page"
+    },
+    {
+      "note": "en/lab/inkling-2-mini.md",
+      "permalink": "/en/lab/inkling-2-mini",
+      "section": "lab"
+    },
+    {
+      "note": "en/lab/llama-3-2-1b.md",
+      "permalink": "/en/lab/llama-3-2-1b",
+      "section": "lab"
+    },
+    {
+      "note": "en/lab/qwen4-35b-a3b-rtx5090.md",
+      "permalink": "/en/lab/qwen4-35b-a3b-rtx5090",
+      "section": "lab"
+    },
+    {
+      "note": "en/lab/qwen4-35b-a3b.md",
+      "permalink": "/en/lab/qwen4-35b-a3b",
+      "section": "lab"
+    },
+    {
       "note": "index.md",
       "permalink": "/index",
       "section": "page"
+    },
+    {
+      "note": "lab/index.md",
+      "permalink": "/lab/index",
+      "section": "page"
+    },
+    {
+      "note": "lab/inkling-2-mini.md",
+      "permalink": "/lab/inkling-2-mini",
+      "section": "lab"
+    },
+    {
+      "note": "lab/llama-3-2-1b.md",
+      "permalink": "/lab/llama-3-2-1b",
+      "section": "lab"
+    },
+    {
+      "note": "lab/qwen4-35b-a3b-rtx5090.md",
+      "permalink": "/lab/qwen4-35b-a3b-rtx5090",
+      "section": "lab"
+    },
+    {
+      "note": "lab/qwen4-35b-a3b.md",
+      "permalink": "/lab/qwen4-35b-a3b",
+      "section": "lab"
     },
     {
       "note": "papers.md",

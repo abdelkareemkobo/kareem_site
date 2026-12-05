@@ -9,14 +9,15 @@ export default (() => {
     const english = String(fileData.frontmatter?.lang ?? "ar").startsWith("en")
     const slug = String(fileData.slug)
     const links: [string, string][] = english
-      ? [["Home", "en/index"], ["Articles", "blog/feed"], ["Notes", "til/index"], ["Research", "papers"], ["Projects", "publish"], ["Digital Art", "en/digital-art/index"], ["About", "en/about"]]
-      : [["الرئيسية", "index"], ["مقالات", "blog/feed"], ["ملاحظات", "til/index"], ["أبحاث", "papers"], ["مشاريع", "publish"], ["فن رقمي", "digital-art/index"], ["عنّي", "about"]]
-    const art = /^(en\/)?digital-art\//.test(slug)
+      ? [["Home", "en/index"], ["Articles", "blog/feed"], ["Notes", "til/index"], ["Research", "papers"], ["Projects", "publish"], ["Kobo Lab", "en/lab/index"], ["Digital Art", "en/digital-art/index"], ["About", "en/about"]]
+      : [["الرئيسية", "index"], ["مقالات", "blog/feed"], ["ملاحظات", "til/index"], ["أبحاث", "papers"], ["مشاريع", "publish"], ["مختبر كوبو", "lab/index"], ["فن رقمي", "digital-art/index"], ["عنّي", "about"]]
+    const art = /^(en\/)?(digital-art|lab)\//.test(slug)
+    const section = /^(?:en\/)?(digital-art|lab)\//.exec(slug)?.[1]
     const switchTo = english
       ? { label: "العربية", slug: art ? slug.slice(3) : slug === "en/about" ? "about" : "index", lang: "ar" }
       : { label: "English", slug: art ? `en/${slug}` : slug === "about" ? "en/about" : "en/index", lang: "en" }
     return <nav class="kareem-nav" dir={english ? "ltr" : "rtl"} aria-label={english ? "Main menu" : "التنقل الرئيسي"}>
-      {links.map(([label, target]) => <a href={`${root}/${target}.html`} aria-current={slug === target ? "page" : art && target.endsWith("digital-art/index") ? "location" : undefined}>{label}</a>)}
+      {links.map(([label, target]) => <a href={`${root}/${target}.html`} aria-current={slug === target ? "page" : section && target.endsWith(section + "/index") ? "location" : undefined}>{label}</a>)}
       <a class="lang-switch" href={`${root}/${switchTo.slug}.html`} lang={switchTo.lang} hreflang={switchTo.lang}>{switchTo.label}</a>
     </nav>
   }
