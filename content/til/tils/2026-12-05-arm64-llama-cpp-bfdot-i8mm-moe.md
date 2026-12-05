@@ -55,7 +55,7 @@ Pairing two token activations per expert with zero-copy pointer ordering (`by >=
 
 `ggml-org/llama.cpp` limits new contributors to **one open PR at a time**, so these land sequentially:
 
-- **PR #1 (First):** `ggml-cpu: add ARMv8.6-A BFDOT (vbfdotq_f32) path to ggml_vec_dot_bf16` on [abdelkareemkobo/llama.cpp (`arm-bfdot-vec-dot-bf16`)](https://github.com/abdelkareemkobo/llama.cpp/tree/arm-bfdot-vec-dot-bf16)
-- **PR #2 (Queued next):** `ggml-cpu: enable ARM i8mm 2x2 tiles in MUL_MAT_ID and Q5_K` on [abdelkareemkobo/llama.cpp (`arm-i8mm-mul-mat-id-q5k`)](https://github.com/abdelkareemkobo/llama.cpp/tree/arm-i8mm-mul-mat-id-q5k)
+- **PR #1 (Open now):** [ggml-org/llama.cpp#33837](https://github.com/ggml-org/llama.cpp/pull/33837) (`ggml-cpu : add ARMv8.6-A BFDOT (vbfdotq_f32) path to ggml_vec_dot_bf16`)
+- **PR #2 (Queued next):** `ggml-cpu : enable ARM i8mm 2x2 tiles in MUL_MAT_ID and Q5_K` on [abdelkareemkobo/llama.cpp (`arm-i8mm-mul-mat-id-q5k`)](https://github.com/abdelkareemkobo/llama.cpp/tree/arm-i8mm-mul-mat-id-q5k)
 
 Once merged, these improvements flow directly into [omacom/omarchy-local-ai](https://github.com/omacom/omarchy-local-ai) for every ARM64 Omarchy Linux user. Full Snapdragon X2 Elite receipts live in [Kobo Lab](/en/lab/qwen4-35b-a3b.html).
