@@ -1064,6 +1064,12 @@
     "force": true
   },
   {
+    "old": "/til/tils/2026-12-05-arm64-llama-cpp-bfdot-i8mm-moe",
+    "current": "/til/tils/2026-12-05-arm64-llama-cpp-bfdot-i8mm-moe.html",
+    "redirect": true,
+    "force": true
+  },
+  {
     "old": "/til/tils/livekitintro",
     "current": "/til/tils/livekitintro.html",
     "redirect": true,

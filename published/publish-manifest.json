@@ -89,6 +89,7 @@
     "til/tils/2025-12-13.md",
     "til/tils/2025-12-14.md",
     "til/tils/2025-12-15.md",
+    "til/tils/2026-12-05-arm64-llama-cpp-bfdot-i8mm-moe.md",
     "til/tils/livekitintro.md",
     "til/tils/start_youtube_channel_as_ai_developer.md"
   ],
@@ -632,6 +633,11 @@
     {
       "note": "til/tils/2025-12-15.md",
       "permalink": "/til/tils/2025-12-15",
+      "section": "til"
+    },
+    {
+      "note": "til/tils/2026-12-05-arm64-llama-cpp-bfdot-i8mm-moe.md",
+      "permalink": "/til/tils/2026-12-05-arm64-llama-cpp-bfdot-i8mm-moe",
       "section": "til"
     },
     {
