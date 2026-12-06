@@ -53,11 +53,11 @@ Pairing two token activations per expert with zero-copy pointer ordering (`by >=
 - **Long `pp214` prefill:** `157.6 -> 166.7 tok/s` (`64/64` exact parity on reasoning)
 - **Numerical check:** `Q5_K` relative error `0.0068` vs F32 reference (identical to `Q4_K` `0.0066` and `Q6_K` `0.0070`).
 
-## Upstream PRs & submission order
+## Upstream PRs (now live)
 
-`ggml-org/llama.cpp` limits new contributors to **one open PR at a time**, so these land sequentially:
+- **PR #1:** [ggml-org/llama.cpp#33837](https://github.com/ggml-org/llama.cpp/pull/33837) (`ggml-cpu : add ARMv8.6-A BFDOT (vbfdotq_f32) path to ggml_vec_dot_bf16`)
+- **PR #2:** [ggml-org/llama.cpp#33872](https://github.com/ggml-org/llama.cpp/pull/33872) (`ggml-cpu : enable ARM i8mm 2x2 tiles in MUL_MAT_ID and Q5_K`)
+- **PR #3:** [ggml-org/llama.cpp#33873](https://github.com/ggml-org/llama.cpp/pull/33873) (`qwen4exp : lossless QSA lightning-indexer prefix bypass`)
+- **Omarchy Local AI:** [omacom/omarchy-local-ai#203](https://github.com/omacom/omarchy-local-ai/pull/203) (Snapdragon X2 Elite `qcom,glymur` + 48 GB RAM class detection)
 
-- **PR #1 (Open now):** [ggml-org/llama.cpp#33837](https://github.com/ggml-org/llama.cpp/pull/33837) (`ggml-cpu : add ARMv8.6-A BFDOT (vbfdotq_f32) path to ggml_vec_dot_bf16`)
-- **PR #2 (Queued next):** `ggml-cpu : enable ARM i8mm 2x2 tiles in MUL_MAT_ID and Q5_K` on [abdelkareemkobo/llama.cpp (`arm-i8mm-mul-mat-id-q5k`)](https://github.com/abdelkareemkobo/llama.cpp/tree/arm-i8mm-mul-mat-id-q5k)
-
-Once merged, these improvements flow directly into [omacom/omarchy-local-ai](https://github.com/omacom/omarchy-local-ai) for every ARM64 Omarchy Linux user. Full Snapdragon X2 Elite receipts live in [Kobo Lab](/en/lab/qwen4-35b-a3b.md).
+Once merged, these improvements flow directly into [omacom/omarchy-local-ai](https://github.com/omacom/omarchy-local-ai) for every ARM64 Omarchy Linux user. Full Snapdragon X2 Elite and RTX 5090 receipts live in [Kobo Lab](/en/lab/index.md).

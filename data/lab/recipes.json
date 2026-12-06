@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "tags": {
     "end-to-end": {
       "ar": "قياس كامل",
@@ -32,7 +32,8 @@
   },
   "gates": {
     "cpuC": 85,
-    "dspC": 75
+    "dspC": 75,
+    "gpuC": 85
   },
   "recipes": [
     {
@@ -753,8 +754,8 @@
       "reproduce": {
         "cmd": "systemd-run --user --scope -p MemorySwapMax=0 \\\n  powerprofilesctl launch -p power-saver -- \\\n  taskset -c 6-17 llama-server -m Inkling-2-Mini-NVFP4-Q4_0-outq4.gguf \\\n    -c 2048 -t 12 -tb 12 -nr \\\n    --spec-type ngram-mod --spec-ngram-mod-n-max 8",
         "upstream": {
-          "en": "Upstream path: our ARMv8.6 CPU patches (vbfdotq_f32 BF16, MUL_MAT_ID 2×2 i8mm, Q5_K i8mm) are being prepared as open llama.cpp pull requests and packaged for Omarchy through omacom/omarchy-local-ai.",
-          "ar": "المسار المفتوح: رقع ARMv8.6 للمعالج (vbfdotq_f32 لـ BF16، و2×2 i8mm لـ MUL_MAT_ID، وi8mm لـ Q5_K) قيد التحضير كطلبات دمج مفتوحة في llama.cpp، وتُحزَم لـ Omarchy عبر omacom/omarchy-local-ai."
+          "en": "Upstream path: all four public PRs are live — ARMv8.6 BFDOT (ggml-org/llama.cpp#33837), 2×2 i8mm MoE (ggml-org/llama.cpp#33872), lossless QSA prefix bypass (ggml-org/llama.cpp#33873), and Snapdragon X2 Elite detection (omacom/omarchy-local-ai#203).",
+          "ar": "المسار المفتوح: جميع طلبات الدمج الأربعة مفتوحة الآن — ARMv8.6 BFDOT ‏(#33837) و2×2 i8mm لـ MoE ‏(#33872) وتجاوز مفهرس الانتباه بلا خسارة (#33873) واكتشاف Snapdragon X2 Elite ‏(omarchy-local-ai#203)."
         },
         "experimental": {
           "en": "Experimental: the expert-budget cap behind 45.61 tok/s is not upstream yet. Upstream ngram-mod is lossless but expect near plain-decode speed.",
@@ -766,6 +767,10 @@
         "omarchy",
         "local-ai",
         "llamacpp",
+        "pr-bfdot",
+        "pr-i8mm",
+        "pr-qsa-bypass",
+        "pr-omarchy-x2",
         "mia"
       ]
     },
@@ -861,6 +866,26 @@
           "unit": "tok/s",
           "tag": "end-to-end",
           "receipt": "Measured Dec 5, 2026 · SC8480XP · R-QWEN-ASYNC"
+        },
+        {
+          "label": {
+            "ar": "تعديل كود بارد (mtp + ngram، تطابق 64/64)",
+            "en": "Cold code edit (mtp + ngram, 64/64 exact)"
+          },
+          "value": 38.61,
+          "unit": "tok/s · 55.9–57.7 warm",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 6, 2026 · SC8480XP · R-QWEN-SPEC-X2"
+        },
+        {
+          "label": {
+            "ar": "رؤية متعددة الوسائط 768×768 على Hexagon HMX",
+            "en": "Vision 768×768 encode on Hexagon HMX"
+          },
+          "value": 1837,
+          "unit": "ms (2.54× vs 4,658 ms CPU)",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 6, 2026 · SC8480XP · R-QWEN-VISION-HMX"
         },
         {
           "label": {
@@ -1139,12 +1164,12 @@
       "reproduce": {
         "cmd": "systemd-run --user --scope -p MemorySwapMax=0 \\\n  powerprofilesctl launch -p power-saver -- \\\n  taskset -c 6-17 llama-server -m Qwen4-35B-A3B-UD-Q4_K_XL.gguf \\\n    -c 2048 -t 12 -tb 12 -nr \\\n    --spec-type ngram-mod --spec-ngram-mod-n-max 8",
         "upstream": {
-          "en": "Upstream path: our ARMv8.6 CPU patches (vbfdotq_f32 BF16, MUL_MAT_ID 2×2 i8mm, Q5_K i8mm) are being prepared as open llama.cpp pull requests and packaged for Omarchy through omacom/omarchy-local-ai.",
-          "ar": "المسار المفتوح: رقع ARMv8.6 للمعالج (vbfdotq_f32 لـ BF16، و2×2 i8mm لـ MUL_MAT_ID، وi8mm لـ Q5_K) قيد التحضير كطلبات دمج مفتوحة في llama.cpp، وتُحزَم لـ Omarchy عبر omacom/omarchy-local-ai."
+          "en": "Upstream path: all four public PRs are live — ARMv8.6 BFDOT (ggml-org/llama.cpp#33837), 2×2 i8mm MoE (ggml-org/llama.cpp#33872), lossless QSA prefix bypass (ggml-org/llama.cpp#33873), and Snapdragon X2 Elite + 48 GB RAM class (omacom/omarchy-local-ai#203).",
+          "ar": "المسار المفتوح: جميع طلبات الدمج الأربعة مفتوحة الآن — ARMv8.6 BFDOT ‏(#33837) و2×2 i8mm لـ MoE ‏(#33872) وتجاوز مفهرس الانتباه بلا خسارة (#33873) واكتشاف Snapdragon X2 Elite وفئة 48 GB ‏(omarchy-local-ai#203)."
         },
         "experimental": {
-          "en": "Experimental: the async Hexagon NPU path behind 184.4 tok/s prefill is not upstream yet. Stock llama.cpp runs this command on Oryon only.",
-          "ar": "تجريبي: مسار Hexagon NPU غير المتزامن وراء 184.4 tok/s ليس في المصدر الرئيسي بعد. llama.cpp الافتراضي ينفّذ هذا الأمر على Oryon فقط."
+          "en": "Experimental: the async Hexagon NPU paths (Q8_0 prefill and 110-tensor ViT vision offload) are not upstream yet. Stock llama.cpp runs this command on Oryon only.",
+          "ar": "تجريبي: مسارا Hexagon NPU غير المتزامنان (معالجة Q8_0 وتفريغ 110 إسقاطات رؤية ViT) ليسا في المصدر الرئيسي بعد. llama.cpp الافتراضي ينفّذ هذا الأمر على Oryon فقط."
         }
       },
       "board": "qwen4",
@@ -1152,6 +1177,10 @@
         "omarchy",
         "local-ai",
         "llamacpp",
+        "pr-bfdot",
+        "pr-i8mm",
+        "pr-qsa-bypass",
+        "pr-omarchy-x2",
         "unsloth-docs",
         "unsloth-gguf",
         "omlx-m4",
@@ -1162,211 +1191,370 @@
     {
       "id": "qwen4-35b-a3b-rtx5090",
       "hw": "5090",
-      "status": "in-progress",
+      "status": "verified",
       "title": {
         "en": "Qwen4-35B-A3B · RTX 5090 (32 GB)",
         "ar": "Qwen4-35B-A3B · RTX 5090 ‏(32 GB)"
       },
       "subtitle": {
-        "en": "Fits 32 GB VRAM by parking 11.5 GB of engram tables in system RAM (vendor-reported, pending local run).",
-        "ar": "يتسع في 32 GB من VRAM بنقل 11.5 GB من جداول engram إلى ذاكرة النظام (مُعلَن، بانتظار تشغيل محلي)."
+        "en": "271.1 tok/s plain lossless (+32.7%), 10,853 tok/s pp512 (2.02×), 1,008 tok/s adaptive edit, full 256K context in 32 GB VRAM, 64/64 exact.",
+        "ar": "فك عادي بلا خسارة 271.1 tok/s ‏(+32.7%)، معالجة مسبقة 10,853 tok/s ‏(2.02×)، تعديل تكيّفي 1,008 tok/s، وسياق 256K كامل داخل 32 GB VRAM بتطابق 64/64."
       },
       "model": {
         "name": "Qwen4-35B-A3B",
-        "quant": "UD-Q4_K_XL GGUF",
-        "engines": "RTX 5090 (CUDA) · engram tables in CPU RAM"
+        "quant": "UD-Q4_K_XL GGUF (33.75 GiB, 100% lossless)",
+        "engines": "RTX 5090 (CUDA 12.8) + Ryzen 9 9950X (CCD1 8–15) · Q8_0 DFlash2 + ngram-mod"
       },
       "headline": {
         "label": {
-          "en": "Plain decode (reported range)",
-          "ar": "فك ترميز عادي (النطاق المُعلَن)"
+          "en": "Plain lossless decode (tg128, 64/64 exact)",
+          "ar": "فك ترميز عادي بلا خسارة (tg128، تطابق 64/64)"
         },
-        "value": "167–175",
+        "value": 271.07,
         "unit": "tok/s",
-        "tag": "vendor-reported",
-        "receipt": "Vendor-reported · cited Dec 5, 2026 · pending local run"
+        "tag": "end-to-end",
+        "receipt": "Measured Dec 6, 2026 · RTX 5090 + 9950X · R-5090-PLAIN"
       },
       "mini": [
         {
           "label": {
-            "en": "Plain decode",
-            "ar": "فك عادي"
+            "en": "Prefill pp512",
+            "ar": "معالجة pp512"
           },
-          "value": "167–175"
+          "value": "5.4k → 10.9k"
         },
         {
           "label": {
-            "en": "VRAM",
-            "ar": "VRAM"
+            "en": "Edit / SSE",
+            "ar": "تعديل / بث SSE"
           },
-          "value": "24.7 GB"
+          "value": "1,008 / 2,269"
         },
         {
           "label": {
-            "en": "Engram RAM",
-            "ar": "ذاكرة Engram"
+            "en": "Parity / Temp",
+            "ar": "التطابق / حرارة"
           },
-          "value": "11.5 GB"
+          "value": "64/64 · 49°C"
         }
       ],
       "compare": null,
-      "baseline": null,
+      "baseline": {
+        "value": 204.32,
+        "unit": "tok/s",
+        "tag": "end-to-end",
+        "label": {
+          "en": "Stock llama.cpp CUDA baseline (unpinned)",
+          "ar": "خط الأساس الافتراضي llama.cpp CUDA"
+        },
+        "gain": "+32.7%",
+        "receipt": "Measured Dec 6, 2026 · RTX 5090 + 9950X · R-5090-BASE"
+      },
       "stats": [
         {
           "label": {
-            "en": "MTP depth 2",
-            "ar": "MTP بعمق 2"
+            "en": "Server plain decode",
+            "ar": "فك عادي عبر الخادم"
           },
-          "value": 224,
+          "value": 275.07,
+          "unit": "tok/s · 64/64 exact",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 6, 2026 · RTX 5090 + 9950X · R-5090-SRV"
+        },
+        {
+          "label": {
+            "en": "Prefill pp512 (2.02× vs 5,380)",
+            "ar": "المعالجة المسبقة pp512 ‏(2.02× مقابل 5,380)"
+          },
+          "value": 10852.7,
           "unit": "tok/s",
-          "tag": "vendor-reported",
-          "receipt": "Vendor-reported · cited Dec 5, 2026 · pending local run"
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 6, 2026 · RTX 5090 + 9950X · R-5090-PP512"
         },
         {
           "label": {
-            "en": "GPU memory used",
-            "ar": "ذاكرة البطاقة المستخدمة"
+            "en": "Adaptive spec gate (Reason / Edit)",
+            "ar": "بوابة التخميني التكيّفية (استدلال / تعديل)"
           },
-          "value": 24.7,
-          "unit": "GB VRAM",
-          "tag": "vendor-reported",
-          "receipt": "Vendor-reported · cited Dec 5, 2026 · pending local run"
+          "value": "809.8 / 1,007.9",
+          "unit": "tok/s (275.4 refactor)",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 6, 2026 · RTX 5090 + 9950X · R-5090-GATE"
         },
         {
           "label": {
-            "en": "Engram tables on CPU",
-            "ar": "جداول engram على CPU"
+            "en": "Steady SSE streaming (n=256 / 512)",
+            "ar": "بث SSE مستقر (n=256 / 512)"
           },
-          "value": 11.5,
-          "unit": "GB RAM",
-          "tag": "vendor-reported",
-          "receipt": "Vendor-reported · cited Dec 5, 2026 · pending local run"
+          "value": "1,829 / 2,269",
+          "unit": "tok/s (1,193 warm n=64)",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 6, 2026 · RTX 5090 + 9950X · R-5090-HTTP"
+        },
+        {
+          "label": {
+            "en": "Full 256K context in 32 GB VRAM",
+            "ar": "سياق 256K كامل في 32 GB VRAM"
+          },
+          "value": "30.28 / 27.87",
+          "unit": "GiB (f16 / q8_0 KV, 0 swap)",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 6, 2026 · RTX 5090 + 9950X · R-5090-256K"
+        },
+        {
+          "label": {
+            "en": "Multi-turn prefix reuse TTFT (32K / 128K)",
+            "ar": "زمن أول رمز بإعادة استخدام البادئة (32K / 128K)"
+          },
+          "value": "83 / 93",
+          "unit": "ms (45× / 166× faster)",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 6, 2026 · RTX 5090 + 9950X · R-5090-TTFT"
+        },
+        {
+          "label": {
+            "en": "Persistent cooperative kernel (Layer 0, 170 SMs)",
+            "ar": "نواة تعاونية مستمرة (الطبقة 0، 170 SM)"
+          },
+          "value": 75.74,
+          "unit": "µs (1.42× CUDA graphs · ~412 tok/s proj.)",
+          "tag": "kernel-only",
+          "receipt": "Measured Dec 6, 2026 · RTX 5090 · R-5090-COOP"
+        },
+        {
+          "label": {
+            "en": "Bit-exact DFloat11 BF16 proof (Inkling-2-Mini)",
+            "ar": "إثبات DFloat11 المطابق بتًا ببت (Inkling-2-Mini)"
+          },
+          "value": 10.97,
+          "unit": "bits/wt · 3.57 GB saved (0 diff bits)",
+          "tag": "kernel-only",
+          "receipt": "Measured Dec 6, 2026 · RTX 5090 · R-5090-DF11"
         }
       ],
-      "ceiling": null,
-      "thermals": null,
-      "parity": null,
-      "progress": null,
+      "ceiling": {
+        "value": 577.01,
+        "unit": "tok/s",
+        "tag": "physics-ceiling",
+        "basis": "Cold GDDR7 active bytes/tok @ 1,792 GB/s",
+        "receipt": "Measured Dec 6, 2026 · RTX 5090 · R-5090-CEIL",
+        "markers": [
+          {
+            "label": {
+              "en": "stock CUDA",
+              "ar": "CUDA الافتراضي"
+            },
+            "value": 204.32
+          },
+          {
+            "label": {
+              "en": "measured plain",
+              "ar": "المقاس الآن"
+            },
+            "value": 271.07
+          },
+          {
+            "label": {
+              "en": "coop kernel proj.",
+              "ar": "توقع النواة التعاونية"
+            },
+            "value": 412
+          }
+        ]
+      },
+      "thermals": {
+        "gpuPeakC": 49,
+        "receipt": "Measured Dec 6, 2026 · RTX 5090 (49 °C plain, 61 °C peak across 192 HTTP runs) · R-5090-THERM"
+      },
+      "parity": {
+        "kind": "exact-greedy-ids",
+        "result": "64/64",
+        "detail": {
+          "en": "64/64 exact greedy parity on plain decode, 100% exact across 126 adaptive speculation gate runs, 192 verified HTTP/SSE runs, and full 262,080-token 256K context with 0 swap.",
+          "ar": "تطابق جشع تام 64/64 في الفك العادي، وتطابق 100% عبر 126 تشغيلة لبوابة التخميني التكيّفية، و192 تشغيلة HTTP/SSE موثقة، وسياق 256K كامل بـ262,080 رمزًا بدون أي swap."
+        },
+        "receipt": "Measured Dec 6, 2026 · RTX 5090 + 9950X · R-5090-PARITY"
+      },
+      "progress": {
+        "unit": "tok/s",
+        "metric": {
+          "en": "Plain lossless decode (tg128)",
+          "ar": "فك الترميز العادي بلا خسارة (tg128)"
+        },
+        "receipt": "Measured Dec 6, 2026 · RTX 5090 + 9950X · R-5090-LADDER",
+        "steps": [
+          {
+            "label": {
+              "en": "Stock llama.cpp CUDA",
+              "ar": "llama.cpp CUDA الافتراضي"
+            },
+            "value": 204.32,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Unpinned dual-CCD Ryzen 9 9950X dispatch with stock CUDA graphs (pp512: 5,380 tok/s, 64/64 exact).",
+              "ar": "تشغيل افتراضي غير مثبّت على معالج Ryzen 9 9950X ثنائي الشرائح مع CUDA graphs ‏(pp512: 5,380 tok/s، تطابق 64/64)."
+            }
+          },
+          {
+            "label": {
+              "en": "CCD1 pin + 60 MiB L2 GDN + fused q8_1",
+              "ar": "تثبيت CCD1 + كاش L2 ‏60 MiB + دمج q8_1"
+            },
+            "value": 252.95,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Pinning dispatch to Zen 5 CCD1 (cores 8–15) cut cross-CCD latency, pinning all 30 Gated DeltaNet states (60.00 MiB) inside the 60 MiB L2 set-aside eliminated DRAM trips, and fused q8_1 cut launch overhead (+23.8%, pp512 10,853 tok/s).",
+              "ar": "تثبيت الخيوط على شريحة Zen 5 CCD1 ‏(8–15) أزال كمون الترابط، وحجز حالات Gated DeltaNet الـ30 ‏(60.00 MiB) داخل كاش L2 الثابت منع رحلات GDDR7 المتكررة، ودمج q8_1 خفّض عدد الإطلاقات (+23.8%، وpp512 عند 10,853 tok/s)."
+            }
+          },
+          {
+            "label": {
+              "en": "Sparse indexer bypass + router overlap",
+              "ar": "تجاوز المفهرس + تداخل الموجّه"
+            },
+            "value": 271.07,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Skipping the sparse attention indexer when n_past <= top_k, overlapping shared MLP with router dispatch, and moving argmax to GPU lifted plain decode to 271.1 tok/s (+32.7%, 275.1 server) with 64/64 exact parity at 49 °C.",
+              "ar": "تجاوز مفهرس الانتباه عندما يكون n_past <= top_k وتداخل الطبقة المشتركة مع الموجّه ونقل argmax إلى GPU رفع الفك العادي إلى 271.1 tok/s ‏(+32.7%، و275.1 عبر الخادم) بتطابق 64/64 عند 49 °C."
+            }
+          },
+          {
+            "label": {
+              "en": "Persistent cooperative kernel (L0 proj.)",
+              "ar": "نواة تعاونية مستمرة (توقع 40 طبقة)"
+            },
+            "value": 412,
+            "show": "~412*",
+            "tag": "kernel-only",
+            "why": {
+              "en": "Single-launch cooperative kernel across 170 SMs on Layer 0 cut step time from 107.30 µs to 75.74 µs (1.42× vs CUDA graphs, 866.4 GB/s, 8/8 exact experts, 1.1e-7 rel L2, 0 sanitizer errors), projecting ~412 tok/s across 40 layers.",
+              "ar": "نواة تعاونية بإطلاق واحد عبر 170 SM على الطبقة 0 خفضت الزمن من 107.30 إلى 75.74 ميكروثانية (1.42× مقارنة بـ CUDA graphs، و866.4 GB/s، و8/8 خبراء مطابقين، و0 أخطاء فاحص ذاكرة)، بتوقع ~412 tok/s عبر 40 طبقة."
+            }
+          }
+        ]
+      },
       "caveat": {
-        "en": "These numbers are reported by others and are not measured on my machine yet. My RTX 5090 is busy with a training run; when it is free I will replace them with my own end-to-end receipts (median of at least 3 runs, exact-parity check, peak temperature).",
-        "ar": "هذه الأرقام نشرها آخرون ولم أقِسها على جهازي بعد. بطاقة RTX 5090 مشغولة الآن بتدريب؛ حين تتفرغ سأستبدلها بإيصالاتي الكاملة (وسيط 3 تشغيلات على الأقل، وفحص تطابق تام، وأعلى حرارة)."
+        "en": "All end-to-end numbers (271.1 plain, 275.1 server, 10,853 pp512, 809.8/1,007.9 adaptive spec, 2,269 SSE, full 256K VRAM) are locally verified on our RTX 5090 + 9950X. The 75.74 µs (~412 tok/s) cooperative kernel is a verified Layer-0 prototype (kernel-only), not yet wired across all 40 layers.",
+        "ar": "كل أرقام القياس الكامل (271.1 عادي، 275.1 خادم، 10,853 معالجة مسبقة، 809.8/1,007.9 تخميني تكيّفي، 2,269 بث SSE، وسياق 256K كامل) مُثبتة محليًا على RTX 5090 + 9950X. أما النواة التعاونية 75.74 µs (~412 tok/s) فهي نموذج طبقة 0 مُتحقق منه (نواة فقط) ولم تُربَط عبر الطبقات الـ40 بعد."
       },
       "warnings": [
         "vram"
       ],
       "story": "/blog/snapdragon-x2-npu-hybrid-llm.html",
       "delta": {
-        "before": 171,
-        "beforeShow": "167–175",
+        "before": 204.32,
+        "beforeShow": "204.3",
         "beforeLabel": {
-          "en": "Plain · vendor",
-          "ar": "عادي · المُصنِّع"
+          "en": "Before · Stock CUDA",
+          "ar": "قبل · CUDA الافتراضي"
         },
-        "after": 224,
-        "afterShow": "224",
+        "after": 271.07,
+        "afterShow": "271.1",
         "afterLabel": {
-          "en": "MTP ×2 · vendor",
-          "ar": "MTP ×2 · المُصنِّع"
+          "en": "After · L2 + CCD1 + QSA",
+          "ar": "بعد · L2 + CCD1 + QSA"
         },
         "unit": "tok/s",
         "gain": {
-          "en": "+30% w/ MTP",
-          "ar": "+30% مع MTP"
+          "en": "+32.7% plain · 2.02× pp",
+          "ar": "+32.7% عادي · 2.02× pp"
         },
-        "kind": "vendor"
+        "kind": "verified"
       },
       "cardTitle": "Qwen4-35B-A3B",
       "cardOpt": {
-        "en": "MTP ×2 + Engram",
-        "ar": "MTP ×2 + Engram"
+        "en": "L2 GDN + CCD1 + Adaptive Spec",
+        "ar": "L2 GDN + CCD1 + تخميني تكيّفي"
       },
       "viz": {
         "lanes": [
-          "VRAM",
-          "RAM"
+          "GPU L2",
+          "GDDR7",
+          "CPU"
         ],
         "states": [
           {
             "id": "before",
             "label": {
-              "en": "Plain decode",
-              "ar": "فك عادي"
+              "en": "Before (Stock CUDA, unpinned)",
+              "ar": "قبل (CUDA افتراضي غير مثبّت)"
             },
-            "rate": "167–175 tok/s",
+            "rate": "204.3 tok/s plain",
             "caption": {
-              "en": "24.7 GB of hot weights in RTX 5090 VRAM, 11.5 GB Engram table in system RAM. One pass per token.",
-              "ar": "‏24.7 GB أوزان ساخنة في ذاكرة RTX 5090، و11.5 GB جدول Engram في ذاكرة النظام. عبور واحد لكل رمز."
+              "en": "Cross-CCD dispatch stalls, 30 Gated DeltaNet states spill to GDDR7 every step, and sparse indexer runs even when n_past <= top_k.",
+              "ar": "توقفات بين شريحتي CCD، وتسرّب حالات Gated DeltaNet الـ30 إلى GDDR7 في كل خطوة، وتشغيل مفهرس الانتباه حتى عندما يكون n_past <= top_k."
             },
             "segs": [
               [
+                2,
                 0,
-                0,
-                49,
-                "mem",
-                "24.7 GB hot weights: token 1"
-              ],
-              [
-                0,
-                50,
-                49,
-                "mem",
-                "token 2"
+                16,
+                "wait",
+                "cross-CCD"
               ],
               [
                 1,
-                0,
-                6,
-                "cpu",
-                "lookup"
+                16,
+                58,
+                "mem",
+                "weights + 60 MiB GDN spills"
               ],
               [
                 1,
-                50,
-                6,
+                74,
+                24,
                 "cpu",
-                "lookup"
+                "indexer + q8_1"
               ]
             ]
           },
           {
             "id": "after",
             "label": {
-              "en": "MTP ×2",
-              "ar": "MTP ×2"
+              "en": "After (CCD1 + 60 MiB L2 + Spec Gate)",
+              "ar": "بعد (CCD1 + كاش L2 + بوابة تكيّفية)"
             },
-            "rate": "224 tok/s",
+            "rate": "271.1 plain · 1,008 edit",
             "caption": {
-              "en": "Same memory split. MTP depth 2 checks two tokens per pass over the VRAM weights. Vendor-reported, pending local run.",
-              "ar": "التقسيم نفسه. يتحقق MTP بعمق 2 من رمزين في كل عبور. أرقام مُعلَنة، بانتظار قياس محلي."
+              "en": "Single-CCD dispatch (8–15), all 30 GDN states locked in 60 MiB L2, sparse indexer bypassed, and online gate picks DFlash2+ngram only when it wins.",
+              "ar": "إرسال من شريحة CCD واحدة (8–15)، وحجز حالات GDN الـ30 في 60 MiB من L2، وتجاوز المفهرس، وبوابة تكيّفية تفعّل التخميني فقط حين يربح."
             },
             "segs": [
               [
+                2,
                 0,
+                5,
+                "cpu",
+                "CCD1"
+              ],
+              [
                 0,
-                76,
-                "mem",
-                "24.7 GB hot weights: 2 tokens"
+                5,
+                22,
+                "npu",
+                "60 MiB L2 GDN"
               ],
               [
                 1,
-                0,
-                8,
-                "cpu",
-                "lookup"
+                5,
+                67,
+                "mem",
+                "clean GDDR7 pass + fused q8_1"
               ]
             ]
           }
         ]
       },
       "reproduce": {
-        "cmd": "systemd-run --user --scope -p MemorySwapMax=0 \\\n  llama-server -m Qwen4-35B-A3B-UD-Q4_K_XL.gguf \\\n    -ngl 99 -c 2048 -fa on",
+        "cmd": "systemd-run --user --scope -p MemorySwapMax=0 \\\n  taskset -c 8-15 llama-server -m Qwen4-35B-A3B-UD-Q4_K_XL.gguf \\\n    -ngl 99 -c 32768 -fa on --cache-type-k q8_0 --cache-type-v q8_0",
         "upstream": {
-          "en": "Upstream path: stock llama.cpp CUDA build. Follow the Unsloth Qwen4 docs for the exact flags that keep the Engram table in system RAM and enable MTP.",
-          "ar": "المسار المفتوح: llama.cpp الرسمي بنسخة CUDA. اتبع توثيق Unsloth لـ Qwen4 للخيارات الدقيقة التي تُبقي جدول Engram في ذاكرة النظام وتفعّل MTP."
+          "en": "Upstream path: single-CCD pinning (taskset -c 8-15 on dual-CCD Ryzen) and q8_0 KV caching work on stock llama.cpp today. All four public PRs are live: ggml-org/llama.cpp#33837 (ARMv8.6 BFDOT), #33872 (2×2 i8mm MoE), #33873 (lossless QSA prefix bypass), and omacom/omarchy-local-ai#203 (Snapdragon X2 Elite).",
+          "ar": "المسار المفتوح: تثبيت شريحة CCD واحدة (taskset -c 8-15) وذاكرة KV بصيغة q8_0 يعملان اليوم على llama.cpp الرسمي. وجميع طلبات الدمج الأربعة مفتوحة الآن: #33837 و#33872 و#33873 في llama.cpp و#203 في omarchy-local-ai."
         },
         "experimental": {
-          "en": "Not yet run on our 5090. These numbers stay vendor-reported until we post local receipts.",
-          "ar": "لم نشغّله بعد على بطاقتنا. تبقى هذه الأرقام مُعلَنة حتى ننشر إيصالاتنا المحلية."
+          "en": "Experimental: the 60 MiB L2 set-aside for GDN states, adaptive DFlash2+ngram speculation gate, and Layer-0 persistent cooperative CUDA kernel (75.74 µs) are local kernel prototypes not yet upstream.",
+          "ar": "تجريبي: حجز 60 MiB في L2 لحالات GDN، وبوابة التخميني التكيّفية لـ DFlash2+ngram، والنواة التعاونية المستمرة للطبقة 0 ‏(75.74 µs) هي نماذج نوى محلية ليست في المصدر الرئيسي بعد."
         }
       },
       "board": "qwen4",
@@ -1374,6 +1562,10 @@
         "omarchy",
         "local-ai",
         "llamacpp",
+        "pr-bfdot",
+        "pr-i8mm",
+        "pr-qsa-bypass",
+        "pr-omarchy-x2",
         "unsloth-docs",
         "unsloth-gguf",
         "omlx-m4",
@@ -1415,8 +1607,8 @@
     },
     "vram": {
       "level": "warning",
-      "ar": "تحقق من ذاكرة البطاقة الحرة وذاكرة النظام قبل التحميل، وراقب حرارة البطاقة. هذه الأرقام لم تُقَس محليًا بعد؛ اعتبرها نقطة بداية لا وعدًا.",
-      "en": "Check free VRAM and system RAM before loading, and watch GPU temperature. These numbers are not measured locally yet; treat them as a starting point, not a promise."
+      "ar": "تحقق من ذاكرة البطاقة الحرة وذاكرة النظام قبل تحميل سياق 256K ‏(30.28 GiB بـ f16 أو 27.87 GiB بـ q8_0)، وشغّل داخل نطاق MemorySwapMax=0 مع مراقبة حرارة البطاقة.",
+      "en": "Check free VRAM and system RAM before loading full 256K context (30.28 GiB f16 or 27.87 GiB q8_0), run inside MemorySwapMax=0, and monitor GPU temperature."
     }
   },
   "rigs": [
@@ -1474,8 +1666,8 @@
       },
       "name": "NVIDIA GeForce RTX 5090",
       "device": {
-        "ar": "حاسوب مكتبي · بطاقة واحدة",
-        "en": "Desktop · single GPU"
+        "ar": "حاسوب مكتبي · Ryzen 9 9950X · بطاقة واحدة",
+        "en": "Desktop · Ryzen 9 9950X · single GPU"
       },
       "rows": [
         {
@@ -1483,7 +1675,7 @@
             "ar": "الذاكرة",
             "en": "VRAM"
           },
-          "v": "32 GB GDDR7"
+          "v": "32 GB GDDR7 · 60 MiB persistent L2 set-aside"
         },
         {
           "k": {
@@ -1494,18 +1686,15 @@
         },
         {
           "k": {
-            "ar": "الحالة",
-            "en": "Status"
+            "ar": "المعالج المضيف",
+            "en": "Host CPU"
           },
-          "v": {
-            "ar": "مشغول بتدريب الآن · القياسات المحلية لاحقًا",
-            "en": "Busy training · local runs pending"
-          }
+          "v": "Ryzen 9 9950X (pinned to Zen 5 CCD1 cores 8–15)"
         }
       ],
       "note": {
-        "ar": "أرقام 5090 الحالية مُعلَنة من آخرين وموسومة بذلك. سأستبدلها بإيصالاتي حين ينتهي التدريب.",
-        "en": "Current 5090 numbers are reported by others and tagged that way. I will replace them with my own receipts when training finishes."
+        "ar": "أرقام RTX 5090 مُثبتة محليًا الآن مع تطابق 64/64 وحرارة 49 °C (وذروة 61 °C في اختبارات HTTP). نواة الطبقة 0 التعاونية موسومة «نواة فقط».",
+        "en": "RTX 5090 numbers are now locally verified with 64/64 parity and 49 °C GPU peak (61 °C across 192 HTTP stress runs). The Layer-0 cooperative kernel is tagged kernel-only."
       }
     }
   ],
@@ -1571,14 +1760,15 @@
       {
         "chip": "RTX 5090",
         "spec": {
-          "en": "32 GB · 1,792 GB/s",
-          "ar": "32 GB · 1,792 GB/s"
+          "en": "32 GB GDDR7 · 1,792 GB/s · Ryzen 9 9950X",
+          "ar": "32 GB GDDR7 · 1,792 GB/s · Ryzen 9 9950X"
         },
-        "result": "168.6–174.9 plain · 224.0 tok/s d1",
+        "result": "271.1 plain (275.1 srv) · 1,008 edit · 10,853 pp512",
         "source": {
-          "en": "Unsloth llama.cpp · UD-Q4_K_XL",
-          "ar": "Unsloth llama.cpp · UD-Q4_K_XL"
-        }
+          "en": "Measured by us · UD-Q4_K_XL · 64/64 exact · 49 °C",
+          "ar": "قياسنا · UD-Q4_K_XL · تطابق 64/64 · 49 °C"
+        },
+        "ours": true
       }
     ],
     "llama": [
@@ -1680,6 +1870,34 @@
       "label": {
         "en": "ggml-org/llama.cpp",
         "ar": "ggml-org/llama.cpp"
+      }
+    },
+    "pr-bfdot": {
+      "href": "https://github.com/ggml-org/llama.cpp/pull/33837",
+      "label": {
+        "en": "PR: ggml-org/llama.cpp#33837 (ARMv8.6-A BFDOT vec_dot_bf16)",
+        "ar": "طلب دمج: ggml-org/llama.cpp#33837 (نواة ARMv8.6-A BFDOT)"
+      }
+    },
+    "pr-i8mm": {
+      "href": "https://github.com/ggml-org/llama.cpp/pull/33872",
+      "label": {
+        "en": "PR: ggml-org/llama.cpp#33872 (ARMv8.6-A 2×2 i8mm tiles in MUL_MAT_ID & Q5_K)",
+        "ar": "طلب دمج: ggml-org/llama.cpp#33872 (بلاطات 2×2 i8mm في MUL_MAT_ID وQ5_K)"
+      }
+    },
+    "pr-qsa-bypass": {
+      "href": "https://github.com/ggml-org/llama.cpp/pull/33873",
+      "label": {
+        "en": "PR: ggml-org/llama.cpp#33873 (qwen4exp lossless QSA lightning-indexer prefix bypass)",
+        "ar": "طلب دمج: ggml-org/llama.cpp#33873 (تجاوز مفهرس الانتباه QSA بلا خسارة)"
+      }
+    },
+    "pr-omarchy-x2": {
+      "href": "https://github.com/omacom/omarchy-local-ai/pull/203",
+      "label": {
+        "en": "PR: omacom/omarchy-local-ai#203 (Snapdragon X2 Elite qcom,glymur + 48 GB RAM class)",
+        "ar": "طلب دمج: omacom/omarchy-local-ai#203 (دعم Snapdragon X2 Elite وفئة 48 GB)"
       }
     },
     "unsloth-docs": {

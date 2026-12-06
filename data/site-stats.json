@@ -1,17 +1,17 @@
 {
   "models": {
     "Abdelkareem/mbert_5_30_000": 62,
-    "Abdelkareem/t5-arabic-text-summarizationt5": 568,
+    "Abdelkareem/t5-arabic-text-summarizationt5": 570,
     "Abdelkareem/arabic_word_detection_wave2vec_pretrained": 0,
-    "Abdelkareem/arabart-finetuned-arabic-summarizer-EGY_alahram_news1": 634,
+    "Abdelkareem/arabart-finetuned-arabic-summarizer-EGY_alahram_news1": 637,
     "Abdelkareem/arabic_tweets_spam_or_ham": 123,
     "Abdelkareem/bert-large-arabertv02-arabic-finetuned-emotion": 575,
-    "Abdelkareem/xlm-roberta-base-finetuned-panx-ar": 108,
-    "Abdelkareem/xlm-roberta-base-finetuned-panx-de-fr": 80,
-    "Abdelkareem/xlm-roberta-base-finetuned-panx-fr": 341,
-    "Abdelkareem/xlm-roberta-base-finetuned-panx-it": 66,
-    "Abdelkareem/xlm-roberta-base-finetuned-panx-en": 306,
-    "Abdelkareem/xlm-roberta-base-finetuned-panx-all": 76,
+    "Abdelkareem/xlm-roberta-base-finetuned-panx-ar": 111,
+    "Abdelkareem/xlm-roberta-base-finetuned-panx-de-fr": 82,
+    "Abdelkareem/xlm-roberta-base-finetuned-panx-fr": 344,
+    "Abdelkareem/xlm-roberta-base-finetuned-panx-it": 68,
+    "Abdelkareem/xlm-roberta-base-finetuned-panx-en": 308,
+    "Abdelkareem/xlm-roberta-base-finetuned-panx-all": 78,
     "Abdelkareem/dino_paraistic-vit": 343,
     "Abdelkareem/dinov2-base-iq-cancer": 308,
     "Abdelkareem/arabic_colpali": 103,
@@ -44,7 +44,7 @@
   "hfModelCount": 34,
   "hfDatasetCount": 25,
   "hfDatasetDownloads": 24571,
-  "hfDownloads": 41016,
+  "hfDownloads": 41035,
   "videos": [
     {
       "id": "KGX2oiUu46I",
@@ -67,5 +67,5 @@
       "date": "2026-06-24"
     }
   ],
-  "updated": "2026-12-05T17:04:03.973Z"
+  "updated": "2026-12-06T07:47:24.190Z"
 }

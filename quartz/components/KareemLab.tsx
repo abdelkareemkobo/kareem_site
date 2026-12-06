@@ -22,7 +22,7 @@ type Recipe = {
   stats: (Num & { label: L })[]
   ceiling: { value: number; unit: string; tag: Tag; basis: string; receipt: string; markers: { label: L; value: number }[]; target?: number } | null
   progress: { unit: string; metric: L; receipt: string; steps: Step[] } | null
-  thermals: { cpuPeakC: number; dspPeakC?: number; failedRunC?: number; failedNote?: L; receipt: string } | null
+  thermals: { cpuPeakC?: number; gpuPeakC?: number; dspPeakC?: number; failedRunC?: number; failedNote?: L; receipt: string } | null
   parity: { kind: string; result: string; detail: L; receipt: string } | null
   caveat?: L; milestone1?: L & { receipt: string }
   rejected?: L[]; roadmap?: (L & { state: string })[]
@@ -34,7 +34,7 @@ type Recipe = {
 type Row = { chip: string; spec: L; result: string; source: L; ours?: boolean }
 type Rig = { id: string; short: L; name: string; device: L; rows: { k: L; v: string | L }[]; note: L }
 type Data = {
-  tags: Record<Tag, L>; gates: { cpuC: number; dspC: number }
+  tags: Record<Tag, L>; gates: { cpuC: number; dspC: number; gpuC?: number }
   rigs: Rig[]; recipes: Recipe[]; warnings: Record<string, { level: string } & L>
   vizNote: L; boardNote: L; boards: Record<string, Row[]>; links: Record<string, { href: string; label: L }>
 }
@@ -74,8 +74,10 @@ const Value = ({ n, d, en }: { n: Num; d: Data; en: boolean }) =>
 function Thermal({ r, d, en }: { r: Recipe; d: Data; en: boolean }) {
   const t = r.thermals
   if (!t) return null
-  const rows: [string, number, number][] = [["CPU", t.cpuPeakC, d.gates.cpuC]]
-  if (t.dspPeakC) rows.push(["DSP", t.dspPeakC, d.gates.dspC])
+  const rows: [string, number, number][] = []
+  if (t.cpuPeakC !== undefined) rows.push(["CPU", t.cpuPeakC, d.gates.cpuC])
+  if (t.gpuPeakC !== undefined) rows.push(["GPU", t.gpuPeakC, d.gates.gpuC ?? 85])
+  if (t.dspPeakC !== undefined) rows.push(["DSP", t.dspPeakC, d.gates.dspC])
   return <div class="lab-thermal">
     {rows.map(([k, v, gate]) => <div class="lab-gauge" role="img" aria-label={`${k} ${v} °C / ${gate} °C`} data-hot={v > gate ? "" : undefined}>
       <span dir="ltr">{k} {v} °C <small>/ {gate} °C</small></span><i style={pct(v, gate)} />

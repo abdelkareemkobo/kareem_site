@@ -4,6 +4,7 @@ title: "Qwen4-35B-A3B · Async CPU ‖ NPU"
 description: "Kobo Lab recipe: Qwen4-35B-A3B (UD-Q4_K_XL, 33.75 GiB) on Snapdragon X2 Elite under Omarchy Linux. Async Hexagon HMX + Oryon BFDOT/i8mm reaches 184.38 tok/s pp214 prefill (2.68x CPU) and 32.06 tok/s plain M=1 decode at 61.7 °C, 64/64 exact, 0 swap."
 section: lab
 date: 2026-12-05
+modified: 2026-12-06
 lang: en
 dir: ltr
 publish: true
@@ -38,6 +39,12 @@ Can a 35B MoE model (`33.75 GiB` at `UD-Q4_K_XL`) run fast and cool on a 48 GB L
 - **Discarded high-clock run:** locking Prime cores to `4.454 GHz` hit **89.6 °C**, crossed the `85 °C` CPU gate, and was stopped and discarded. Every published number comes from repeatable `2.611 GHz` runs (`61.7 °C` async peak; `66.4 °C` max on the baseline sweep).
 - **Kernel-only M1 figure:** `ring.gemm_q8_0` hit `1.95 ms` vs `21.54 ms` Oryon (**11.0x**, `49.4 °C` DSP) in an opt-in common-scale W8A8 mode (`1.87%` normalized RMS error) and is tagged *kernel-only*.
 - **Rejected CPU MTP:** depth-2 MTP on CPU was exact but slower (`17.83 / 22.40 tok/s`) because verification is compute-bound on Oryon.
+
+## Dec 6 update: breaking 30 tok/s plain decode & live Hexagon v81 HMX vision
+
+- **Sparse-indexer prefix bypass + native ARMv8.6 build (`27.9 -> 31.1 tok/s` plain lossless):** Skipping the sparse attention indexer whenever `n_past <= top_k` (now open as [ggml-org/llama.cpp#33873](https://github.com/ggml-org/llama.cpp/pull/33873)) lifted plain lossless decode on Snapdragon X2 Elite by **+11.7–16.1%** (`pp 68 -> 91–104 tok/s`, **64/64** exact parity, `0` swap). Cold `mtp+ngram` code edit reached **`38.6 tok/s`** (**`55.9–57.7 tok/s`** warm).
+- **Live Multimodal Vision (`mmproj-BF16.gguf`) on Hexagon v81 HMX:** Offloading all **110 ViT projections** to the NPU cut `768×768` image encode time from **`4,658 ms -> 1,837 ms`** (**2.54x faster**) and end-to-end multimodal prompt latency from **`8,341 -> 5,344 ms`** (**+56%**). The Amdahl split is crystal clear: the 110 NPU GEMMs now take **`~380 ms`** (down from `~3,200 ms` on CPU), while the remaining **`~1,457 ms`** sits in CPU attention and GELU.
+- **Public open-source PRs live:** [ggml-org/llama.cpp#33837](https://github.com/ggml-org/llama.cpp/pull/33837) (`BFDOT`), [ggml-org/llama.cpp#33872](https://github.com/ggml-org/llama.cpp/pull/33872) (`2x2 i8mm` MoE), [ggml-org/llama.cpp#33873](https://github.com/ggml-org/llama.cpp/pull/33873) (QSA prefix bypass), and [omacom/omarchy-local-ai#203](https://github.com/omacom/omarchy-local-ai/pull/203) (Snapdragon X2 Elite `qcom,glymur` + 48 GB RAM class).
 
 ## Where the DRAM ceiling sits
 
