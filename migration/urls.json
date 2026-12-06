@@ -746,6 +746,12 @@
     "force": true
   },
   {
+    "old": "/blog/rtx-5090-qwen4-35b-a3b",
+    "current": "/blog/rtx-5090-qwen4-35b-a3b.html",
+    "redirect": true,
+    "force": true
+  },
+  {
     "old": "/blog/snapdragon-x2-npu-hybrid-llm",
     "current": "/blog/snapdragon-x2-npu-hybrid-llm.html",
     "redirect": true,

@@ -59,3 +59,17 @@ document.querySelectorAll<HTMLElement>("[data-lab-prog]").forEach(fig => {
     }
   })
 })
+
+// Copy machine-readable deploy recipe for AI agents.
+document.querySelectorAll<HTMLButtonElement>("[data-copy-agent]").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const text = btn.dataset.copyAgent || ""
+    try {
+      await navigator.clipboard.writeText(text)
+      const orig = btn.textContent
+      btn.textContent = btn.dataset.copied || "Copied ✓"
+      btn.dataset.state = "copied"
+      window.setTimeout(() => { btn.textContent = orig; delete btn.dataset.state }, 1800)
+    } catch { /* clipboard unavailable */ }
+  })
+})

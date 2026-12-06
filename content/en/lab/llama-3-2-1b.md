@@ -16,39 +16,27 @@ tags:
 toc: false
 comments: false
 ---
-## The question and measured result
+## Why it worked
 
-Can a 35 W Linux laptop beat Qualcomm's published HTP prefill number on Llama-3.2-1B and break the single-token DRAM decode ceiling without losing accuracy?
+1. **Persistent Hexagon v81 HMX ring and native 4-bit VTCM:** Keeping the NPU graph resident on a `1.5 us` ring eliminates per-op RPC and reload stalls (`10,933 tok/s` at `W8A8`), and streaming native 4-bit weights into VTCM with 2-plane writeback halves weight traffic to `12,912 tok/s`.
+2. **True `CPU ‖ NPU` overlap beats the vendor figure:** Running Oryon KV-head-group attention concurrently with HMX projections reaches `13,716.3 tok/s` end-to-end `pp512` median (`13,818.6 tok/s` peak, `36.2x` CPU, and `1.92x` Qualcomm's vendor-reported `7,137 tok/s` HTP number, which was not re-measured locally). The full run stays at `52.9 °C` DSP (`68.7 °C` CPU) with `64/64` exact greedy parity (`58.65M` byte-identical KV/hidden values across 52 accepted runs).
+3. **Lossless EAGLE-3 breaks the `178.5 tok/s` DRAM decode wall:** Plain `M=1` Oryon decode tops out at `146.6 tok/s` because each token must read the full weights from DRAM. Pairing a `68.7 MB` `Q4_0` EAGLE-3 draft head with batched `i8mm` verification checks three drafted tokens per DRAM pass, delivering `257.6 tok/s` on coding (`184.9–257.6 tok/s` across six open-ended prompts) with `1,152 / 1,152` exact token IDs.
 
-- **Setup:** Snapdragon X2 Elite (SC8480XP), Omarchy Linux, Q4_0 GGUF -> W4A8 on Hexagon HMX, 12 Prime cores (`taskset -c 6-17`), greedy sampling.
-- **Prefill (end-to-end pp512):** `379 -> 13,716.3 tok/s` median (`13,818.6` peak). That is **36.2x** our starting CPU baseline and **1.92x** Qualcomm's *vendor-reported* `7,137 tok/s` HTP figure.
-- **Decode (end-to-end lossless EAGLE-3):** `115.5 -> 257.6 tok/s` on coding (`146.6 tok/s` after plain Oryon M=1 tuning; `184.9–257.6 tok/s` across six open-ended prompts).
-- **Parity & thermals:** **64/64** exact greedy parity (58.65M KV/hidden values byte-identical across 52 accepted runs, 105 passing tests), **1,152 / 1,152** exact EAGLE-3 token IDs across 18 cooled pairs, peak **68.7 °C CPU / 52.9 °C DSP**.
+## Run this today
 
-## Why prefill was compute- and handoff-bound
+```bash
+# Pin to the 12 Oryon Prime cores on Snapdragon X2 Elite (SC8480XP)
+taskset -c 6-17 llama-bench -m llama-3.2-1b-q4_0.gguf -t 12 -p 512 -n 128
+```
 
-One DRAM pass over Llama-3.2-1B takes only **6.57 ms** at the **136 GB/s** spec ceiling.
+This runs the portable ARM64 `llama.cpp` CPU baseline on Omarchy Linux; ARM64 `BFDOT` tuning lives in `llama.cpp#33837` and Snapdragon X2 hardware detection in `omarchy-local-ai#203`. The `13,716.3 tok/s` prefill path requires the Hexagon v81 HMX `dma-buf` NPU ring, and the `257.6 tok/s` decode path adds the `68.7 MB` `Q4_0` EAGLE-3 draft head.
 
-Plain CPU prefill stalled at 379 tok/s because compute, per-op RPC calls, and data conversions dominated wall time.
+## What applies to your machine
 
-- **Persistent 1.5 us ring (W8A8 on HMX):** lifted prefill to `10,933 tok/s`.
-- **Native 4-bit into VTCM + 2-plane writeback:** cut weight traffic in half and reached `12,912 tok/s`.
-- **True `CPU ‖ NPU` overlap:** ran Oryon KV-head-group attention concurrently with HMX projections for **13,716.3 tok/s**.
+| Scope | Works on | What you get |
+| --- | --- | --- |
+| **Everyone** | Any Linux machine | Persistent resident-graph serving pattern that eliminates cold-start and per-prompt reload stalls. |
+| **Architecture / OS** | Any ARMv8.6-A Linux laptop + Omarchy | Prime-core `taskset` pinning, `BFDOT` (`llama.cpp#33837`), and hardware detection (`omarchy-local-ai#203`). |
+| **This chip only** | Snapdragon X2 Elite (Hexagon v81 HMX NPU) | Resident `dma-buf` HMX ring hitting `13,716.3 tok/s` prefill (`1.92x` vendor-reported HTP) at `52.9 °C` DSP, plus `257.6 tok/s` lossless EAGLE-3 decode. |
 
-## How EAGLE-3 breaks the 178.5 tok/s decode ceiling
-
-Plain M=1 decode cannot pass **178.5 tok/s** because every token must read the full weights from DRAM.
-
-Pairing a **68.7 MB Q4_0 EAGLE-3 draft head** with batched `i8mm` verification lets one DRAM pass check three drafted tokens at once.
-
-## Where the gains stop
-
-- **Stretch targets missed:** prefill stayed below our `14,500 tok/s` and `2.0x HTP` median targets.
-- **Vendor comparison:** Qualcomm's `7,137 tok/s` HTP number is *vendor-reported* and was not re-measured on this laptop.
-- **Prompt sensitivity:** EAGLE-3 hits `257.6 tok/s` on structured coding prompts, and sits closer to `184.9 tok/s` on harder open-ended writing.
-
-## Takeaway
-
-Treat prefill and decode as separate bottlenecks on unified-memory laptops.
-
-Overlap NPU matmuls with CPU attention to clear prefill overhead, then use a tiny draft head to amortize DRAM reads during decode.
+[Back to Kobo Lab](/en/lab/index.html)

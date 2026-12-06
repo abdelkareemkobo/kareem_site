@@ -1,0 +1,76 @@
+# Kobo Lab — Verified Local AI Deploy Recipes (llms.txt)
+
+> Machine-readable local LLM deployment recipes verified on Linux (NVIDIA RTX 5090 32 GB & Snapdragon X2 Elite 48 GB) with exact greedy parity, VRAM/RAM receipts, and thermal gates.
+> JSON API: https://kareemai.com/static/lab-recipes.json
+
+## Recipes by Hardware
+
+### Llama-3.2-1B on Snapdragon X2 Elite · SC8480XP
+- **Page:** https://kareemai.com/en/lab/llama-3-2-1b.html
+- **Quant / Footprint:** Q4_0 GGUF → W4A8 on HMX
+- **Engines:** Hexagon HMX ‖ Oryon CPU (SME + EAGLE-3 i8mm)
+- **Headline:** 379 -> 13716.3 tok/s (Prefill pp512 (median), 36.2×)
+- **Parity:** 64/64 — All 52 accepted runs matched fresh CPU SME references (58.65M byte-identical values; 105 tests passed).
+- **Thermals:** CPU 68.7°C, DSP 52.9°C
+
+```bash
+systemd-run --user --scope -p MemorySwapMax=0 \
+  powerprofilesctl launch -p power-saver -- \
+  taskset -c 6-17 llama-server -m Llama-3.2-1B-Instruct-Q4_0.gguf \
+    -c 2048 -t 12 -tb 12 -nr \
+    --spec-type ngram-mod --spec-ngram-mod-n-max 8
+```
+
+### Inkling-2-Mini (26.4B looped MoE) on Snapdragon X2 Elite · SC8480XP
+- **Page:** https://kareemai.com/en/lab/inkling-2-mini.html
+- **Quant / Footprint:** NVFP4 experts + Q4_0 (…-NVFP4-Q4_0-outq4.gguf)
+- **Engines:** Oryon CPU decode · Hexagon HVX kernel track
+- **Headline:** 30.51 -> 45.61 tok/s (Spec decode K=4 (clean median), 1.49×)
+- **Parity:** 64/64 — Every speculative arm matched the serial greedy oracle 64/64.
+- **Thermals:** CPU 69.1°C, DSP 64.5°C
+
+```bash
+systemd-run --user --scope -p MemorySwapMax=0 \
+  powerprofilesctl launch -p power-saver -- \
+  taskset -c 6-17 llama-server -m Inkling-2-Mini-NVFP4-Q4_0-outq4.gguf \
+    -c 2048 -t 12 -tb 12 -nr \
+    --spec-type ngram-mod --spec-ngram-mod-n-max 8
+```
+
+### Qwen4-35B-A3B on Snapdragon X2 Elite · SC8480XP
+- **Page:** https://kareemai.com/en/lab/qwen4-35b-a3b.html
+- **Quant / Footprint:** UD-Q4_K_XL (33.75 GiB, 2 shards)
+- **Engines:** Hexagon HMX (async Q8_0) ‖ Oryon CPU (ARMv8.6 BFDOT + 2×2 i8mm MoE)
+- **Headline:** 68.72 -> 184.38 tok/s (Prefill pp214 (async CPU ‖ NPU), 2.68×)
+- **Parity:** 64/64 — 64/64 exact greedy match on reasoning (245/245 chars), plus exact matches on pp256 and code refactor with ngram-mod K=8; 0 swap.
+- **Thermals:** CPU 61.7°C, DSP 54.8°C
+
+```bash
+systemd-run --user --scope -p MemorySwapMax=0 \
+  powerprofilesctl launch -p power-saver -- \
+  taskset -c 6-17 llama-server -m Qwen4-35B-A3B-UD-Q4_K_XL.gguf \
+    -c 2048 -t 12 -tb 12 -nr \
+    --spec-type ngram-mod --spec-ngram-mod-n-max 8
+```
+
+### Qwen4-35B-A3B on NVIDIA GeForce RTX 5090
+- **Page:** https://kareemai.com/en/lab/qwen4-35b-a3b-rtx5090.html
+- **Quant / Footprint:** UD-Q4_K_XL GGUF (33.75 GiB, 100% lossless)
+- **Engines:** RTX 5090 (CUDA 12.8) + Ryzen 9 9950X (CCD1 8–15) · Q8_0 DFlash2 + ngram-mod
+- **Headline:** 204.32 -> 271.07 tok/s (Plain lossless decode (tg128, 64/64 exact), +32.7%)
+- **Parity:** 64/64 — 64/64 exact greedy parity on plain decode, 100% exact across 126 adaptive speculation gate runs, 192 verified HTTP/SSE runs, and full 262,080-token 256K context with 0 swap.
+- **Thermals:** GPU 49°C
+
+```bash
+systemd-run --user --scope -p MemorySwapMax=0 \
+  taskset -c 8-15 llama-server -m Qwen4-35B-A3B-UD-Q4_K_XL.gguf \
+    -ngl 99 -c 32768 -fa on --cache-type-k q8_0 --cache-type-v q8_0
+```
+
+## Public Upstream PRs
+
+- **ggml-org/llama.cpp#33837** (ARMv8.6-A): BFDOT (vbfdotq_f32) in ggml_vec_dot_bf16 — https://github.com/ggml-org/llama.cpp/pull/33837
+- **ggml-org/llama.cpp#33872** (ARMv8.6-A): i8mm 2x2 tiles in MUL_MAT_ID and Q5_K — https://github.com/ggml-org/llama.cpp/pull/33872
+- **ggml-org/llama.cpp#33873** (Universal): Lossless qwen4exp QSA lightning-indexer prefix bypass (n_past <= top_k) — https://github.com/ggml-org/llama.cpp/pull/33873
+- **omacom/omarchy-local-ai#203** (Omarchy ARM64): Snapdragon X2 Elite (qcom,glymur) + 48 GB RAM class detection — https://github.com/omacom/omarchy-local-ai/pull/203
+- **lightonai/pylate-rs#9** (Universal): Exact O(N*W) chunked sliding-window attention for ModernBERT local layers (5.3x-59.2x) — https://github.com/lightonai/pylate-rs/pull/9

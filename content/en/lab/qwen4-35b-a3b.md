@@ -18,44 +18,33 @@ tags:
 toc: false
 comments: false
 ---
-## The question and measured result
+## Why it worked
 
-Can a 35B MoE model (`33.75 GiB` at `UD-Q4_K_XL`) run fast and cool on a 48 GB Linux laptop with zero swap and exact greedy parity?
+1. **Profiling caught a hidden scalar BF16 loop (`653 ms`, 33% of prefill).** A 19-line ARMv8.6 `BFDOT` kernel (`#33837`), 2×2 `i8mm` MoE tiles (`#33872`), and QSA prefix bypass (`#33873`) pushed plain lossless decode past `32 tok/s` (`57.7 tok/s` warm `mtp+ngram`, `64/64` exact).
+2. **Async `CPU ‖ NPU` overlap.** Packing 405 dense `Q8_0` ops into `1.68 GiB` dma-buf on Hexagon v81 HMX lifted `pp214` prefill from `68.7 -> 184.4 tok/s` (`2.68×`) and sped up `768×768` multimodal vision encode `2.54×` (`4,658 -> 1,837 ms`).
+3. **Honest thermal and physics boundaries.** Locking Prime cores to `2.611 GHz` keeps a `33.75 GiB` model repeatable at `61.7 °C` (`4.454 GHz` hit `89.6 °C` and was discarded), against a `47.02 tok/s` DRAM physics ceiling (`142 GB/s`).
 
-- **Setup:** Snapdragon X2 Elite (SC8480XP), Omarchy Linux, 12 Prime cores (`taskset -c 6-17 -t 12`), clean `2.611 GHz` clock clamp, greedy sampling, **0 swap**.
-- **Prefill (end-to-end pp214):** `68.72 -> 184.38 tok/s` (**2.68x**) via async `CPU ‖ NPU` overlap (`154.09 tok/s` on reasoning pp39).
-- **Decode (end-to-end):** `22.05 -> 32.06 tok/s` (**+45%**) plain M=1 reasoning, and `32.11 tok/s` with lossless `ngram-mod K=8` spec decode.
-- **Parity & thermals:** **64/64** exact greedy match (`245/245` chars on reasoning; exact on pp256 and code refactor) at **61.7 °C CPU / 54.8 °C DSP**.
+## Run this today
 
-## Four bottlenecks cleared by profiling
+```bash
+cmake -B build -DGGML_NATIVE=ON \
+  -DCMAKE_C_FLAGS="-march=armv8.6-a+i8mm+bf16+dotprod" \
+  -DCMAKE_CXX_FLAGS="-march=armv8.6-a+i8mm+bf16+dotprod"
+cmake --build build --target llama-cli -j$(nproc)
 
-- **405 dense Q8_0 ops on Hexagon HMX (`68.72 -> 101.48 tok/s`):** packed into `1.68 GiB` dma-buf (well under the 6 GiB limit) and executed in `99.1 ms` DSP (*kernel-only*) with 12-thread parallel packing.
-- **Hidden scalar BF16 loop (`101.48 -> 157.56 tok/s`):** per-op profiling caught `653 ms` (33% of prefill) stuck in a scalar C loop. A 19-line ARMv8.6 `vbfdotq_f32` kernel sped up `ple_key` by **29.6x** and pushed M=1 decode past 30 tok/s.
-- **2x2 `i8mm` MoE tiles (`157.56 -> 166.73 tok/s`):** zero-copy 2x2 tiles replaced 1-row `MUL_MAT_ID` dots and sped up `Q4_K`, `Q5_K`, and `Q6_K` experts.
-- **Async `CPU ‖ NPU` overlap (`166.73 -> 184.38 tok/s`):** eager ring open removed a `26 ms` wake spike, and non-blocking submits let Oryon run independent CPU ops alongside Hexagon.
+taskset -c 6-17 ./build/bin/llama-cli \
+  -m Qwen4-35B-A3B-UD-Q4_K_XL.gguf \
+  -t 12 -ngl 0 -fa on
+```
 
-## Thermal failure and kernel-only boundaries
+Upstream PRs: [llama.cpp#33837](https://github.com/ggml-org/llama.cpp/pull/33837) (`BFDOT`), [llama.cpp#33872](https://github.com/ggml-org/llama.cpp/pull/33872) (`2×2 i8mm` MoE), [llama.cpp#33873](https://github.com/ggml-org/llama.cpp/pull/33873) (QSA prefix bypass), and [omarchy-local-ai#203](https://github.com/omacom/omarchy-local-ai/pull/203) (Snapdragon X2 Elite + 48 GB class).
 
-- **Discarded high-clock run:** locking Prime cores to `4.454 GHz` hit **89.6 °C**, crossed the `85 °C` CPU gate, and was stopped and discarded. Every published number comes from repeatable `2.611 GHz` runs (`61.7 °C` async peak; `66.4 °C` max on the baseline sweep).
-- **Kernel-only M1 figure:** `ring.gemm_q8_0` hit `1.95 ms` vs `21.54 ms` Oryon (**11.0x**, `49.4 °C` DSP) in an opt-in common-scale W8A8 mode (`1.87%` normalized RMS error) and is tagged *kernel-only*.
-- **Rejected CPU MTP:** depth-2 MTP on CPU was exact but slower (`17.83 / 22.40 tok/s`) because verification is compute-bound on Oryon.
+## What applies to your machine
 
-## Dec 6 update: breaking 30 tok/s plain decode & live Hexagon v81 HMX vision
+| Scope | Works on | What you get |
+| --- | --- | --- |
+| **Everyone** | Any CPU/GPU on `llama.cpp` | QSA prefix bypass (`#33873`, `+11.7–16.1%` plain decode) + `mtp+ngram` code-edit recipe. |
+| **Architecture / OS** | Any ARMv8.6-A Linux/macOS machine (Snapdragon, Apple Silicon, Graviton) + Omarchy | `BFDOT` (`#33837`), 2×2 `i8mm` MoE tiles (`#33872`), Prime-core `taskset`, `omarchy-local-ai#203`. |
+| **This chip only** | Snapdragon X2 Elite (SC8480XP, Hexagon v81 NPU) | Async `CPU ‖ NPU` HMX prefill (`184.4 tok/s`), 110-op ViT vision offload (`2.54×`), `2.611 GHz` thermal clamp (`61.7 °C`). |
 
-- **Sparse-indexer prefix bypass + native ARMv8.6 build (`27.9 -> 31.1 tok/s` plain lossless):** Skipping the sparse attention indexer whenever `n_past <= top_k` (now open as [ggml-org/llama.cpp#33873](https://github.com/ggml-org/llama.cpp/pull/33873)) lifted plain lossless decode on Snapdragon X2 Elite by **+11.7–16.1%** (`pp 68 -> 91–104 tok/s`, **64/64** exact parity, `0` swap). Cold `mtp+ngram` code edit reached **`38.6 tok/s`** (**`55.9–57.7 tok/s`** warm).
-- **Live Multimodal Vision (`mmproj-BF16.gguf`) on Hexagon v81 HMX:** Offloading all **110 ViT projections** to the NPU cut `768×768` image encode time from **`4,658 ms -> 1,837 ms`** (**2.54x faster**) and end-to-end multimodal prompt latency from **`8,341 -> 5,344 ms`** (**+56%**). The Amdahl split is crystal clear: the 110 NPU GEMMs now take **`~380 ms`** (down from `~3,200 ms` on CPU), while the remaining **`~1,457 ms`** sits in CPU attention and GELU.
-- **Public open-source PRs live:** [ggml-org/llama.cpp#33837](https://github.com/ggml-org/llama.cpp/pull/33837) (`BFDOT`), [ggml-org/llama.cpp#33872](https://github.com/ggml-org/llama.cpp/pull/33872) (`2x2 i8mm` MoE), [ggml-org/llama.cpp#33873](https://github.com/ggml-org/llama.cpp/pull/33873) (QSA prefix bypass), and [omacom/omarchy-local-ai#203](https://github.com/omacom/omarchy-local-ai/pull/203) (Snapdragon X2 Elite `qcom,glymur` + 48 GB RAM class).
-
-## Where the DRAM ceiling sits
-
-Plain decode streams **2,961.8 MB** of active weights per token.
-
-At our measured **142 GB/s** bandwidth, the *physics ceiling* is **47.02 tok/s** (~21.3 ms/token), leaving ~15 tok/s above our current `32.06 tok/s`.
-
-For the discrete-GPU reference on the same checkpoint, see the [RTX 5090 (32 GB) recipe](/en/lab/qwen4-35b-a3b-rtx5090.html).
-
-## Takeaway
-
-Profile every op before writing an NPU kernel.
-
-Offloading dense Q8_0 ops to Hexagon mattered, but fixing one scalar BF16 loop delivered the biggest jump in both prefill and decode, and clamping clocks kept a 35B model repeatable at 61.7 °C.
+Companion discrete-GPU reference on the same checkpoint: [RTX 5090 (32 GB) recipe](/en/lab/qwen4-35b-a3b-rtx5090.html).

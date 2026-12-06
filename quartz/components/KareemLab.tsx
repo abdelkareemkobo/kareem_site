@@ -8,7 +8,7 @@ import script from "./scripts/lab.inline"
 // the Arabic and English notes carry prose only.
 type L = { ar: string; en: string }
 type Tag = "end-to-end" | "kernel-only" | "physics-ceiling" | "vendor-reported" | "in-progress" | "target" | "pending-local"
-type Num = { label?: L; value: number | string; unit: string; tag: Tag; receipt: string }
+type Num = { label?: L; value: number | string; unit: string; tag: Tag; receipt: string; before?: string; gain?: string; fillPct?: number }
 type Step = { label: L; value: number; show?: string; tag: Tag; why: L }
 type Recipe = {
   id: string; hw: string; status: "verified" | "in-progress"; title: L; subtitle: L
@@ -28,6 +28,7 @@ type Recipe = {
   rejected?: L[]; roadmap?: (L & { state: string })[]
   warnings: string[]; story?: string
   viz?: { lanes: string[]; states: { id: string; label: L; rate: string; caption: L; segs: [number, number, number, string, string][] }[] }
+  video?: { src: string; caption: L }
   board?: string; links?: string[]
   reproduce?: { cmd: string; upstream: L; experimental: L }
 }
@@ -106,6 +107,10 @@ function Card({ r, d, en }: { r: Recipe; d: Data; en: boolean }) {
           <span class="lab-unit">{r.delta.unit}</span>
           <span class="lab-gain" data-kind={r.delta.kind} dir="auto">{r.delta.gain[lang]}</span>
         </div>
+        <div class="lab-card-bars" dir="ltr" aria-hidden="true">
+          <span class="lab-card-before-bar" style={pct(r.delta.before, Math.max(r.delta.before, r.delta.after))} />
+          <span class="lab-card-after-bar" style={pct(r.delta.after, Math.max(r.delta.before, r.delta.after))} />
+        </div>
         <small>{r.headline.label[lang]}{r.headline.tag !== "end-to-end" ? <> · <Stamp tag={r.headline.tag} d={d} en={en} /></> : null}</small>
       </> : <>
         <span class="lab-val" dir="ltr"><strong>{fmt(r.headline.value)}</strong> {r.headline.unit}</span>
@@ -131,11 +136,18 @@ function Hub({ d, en }: { d: Data; en: boolean }) {
   return <section class="lab" aria-label={en ? "Kobo Lab recipes" : "وصفات مختبر كوبو"}>
     <div class="lab-filter" role="group" aria-label={en ? "Filter by hardware" : "تصفية حسب العتاد"}>
       {filters.map(([id, label]) => <button type="button" class="lab-btn" data-lab-filter={id} aria-pressed={id === "all"} key={id} dir="auto">{label}</button>)}
+      <span class="lab-agent-links" dir="ltr">
+        <a href="/static/lab-llms.txt" class="lab-agent-pill" title="Machine-readable deploy recipes for AI agents">llms.txt</a>
+        <a href="/static/lab-recipes.json" class="lab-agent-pill" title="Structured JSON deploy recipes for AI agents">recipes.json</a>
+      </span>
     </div>
     <div class="lab-grid">{d.recipes.map(r => <Card r={r} d={d} en={en} key={r.id} />)}</div>
     <h2>{en ? "The machines" : "الأجهزة"}</h2>
     <div class="lab-rigs">{d.rigs.map(g => <div class="lab-hw" data-hw={g.id} key={g.id}>
-      <h3 dir="ltr">{g.name}</h3>
+      <div class="lab-hw-head">
+        <span class="lab-hwpill" data-hw={g.id} dir="ltr">{g.id === "5090" ? <><Mark k="gpu" />Blackwell · CUDA</> : <><Mark k="chip" />Snapdragon · ARM64</>}</span>
+        <h3 dir="ltr">{g.name}</h3>
+      </div>
       <p class="lab-sub" dir="ltr">{g.device[lang]}</p>
       <dl>{g.rows.map(row => <div key={row.k.en}><dt>{row.k[lang]}</dt><dd dir={typeof row.v === "string" ? "ltr" : "auto"}>{typeof row.v === "string" ? row.v : row.v[lang]}</dd></div>)}</dl>
       <p class="lab-sub">{g.note[lang]}</p>
@@ -196,12 +208,43 @@ function Viz({ r, d, en }: { r: Recipe; d: Data; en: boolean }) {
   </figure>
 }
 
+function agentPrompt(r: Recipe, d: Data): string {
+  const rig = d.rigs.find(g => g.id === r.hw)
+  const b = r.baseline
+  const lines = [
+    `# Kobo Lab Deploy Recipe: ${r.model.name} on ${rig ? rig.name : r.hw}`,
+    `- Source: https://kareemai.com/en/lab/${r.id}.html`,
+    `- Quant / Footprint: ${r.model.quant}`,
+    `- Engines: ${r.model.engines}`,
+    `- Verified Result: ${b ? `${fmt(b.value)} -> ` : ""}${fmt(r.headline.value)} ${r.headline.unit} (${r.headline.label.en}${b ? `, ${b.gain}` : ""})`,
+  ]
+  if (r.parity) lines.push(`- Parity: ${r.parity.result} (${r.parity.detail.en})`)
+  if (r.thermals) {
+    const t = [r.thermals.gpuPeakC && `GPU ${r.thermals.gpuPeakC}C`, r.thermals.cpuPeakC && `CPU ${r.thermals.cpuPeakC}C`, r.thermals.dspPeakC && `DSP ${r.thermals.dspPeakC}C`].filter(Boolean).join(", ")
+    if (t) lines.push(`- Thermals: ${t}`)
+  }
+  if (r.reproduce?.cmd) lines.push("", "```bash", r.reproduce.cmd, "```")
+  lines.push("", "Full machine-readable index: https://kareemai.com/static/lab-llms.txt")
+  return lines.join("\n")
+}
+
 function RecipeTop({ r, d, en }: { r: Recipe; d: Data; en: boolean }) {
   const lang = en ? "en" : "ar"
   const b = r.baseline
+  const spotlights = r.stats.slice(0, 3)
+  const ledger = r.stats.slice(3)
+  const parityText = r.parity
+    ? (r.parity.detail[lang].startsWith(r.parity.result) ? r.parity.detail[lang].slice(r.parity.result.length).trim() : r.parity.detail[lang])
+    : ""
   return <div class="lab">
     <a class="art-back" href={(en ? "/en" : "") + "/lab/index.html"}>{en ? "← Kobo Lab" : "مختبر كوبو ←"}</a>
-    <section class="lab-receipt" aria-label={en ? "Receipt" : "إيصال القياس"}>
+    {r.video && <figure class="lab-hero-video" data-hw={r.hw}>
+      <video autoplay loop muted playsinline controls>
+        <source src={r.video.src} type="video/mp4" />
+      </video>
+      <figcaption>{r.video.caption[lang]}</figcaption>
+    </figure>}
+    <section class="lab-receipt" data-hw={r.hw} aria-label={en ? "Receipt" : "إيصال القياس"}>
       <header><div class="lab-chips"><HwPill r={r} d={d} en={en} /><Status r={r} d={d} en={en} /></div><span class="lab-sub" dir="ltr">{r.model.quant}</span></header>
       <div class="lab-hero">
         <div class="lab-ba-head" dir="ltr">
@@ -212,11 +255,37 @@ function RecipeTop({ r, d, en }: { r: Recipe; d: Data; en: boolean }) {
         </div>
         <small>{r.headline.label[lang]}{b ? <> · {b.label[lang]}</> : null}</small>
       </div>
-      <dl class="lab-stats">{r.stats.map(s => <div key={s.label.en}><dt>{s.label[lang]}</dt><dd><Value n={s} d={d} en={en} /></dd></div>)}</dl>
+      {spotlights.length > 0 && <dl class="lab-kpi-strip">{spotlights.map(s => <div key={s.label.en}>
+        <dt>{s.label[lang]}</dt>
+        <dd><Value n={s} d={d} en={en} /></dd>
+        {s.gain && <span class="lab-kpi-gain" dir="ltr">{s.gain}</span>}
+      </div>)}</dl>}
+      {ledger.length > 0 && <div class="lab-ba-bars">{ledger.map(s => <div class="lab-ba-row" key={s.label.en}>
+        <div class="lab-ba-meta">
+          <span class="lab-ba-label">{s.label[lang]}</span>
+          <span class="lab-ba-nums" dir="ltr">
+            {s.before && <><span class="lab-before">{s.before}</span><span class="lab-arr">→</span></>}
+            <Value n={s} d={d} en={en} />
+            {s.gain && <span class="lab-gain" data-kind="verified">{s.gain}</span>}
+          </span>
+        </div>
+        {s.fillPct !== undefined && <div class="lab-ba-track" dir="ltr">
+          <span class="lab-ba-fill" style={`width:${Math.max(4, Math.min(100, s.fillPct))}%`} />
+        </div>}
+      </div>)}</div>}
       {r.parity
-        ? <p class="lab-parity"><strong dir="ltr">{r.parity.result}</strong> {r.parity.detail[lang]}</p>
+        ? <p class="lab-parity"><strong dir="ltr">{r.parity.result}</strong> {parityText}</p>
         : <p class="lab-parity"><Stamp tag="pending-local" d={d} en={en} /> {en ? "Parity and thermals will be checked on the first local run." : "التطابق والحرارة سيُفحصان في أول تشغيل محلي."}</p>}
       <Thermal r={r} d={d} en={en} />
+      <div class="lab-agent-bar">
+        <button type="button" class="lab-agent-btn" data-copy-agent={agentPrompt(r, d)} data-copied={en ? "Copied for Agent ✓" : "تم النسخ للوكيل ✓"}>
+          {en ? "Copy for AI Agent" : "نسخ للوكيل الذكي"}
+        </button>
+        <span class="lab-agent-links" dir="ltr">
+          <a href="/static/lab-llms.txt" class="lab-agent-pill">llms.txt</a>
+          <a href="/static/lab-recipes.json" class="lab-agent-pill">recipes.json</a>
+        </span>
+      </div>
     </section>
     {r.caveat && <div class="callout" data-callout="warning"><p>{r.caveat[lang]}</p></div>}
     <Viz r={r} d={d} en={en} />

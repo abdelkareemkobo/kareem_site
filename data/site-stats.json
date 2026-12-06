@@ -16,26 +16,26 @@
     "Abdelkareem/dinov2-base-iq-cancer": 308,
     "Abdelkareem/arabic_colpali": 103,
     "Abdelkareem/aracolpali": 28,
-    "Abdelkareem/jina_v3_distilled": 113,
-    "Abdelkareem/AraEuroBert-210M_distilled": 100,
+    "Abdelkareem/jina_v3_distilled": 117,
+    "Abdelkareem/AraEuroBert-210M_distilled": 102,
     "Abdelkareem/AraEuroBert-2.1B_distilled": 83,
-    "Abdelkareem/GATE-AraBert-v1_distilled": 183,
+    "Abdelkareem/GATE-AraBert-v1_distilled": 185,
     "Abdelkareem/Arabic-Triplet-Matryoshka-V2_distilled": 200,
-    "Abdelkareem/nomic-embed-text-v2-moe_distilled": 1053,
+    "Abdelkareem/nomic-embed-text-v2-moe_distilled": 1054,
     "Abdelkareem/Arabic-Retrieval-v1.0_distilled": 133,
     "Abdelkareem/Abjd": 289,
     "Abdelkareem/khatib-v0.1": 232,
     "Abdelkareem/faster_masrawy": 106,
     "Abdelkareem/functiongemma-ar-toolcall": 375,
     "Abdelkareem/gemma3-ar-toolcall-gguf": 271,
-    "Abdelkareem/gemma3-ar-toolcall-best-gguf": 617,
-    "Abdelkareem/Ara-nemotron-3.5-asr-streaming-0.6b": 402,
+    "Abdelkareem/gemma3-ar-toolcall-best-gguf": 624,
+    "Abdelkareem/Ara-nemotron-3.5-asr-streaming-0.6b": 489,
     "Abdelkareem/arabic-arz-asr-adapter": 36,
     "Abdelkareem/arabic-modernbert-tokenizer": 0,
     "Abdelkareem/sakr-50m-arabic-base": 41,
-    "Abdelkareem/supra-50m-arabic-sft-mix": 135,
-    "NAMAA-Space/bojji": 7891,
-    "NAMAA-Space/zarra": 464
+    "Abdelkareem/supra-50m-arabic-sft-mix": 139,
+    "NAMAA-Space/bojji": 7937,
+    "NAMAA-Space/zarra": 465
   },
   "repos": {
     "seo_otter": 11,
@@ -43,8 +43,8 @@
   },
   "hfModelCount": 34,
   "hfDatasetCount": 25,
-  "hfDatasetDownloads": 24571,
-  "hfDownloads": 41035,
+  "hfDatasetDownloads": 24594,
+  "hfDownloads": 41212,
   "videos": [
     {
       "id": "KGX2oiUu46I",
@@ -67,5 +67,5 @@
       "date": "2026-06-24"
     }
   ],
-  "updated": "2026-12-06T07:47:24.190Z"
+  "updated": "2026-12-06T15:15:11.788Z"
 }

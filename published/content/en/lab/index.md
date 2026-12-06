@@ -20,4 +20,4 @@ tags:
 toc: false
 comments: false
 ---
-Nobody's seriously tuning Snapdragon AI on Linux yet. I have the time, the passion, and the receipts.
+Pushing local AI on Linux to the silicon physics ceiling — across both ARM64 (Snapdragon X2 Elite) and NVIDIA RTX 5090. Not just raw tok/s: exact parity, lossless compression, long context, and real-world serving, backed by receipts.

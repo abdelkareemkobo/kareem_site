@@ -147,7 +147,8 @@
           "value": 6.57,
           "unit": "ms @ 136 GB/s",
           "tag": "physics-ceiling",
-          "receipt": "Measured Dec 5, 2026 · SC8480XP · R-LLAMA-PP512"
+          "receipt": "Measured Dec 5, 2026 · SC8480XP · R-LLAMA-PP512",
+          "fillPct": 92
         }
       ],
       "ceiling": null,
@@ -400,7 +401,14 @@
         "llama-hf",
         "eagle3",
         "mia"
-      ]
+      ],
+      "video": {
+        "src": "/static/llama1b-x2-race.mp4",
+        "caption": {
+          "en": "Real headless measured rates replayed in fframes (0% recording interference): Qualcomm vendor baseline (7,137 tok/s) vs. Async CPU || Hexagon v81 HMX overlap (13,716 tok/s — 1.92× vendor, 64/64 exact).",
+          "ar": "محاكاة بمعدلات القياس الفعلية عبر fframes: رقم كوالكوم المرجعي (7,137 tok/s) مقابل تداخل CPU || Hexagon v81 HMX ‏(13,716 tok/s — 1.92× أسرع بتطابق 64/64)."
+        }
+      }
     },
     {
       "id": "inkling-2-mini",
@@ -772,7 +780,14 @@
         "pr-qsa-bypass",
         "pr-omarchy-x2",
         "mia"
-      ]
+      ],
+      "video": {
+        "src": "/static/inkling-x2-race.mp4",
+        "caption": {
+          "en": "Real headless measured rates replayed in fframes (0% recording interference): Stock CPU (4.95 tok/s) vs. Hybrid HMX + Barrier Fusion + K=4 Spec (45.61 tok/s — 9.21× faster, 64/64 exact, -49% RAM).",
+          "ar": "محاكاة بمعدلات القياس الفعلية عبر fframes: المعالج الافتراضي (4.95 tok/s) مقابل الهجين HMX + دمج الحواجز + K=4 ‏(45.61 tok/s — أسرع 9.21× بتطابق 64/64 وذاكرة أقل 49%)."
+        }
+      }
     },
     {
       "id": "qwen4-35b-a3b",
@@ -875,7 +890,8 @@
           "value": 38.61,
           "unit": "tok/s · 55.9–57.7 warm",
           "tag": "end-to-end",
-          "receipt": "Measured Dec 6, 2026 · SC8480XP · R-QWEN-SPEC-X2"
+          "receipt": "Measured Dec 6, 2026 · SC8480XP · R-QWEN-SPEC-X2",
+          "fillPct": 92
         },
         {
           "label": {
@@ -885,7 +901,8 @@
           "value": 1837,
           "unit": "ms (2.54× vs 4,658 ms CPU)",
           "tag": "end-to-end",
-          "receipt": "Measured Dec 6, 2026 · SC8480XP · R-QWEN-VISION-HMX"
+          "receipt": "Measured Dec 6, 2026 · SC8480XP · R-QWEN-VISION-HMX",
+          "fillPct": 82
         },
         {
           "label": {
@@ -895,7 +912,8 @@
           "value": 99.1,
           "unit": "ms DSP",
           "tag": "kernel-only",
-          "receipt": "Measured Dec 5, 2026 · SC8480XP · R-QWEN-M2"
+          "receipt": "Measured Dec 5, 2026 · SC8480XP · R-QWEN-M2",
+          "fillPct": 72
         }
       ],
       "milestone1": {
@@ -1186,7 +1204,14 @@
         "omlx-m4",
         "omlx-m4pro",
         "mia"
-      ]
+      ],
+      "video": {
+        "src": "/static/qwen4-x2-race.mp4",
+        "caption": {
+          "en": "Real headless measured rates replayed in fframes (0% recording interference): Stock llama.cpp (24.3 tok/s) vs. QSA Bypass + MTP + Ngram (57.7 tok/s — 2.37× faster, 64/64 exact, 35W Linux).",
+          "ar": "محاكاة بمعدلات القياس الفعلية عبر fframes: نسخة llama.cpp الافتراضية (24.3 tok/s) مقابل تجاوز QSA + MTP + Ngram ‏(57.7 tok/s — أسرع 2.37× بتطابق 64/64 على 35W)."
+        }
+      }
     },
     {
       "id": "qwen4-35b-a3b-rtx5090",
@@ -1253,83 +1278,100 @@
       "stats": [
         {
           "label": {
-            "en": "Server plain decode",
-            "ar": "فك عادي عبر الخادم"
+            "en": "40L Persistent CUDA",
+            "ar": "نواة CUDA مستمرة (40 طبقة)"
           },
-          "value": 275.07,
-          "unit": "tok/s · 64/64 exact",
+          "value": 319.67,
+          "unit": "tok/s",
+          "gain": "+56.5% vs stock",
           "tag": "end-to-end",
-          "receipt": "Measured Dec 6, 2026 · RTX 5090 + 9950X · R-5090-SRV"
+          "receipt": "R-5090-P07"
         },
         {
           "label": {
-            "en": "Prefill pp512 (2.02× vs 5,380)",
-            "ar": "المعالجة المسبقة pp512 ‏(2.02× مقابل 5,380)"
+            "en": "Adaptive Code Edit",
+            "ar": "تحرير كود تخميني"
           },
+          "value": 1007.9,
+          "unit": "tok/s",
+          "gain": "4.93× vs stock",
+          "tag": "end-to-end",
+          "receipt": "R-5090-SPEC"
+        },
+        {
+          "label": {
+            "en": "Steady SSE (n=512)",
+            "ar": "بث SSE مستقر"
+          },
+          "value": 2269.4,
+          "unit": "tok/s",
+          "gain": "11.1× vs stock",
+          "tag": "end-to-end",
+          "receipt": "R-5090-SSE"
+        },
+        {
+          "label": {
+            "en": "Prefill pp512",
+            "ar": "المعالجة الأولية pp512"
+          },
+          "before": "5,380",
           "value": 10852.7,
           "unit": "tok/s",
+          "gain": "2.02×",
+          "fillPct": 82,
           "tag": "end-to-end",
-          "receipt": "Measured Dec 6, 2026 · RTX 5090 + 9950X · R-5090-PP512"
+          "receipt": "R-5090-PP"
         },
         {
           "label": {
-            "en": "Adaptive spec gate (Reason / Edit)",
-            "ar": "بوابة التخميني التكيّفية (استدلال / تعديل)"
+            "en": "Server plain decode",
+            "ar": "فك الخادم العادي"
           },
-          "value": "809.8 / 1,007.9",
-          "unit": "tok/s (275.4 refactor)",
+          "before": "204.3",
+          "value": 275.07,
+          "unit": "tok/s",
+          "gain": "+34.6%",
+          "fillPct": 68,
           "tag": "end-to-end",
-          "receipt": "Measured Dec 6, 2026 · RTX 5090 + 9950X · R-5090-GATE"
+          "receipt": "R-5090-SRV"
         },
         {
           "label": {
-            "en": "Steady SSE streaming (n=256 / 512)",
-            "ar": "بث SSE مستقر (n=256 / 512)"
+            "en": "Prefix reuse TTFT (32K / 128K)",
+            "ar": "زمن أول رمز بالتكرار (32K / 128K)"
           },
-          "value": "1,829 / 2,269",
-          "unit": "tok/s (1,193 warm n=64)",
+          "before": "15,430 ms",
+          "value": "83 / 93",
+          "unit": "ms",
+          "gain": "45× / 166×",
+          "fillPct": 96,
           "tag": "end-to-end",
-          "receipt": "Measured Dec 6, 2026 · RTX 5090 + 9950X · R-5090-HTTP"
+          "receipt": "R-5090-TTFT"
         },
         {
           "label": {
             "en": "Full 256K context in 32 GB VRAM",
-            "ar": "سياق 256K كامل في 32 GB VRAM"
+            "ar": "سياق 256K كامل في 32 GB"
           },
-          "value": "30.28 / 27.87",
-          "unit": "GiB (f16 / q8_0 KV, 0 swap)",
+          "value": "27.87 / 30.28",
+          "unit": "GiB (q8_0 / f16 · 0 swap)",
+          "gain": "Fits 32 GB",
+          "fillPct": 87,
           "tag": "end-to-end",
-          "receipt": "Measured Dec 6, 2026 · RTX 5090 + 9950X · R-5090-256K"
+          "receipt": "R-5090-256K"
         },
         {
           "label": {
-            "en": "Multi-turn prefix reuse TTFT (32K / 128K)",
-            "ar": "زمن أول رمز بإعادة استخدام البادئة (32K / 128K)"
+            "en": "Fused DFloat11 BF16 GEMV",
+            "ar": "نواة DFloat11 BF16 مدمجة"
           },
-          "value": "83 / 93",
-          "unit": "ms (45× / 166× faster)",
-          "tag": "end-to-end",
-          "receipt": "Measured Dec 6, 2026 · RTX 5090 + 9950X · R-5090-TTFT"
-        },
-        {
-          "label": {
-            "en": "Persistent cooperative kernel (Layer 0, 170 SMs)",
-            "ar": "نواة تعاونية مستمرة (الطبقة 0، 170 SM)"
-          },
-          "value": 75.74,
-          "unit": "µs (1.42× CUDA graphs · ~412 tok/s proj.)",
+          "before": "1,792 peak",
+          "value": 1890.5,
+          "unit": "GB/s (0 diff bits)",
+          "gain": "105.5% peak",
+          "fillPct": 100,
           "tag": "kernel-only",
-          "receipt": "Measured Dec 6, 2026 · RTX 5090 · R-5090-COOP"
-        },
-        {
-          "label": {
-            "en": "Bit-exact DFloat11 BF16 proof (Inkling-2-Mini)",
-            "ar": "إثبات DFloat11 المطابق بتًا ببت (Inkling-2-Mini)"
-          },
-          "value": 10.97,
-          "unit": "bits/wt · 3.57 GB saved (0 diff bits)",
-          "tag": "kernel-only",
-          "receipt": "Measured Dec 6, 2026 · RTX 5090 · R-5090-DF11"
+          "receipt": "R-5090-DF11"
         }
       ],
       "ceiling": {
@@ -1571,7 +1613,14 @@
         "omlx-m4",
         "omlx-m4pro",
         "mia"
-      ]
+      ],
+      "video": {
+        "src": "/static/rtx-5090-qwen4-race.mp4",
+        "caption": {
+          "en": "Real headless measured rates replayed in fframes (0% recording interference): Stock llama.cpp (204.3 tok/s, 2.51s) vs. Tuned + Adaptive Spec (1,007.9 tok/s, 0.51s — 4.93× faster, 64/64 exact).",
+          "ar": "محاكاة بمعدلات القياس الفعلية بدون أي تأثير للتسجيل عبر fframes: نسخة llama.cpp الافتراضية (204.3 tok/s في 2.51 ثانية) مقابل النسخة المُحسَّنة + التخميني التكيّفي (1,007.9 tok/s في 0.51 ثانية — أسرع 4.93× بتطابق 64/64)."
+        }
+      }
     }
   ],
   "warnings": {
