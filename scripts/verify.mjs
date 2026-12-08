@@ -114,7 +114,10 @@ assert(Object.values(navigation).every(n => !('content' in n) && !('richContent'
 assert(Object.values(search).every(n => !('richContent' in n)), 'Search must not duplicate full HTML')
 assert(Object.values(search).some(n => n.content?.length > 100), 'Full-text search must retain article text')
 const postscript = await fs.readFile('public/postscript.js', 'utf8')
-assert(!['No results.', 'Search results', 'Try another search term?', 'Global Graph'].some(s => postscript.includes(s)), 'Search/graph interface must be translated')
+// English strings may only survive inside the page-language switch (Arabic pages get Arabic, English pages English).
+const untranslated = postscript.replace(/lang\.startsWith\("ar"\)\?"[^"]*":"[^"]*"/g, '')
+assert(!['No results.', 'Search results', 'Try another search term?', 'Global Graph'].some(s => untranslated.includes(s)), 'Search/graph interface must be translated')
+assert(/lang\.startsWith\("ar"\)\?"[^"]+":"Search results"/.test(postscript), 'Search results label must switch with page language')
 assert.match(home, /lang="ar" dir="rtl"/)
 const english = await fs.readFile('public/' + slugifyFilePath('blog/posts/life_style/why_I_am_blogging.md') + '.html', 'utf8')
 assert.match(english, /lang="en" dir="ltr"/)

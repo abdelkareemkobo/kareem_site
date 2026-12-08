@@ -51,14 +51,15 @@ export default (() => {
     }
     const section = fileData.frontmatter?.section
     const hub = section === "til" ? { name: "ملاحظات", url: `${url.origin}/til/index.html` } : section === "blog" ? { name: "المدونة", url: `${url.origin}/blog/feed.html` } : section === "lab" ? (language.startsWith("en") ? { name: "Kobo Lab", url: `${url.origin}/en/lab/index.html` } : { name: "مختبر كوبو", url: `${url.origin}/lab/index.html` }) : undefined
-    const breadcrumbs = [{ "@type": "ListItem", position: 1, name: "الرئيسية", item: url.origin + "/" }, ...(dated && hub ? [{ "@type": "ListItem", position: 2, name: hub.name, item: hub.url }] : []), { "@type": "ListItem", position: dated && hub ? 3 : 2, name: String(fileData.frontmatter?.title ?? title), item: socialUrl }]
+    const englishPage = language.startsWith("en")
+    const breadcrumbs = [{ "@type": "ListItem", position: 1, name: englishPage ? "Home" : "الرئيسية", item: url.origin + (englishPage ? "/en/index.html" : "/") }, ...(dated && hub ? [{ "@type": "ListItem", position: 2, name: hub.name, item: hub.url }] : []), { "@type": "ListItem", position: dated && hub ? 3 : 2, name: String(fileData.frontmatter?.title ?? title), item: socialUrl }]
     const schema = {
       "@context": "https://schema.org",
       "@graph": [
         ...(home ? [{ "@type": "WebSite", "@id": `${url.origin}/#website`, url: url.origin + "/", name: cfg.pageTitle, alternateName: ["Abdelkareem Elkhateb", "Kareem AI"], inLanguage: ["ar", "en"], publisher: person }, person] : []),
         { "@type": "WebPage", "@id": socialUrl + "#webpage", url: socialUrl, name: title, description, inLanguage: language, isPartOf: { "@id": `${url.origin}/#website` }, ...(home ? { mainEntity: { "@id": person["@id"] } } : {}) },
         ...(dated ? [{ "@type": "BlogPosting", "@id": socialUrl + "#article", headline: fileData.frontmatter?.title, description, image: ogImageDefaultPath, datePublished: dated, dateModified: modified, inLanguage: language, author: person, publisher: person, mainEntityOfPage: { "@id": socialUrl + "#webpage" } }] : []),
-        ...(!home && fileData.slug !== "404" ? [{ "@type": "BreadcrumbList", itemListElement: breadcrumbs }] : []),
+        ...(!home && fileData.slug !== "404" && fileData.slug !== "en/index" ? [{ "@type": "BreadcrumbList", itemListElement: breadcrumbs }] : []),
       ],
     }
 
@@ -87,7 +88,7 @@ export default (() => {
           : ["ibm-plex-sans-arabic-latin-400-normal", "jetbrains-mono-latin-500-normal"]
         ).map(font => <link rel="preload" href={`${baseDir}/static/fonts/${font}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />)}
         {(() => {
-          const pairs: Record<string, [string, string]> = { "index": ["/", "/en/index.html"], "en/index": ["/", "/en/index.html"], "about": ["/about.html", "/en/about.html"], "en/about": ["/about.html", "/en/about.html"] }
+          const pairs: Record<string, [string, string]> = { "index": ["/", "/en/index.html"], "en/index": ["/", "/en/index.html"], "about": ["/about.html", "/en/about.html"], "en/about": ["/about.html", "/en/about.html"], "blog/snapdragon-x2-cohere-transcribe-2-lossless": ["/blog/snapdragon-x2-cohere-transcribe-2-lossless-ar.html", "/blog/snapdragon-x2-cohere-transcribe-2-lossless.html"], "blog/snapdragon-x2-cohere-transcribe-2-lossless-ar": ["/blog/snapdragon-x2-cohere-transcribe-2-lossless-ar.html", "/blog/snapdragon-x2-cohere-transcribe-2-lossless.html"] }
           const pair = pairs[String(fileData.slug)]
           return pair ? <>
             <link rel="alternate" hrefLang="ar" href={url.origin + pair[0]} />

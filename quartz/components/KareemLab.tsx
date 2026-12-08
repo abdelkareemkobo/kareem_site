@@ -26,7 +26,7 @@ type Recipe = {
   parity: { kind: string; result: string; detail: L; receipt: string } | null
   caveat?: L; milestone1?: L & { receipt: string }
   rejected?: L[]; roadmap?: (L & { state: string })[]
-  warnings: string[]; story?: string
+  warnings: string[]; story?: string; storyAr?: string; storyTitle?: L
   viz?: { lanes: string[]; states: { id: string; label: L; rate: string; caption: L; segs: [number, number, number, string, string][] }[] }
   video?: { src: string; caption: L }
   board?: string; links?: string[]
@@ -320,7 +320,9 @@ function RecipeEnd({ r, d, en }: { r: Recipe; d: Data; en: boolean }) {
     </>}
     {r.links && <><h2>{en ? "Links and credits" : "روابط وشكر"}</h2>
       <ul>{r.links.map(k => <li key={k}><a href={d.links[k].href} rel="noopener">{d.links[k].label[lang]}</a></li>)}</ul></>}
-    {r.story && <p><a href={r.story}>{en ? "Read the Dec 3 deep-dive: Inkling 2 Mini on Snapdragon X2 Elite →" : "اقرأ المقال التفصيلي (3 ديسمبر، بالإنجليزية): Inkling 2 Mini على Snapdragon X2 Elite ←"}</a></p>}
+    {r.story && <p><a href={en ? r.story : r.storyAr ?? r.story}>{r.storyTitle
+      ? (en ? `Read the deep-dive: ${r.storyTitle.en} →` : `اقرأ المقال التفصيلي: ${r.storyTitle.ar} ←`)
+      : en ? "Read the Dec 3 deep-dive: Inkling 2 Mini on Snapdragon X2 Elite →" : "اقرأ المقال التفصيلي (3 ديسمبر، بالإنجليزية): Inkling 2 Mini على Snapdragon X2 Elite ←"}</a></p>}
     <h2>{en ? "More from Kobo Lab" : "المزيد من مختبر كوبو"}</h2>
     <ul>{others.map(x => <li key={x.id}><a href={`${en ? "/en" : ""}/lab/${x.id}.html`}>{x.title[lang]}</a></li>)}</ul>
   </section>

@@ -76,7 +76,12 @@ async function emitPage(
   resources: StaticResources,
   treeTransforms?: TreeTransform[],
 ) {
-  const cfg = ctx.cfg.configuration
+  // The site default is Arabic (ar-SA). English pages get English UI chrome
+  // (search, explorer, dark mode, <title> suffix, dates) from a per-page locale.
+  const english = String(fileData.frontmatter?.lang ?? "").toLowerCase().startsWith("en")
+  const cfg = english
+    ? { ...ctx.cfg.configuration, locale: "en-US" as const, pageTitle: "Abdelkareem Elkhateb", pageTitleSuffix: " | Abdelkareem Elkhateb" }
+    : ctx.cfg.configuration
   // For the 404 page, use an absolute base path so assets resolve correctly
   // when the hosting provider serves 404.html from any URL depth
   const baseDir =

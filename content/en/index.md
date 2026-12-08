@@ -13,6 +13,42 @@ seoTitle: Abdelkareem Elkhateb | Arabic NLP Researcher & AI Engineer
 socialImage: kareem.webp
 ---
 
+<section class="home-featured">
+  <div class="home-featured-head">
+    <h2 class="home-section-title">Featured Engineering</h2>
+    <div class="home-actions">
+      <a class="home-cta-primary" href="/en/lab/index.html">Explore Kobo Lab</a>
+      <a class="home-cta-secondary" href="/blog/feed.html">All Articles</a>
+    </div>
+  </div>
+  <div class="home-grid">
+    <div class="home-card">
+      <div class="home-card-cover"><img src="../blog/cohere-transcribe-2-lossless-cover.webp" alt="Cohere Transcribe 2.0 lossless speech-to-text outlier spectrum" loading="eager" decoding="async" /></div>
+      <div class="home-card-body">
+        <span class="home-eyebrow">ASR · Lossless</span>
+        <h3><a class="home-card-link" href="/blog/snapdragon-x2-cohere-transcribe-2-lossless.html">Cohere Transcribe 2.0: The 2,954× Outlier Trap &amp; 6 Speedups</a></h3>
+        <p>Why naive INT8 clips, six portable fixes that cut RAM in half, and 65.7×–89.3× real-time with 64/64 exact parity.</p>
+      </div>
+    </div>
+    <div class="home-card">
+      <div class="home-card-cover"><img src="../blog/rtx-5090-qwen4-cover.webp" alt="Qwen4-35B-A3B on RTX 5090 Blackwell memory bandwidth cover" loading="eager" decoding="async" /></div>
+      <div class="home-card-body">
+        <span class="home-eyebrow">GPU · llama.cpp</span>
+        <h3><a class="home-card-link" href="/blog/rtx-5090-qwen4-35b-a3b.html">Qwen4-35B-A3B on an RTX 5090: Closing the Bandwidth Gap</a></h3>
+        <p>From 204 tok/s stock to 275–320 tok/s plain, 1,008 tok/s adaptive code edits, and 256K context in 32 GB VRAM.</p>
+      </div>
+    </div>
+    <div class="home-card">
+      <div class="home-card-cover"><img src="../blog/snapdragon-x2-npu-card.jpg" alt="Snapdragon X2 Elite Hexagon NPU and Oryon CPU hybrid LLM cover" loading="eager" decoding="async" /></div>
+      <div class="home-card-body">
+        <span class="home-eyebrow">Snapdragon X2 · Hybrid NPU</span>
+        <h3><a class="home-card-link" href="/blog/snapdragon-x2-npu-hybrid-llm.html">Unified-Memory Hybrid LLM: Hexagon NPU + Oryon CPU</a></h3>
+        <p>Sharing one weight buffer for 248 tok/s prefill and 30.5–45.6 tok/s MoE decode with zero extra RAM.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="cv">
 <h2>Selected publications</h2>
 <ol class="cv-list pubs">

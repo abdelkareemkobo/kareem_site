@@ -17,6 +17,7 @@ tags:
 - product_review
 - projects
 - note
+socialImage: digital-art/screenshots/freebuds-listening.png
 ---
 
 ## **Huawei FreeBuds 7i Review: Worth Upgrading from 5i?**

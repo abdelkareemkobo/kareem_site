@@ -752,6 +752,18 @@
     "force": true
   },
   {
+    "old": "/blog/snapdragon-x2-cohere-transcribe-2-lossless-ar",
+    "current": "/blog/snapdragon-x2-cohere-transcribe-2-lossless-ar.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/blog/snapdragon-x2-cohere-transcribe-2-lossless",
+    "current": "/blog/snapdragon-x2-cohere-transcribe-2-lossless.html",
+    "redirect": true,
+    "force": true
+  },
+  {
     "old": "/blog/snapdragon-x2-npu-hybrid-llm",
     "current": "/blog/snapdragon-x2-npu-hybrid-llm.html",
     "redirect": true,
@@ -872,6 +884,18 @@
     "force": true
   },
   {
+    "old": "/en/lab/cohere-transcribe-2-nano",
+    "current": "/en/lab/cohere-transcribe-2-nano.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/lab/cohere-transcribe-2-rtx5090",
+    "current": "/en/lab/cohere-transcribe-2-rtx5090.html",
+    "redirect": true,
+    "force": true
+  },
+  {
     "old": "/en/lab/index",
     "current": "/en/lab/index.html",
     "redirect": true,
@@ -916,6 +940,18 @@
   {
     "old": "/index",
     "current": "/",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/lab/cohere-transcribe-2-nano",
+    "current": "/lab/cohere-transcribe-2-nano.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/lab/cohere-transcribe-2-rtx5090",
+    "current": "/lab/cohere-transcribe-2-rtx5090.html",
     "redirect": true,
     "force": true
   },

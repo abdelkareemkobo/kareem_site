@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "tags": {
     "end-to-end": {
       "ar": "قياس كامل",
@@ -36,6 +36,724 @@
     "gpuC": 85
   },
   "recipes": [
+    {
+      "id": "cohere-transcribe-2-nano",
+      "hw": "x2",
+      "status": "verified",
+      "title": {
+        "en": "Cohere Transcribe 2 Nano · Lossless HMX ASR",
+        "ar": "Cohere Transcribe 2 Nano · تحويل صوت بلا خسارة على HMX"
+      },
+      "subtitle": {
+        "en": "8.9× faster Arabic ASR (65.7× RT, 152.6 ms for 10s) and 89.3× RT English with 64/64 + 42/42 exact lossless BF16/FP16 parity.",
+        "ar": "تحويل صوت عربي أسرع بـ8.9× (65.7× الزمن الحقيقي، 152.6 ms لـ10 ثوانٍ) وإنجليزي بـ89.3× بتطابق تام بلا خسارة 64/64 و42/42."
+      },
+      "model": {
+        "name": "Cohere Transcribe 2.0 Nano (450M) & 2B",
+        "quant": "BF16 → FP16 HMX (100% lossless)",
+        "engines": "Hexagon v81 FP16 HMX ‖ Oryon Prime NEON BFDOT"
+      },
+      "headline": {
+        "label": {
+          "en": "Arabic 10s (end-to-end, 64/64 exact)",
+          "ar": "العربية 10 ثوانٍ (كامل، تطابق 64/64)"
+        },
+        "value": 65.7,
+        "unit": "× RT",
+        "tag": "end-to-end",
+        "receipt": "Measured Dec 8, 2026 · SC8480XP · R-COHERE2-NANO"
+      },
+      "mini": [
+        {
+          "label": {
+            "en": "Encoder 10s",
+            "ar": "المُشفِّر لـ10 ثوانٍ"
+          },
+          "value": "730 → 37.1 ms"
+        },
+        {
+          "label": {
+            "en": "BF16 Decode",
+            "ar": "فك BF16"
+          },
+          "value": "92 → 546.6 tok/s"
+        },
+        {
+          "label": {
+            "en": "Parity / Temp",
+            "ar": "التطابق / حرارة"
+          },
+          "value": "64/64 · 59.0°C"
+        }
+      ],
+      "compare": {
+        "value": 89.3,
+        "unit": "× RT",
+        "tag": "end-to-end",
+        "ratio": 9.5,
+        "label": {
+          "en": "English 10s clip (112.2 ms vs 1,063.6 ms PyTorch)",
+          "ar": "مقطع إنجليزي 10 ثوانٍ (112.2 ms مقابل 1,063.6 ms على PyTorch)"
+        },
+        "receipt": "Measured Dec 8, 2026 · SC8480XP · R-COHERE2-EN"
+      },
+      "baseline": {
+        "value": 7.4,
+        "unit": "× RT",
+        "tag": "end-to-end",
+        "label": {
+          "en": "PyTorch BF16 CPU baseline (1,358 ms)",
+          "ar": "خط أساس PyTorch BF16 ‏(1,358 ms)"
+        },
+        "gain": "8.9×",
+        "receipt": "Measured Dec 8, 2026 · SC8480XP · R-COHERE2-BASE"
+      },
+      "stats": [
+        {
+          "label": {
+            "en": "Encoder (10s AR)",
+            "ar": "المُشفِّر (10 ثوانٍ)"
+          },
+          "value": 37.15,
+          "unit": "ms",
+          "gain": "19.7× vs PyTorch",
+          "tag": "end-to-end",
+          "receipt": "R-COHERE2-ENC"
+        },
+        {
+          "label": {
+            "en": "BF16 Decoder",
+            "ar": "فك BF16"
+          },
+          "value": 546.6,
+          "unit": "tok/s",
+          "gain": "5.9× vs PyTorch",
+          "tag": "end-to-end",
+          "receipt": "R-COHERE2-DEC"
+        },
+        {
+          "label": {
+            "en": "English (10s)",
+            "ar": "الإنجليزية (10 ثوانٍ)"
+          },
+          "value": 89.3,
+          "unit": "× RT",
+          "gain": "9.5× vs PyTorch",
+          "tag": "end-to-end",
+          "receipt": "R-COHERE2-EN"
+        },
+        {
+          "label": {
+            "en": "Arabic 10s total latency",
+            "ar": "الزمن الكلي للعربية (10 ثوانٍ)"
+          },
+          "before": "1,358 ms",
+          "value": 152.6,
+          "unit": "ms",
+          "gain": "8.9×",
+          "fillPct": 89,
+          "tag": "end-to-end",
+          "receipt": "R-COHERE2-NANO"
+        },
+        {
+          "label": {
+            "en": "Peak RSS (MADV_DONTNEED)",
+            "ar": "ذروة الذاكرة (MADV_DONTNEED)"
+          },
+          "before": "1,450 MiB",
+          "value": 688.8,
+          "unit": "MiB",
+          "gain": "-52% RAM",
+          "fillPct": 52,
+          "tag": "end-to-end",
+          "receipt": "R-COHERE2-MEM"
+        },
+        {
+          "label": {
+            "en": "Low-mem streaming dma-buf",
+            "ar": "ذاكرة dma-buf بوضع التدفق"
+          },
+          "before": "699 MiB",
+          "value": 52.1,
+          "unit": "MiB",
+          "gain": "13× less",
+          "fillPct": 92,
+          "tag": "end-to-end",
+          "receipt": "R-COHERE2-LOWMEM"
+        },
+        {
+          "label": {
+            "en": "Cohere 2.0 2B streaming HMX",
+            "ar": "Cohere 2.0 2B بتدفق HMX"
+          },
+          "before": "3,960 MiB",
+          "value": 23.1,
+          "unit": "× RT",
+          "gain": "102 MiB dma-buf",
+          "fillPct": 78,
+          "tag": "end-to-end",
+          "receipt": "R-COHERE2-2B"
+        }
+      ],
+      "ceiling": null,
+      "thermals": {
+        "cpuPeakC": 72.9,
+        "dspPeakC": 59.0,
+        "receipt": "Measured Dec 8, 2026 · SC8480XP · R-COHERE2-NANO"
+      },
+      "parity": {
+        "kind": "exact-greedy-ids",
+        "result": "64/64 AR · 42/42 EN",
+        "detail": {
+          "en": "Exact greedy token parity vs PyTorch BF16 across Nano, --low-mem, and 2B streaming HMX (0 quantization, 0 swap).",
+          "ar": "تطابق جشع تام أمام PyTorch BF16 عبر Nano و--low-mem و2B بتدفق HMX (بلا تكميم، وبلا swap)."
+        },
+        "receipt": "Measured Dec 8, 2026 · SC8480XP · R-COHERE2-PARITY"
+      },
+      "rejected": [
+        {
+          "en": "Naive single-scale INT8 (common mode) rejected for lossless track: fp8_scales.safetensors shows up to 2,954× activation spikes on layers 12, 13, 19-23 ff.down_proj.",
+          "ar": "استُبعد التحويل الساذج إلى INT8 بمقياس واحد في المسار بلا خسارة بسبب قفزات تنشيط تصل إلى 2,954× في طبقات 12 و13 و19-23."
+        }
+      ],
+      "warnings": [
+        "thermal",
+        "rmmod",
+        "disclaimer"
+      ],
+      "story": "/blog/snapdragon-x2-cohere-transcribe-2-lossless.html",
+      "storyAr": "/blog/snapdragon-x2-cohere-transcribe-2-lossless-ar.html",
+      "storyTitle": {
+        "en": "Cohere Transcribe 2.0, the 2,954× outlier trap & 6 lossless speedups",
+        "ar": "Cohere Transcribe 2.0، فخ القيم الشاذة 2,954× و6 تسريعات بلا خسارة"
+      },
+      "progress": {
+        "unit": "× RT",
+        "metric": {
+          "en": "Arabic 10s transcription speed (× real-time)",
+          "ar": "سرعة التحويل العربي لـ10 ثوانٍ (مضاعف الزمن الحقيقي)"
+        },
+        "receipt": "Measured Dec 8, 2026 · SC8480XP · R-COHERE2-LADDER",
+        "steps": [
+          {
+            "label": {
+              "en": "PyTorch BF16 CPU (12T)",
+              "ar": "PyTorch BF16 على CPU"
+            },
+            "value": 7.4,
+            "tag": "end-to-end",
+            "why": {
+              "en": "1,358.2 ms total (730.4 ms encoder + 627.8 ms decoder at 92 tok/s). Reference oracle.",
+              "ar": "1,358.2 ms إجمالًا (730.4 ms للمُشفِّر + 627.8 ms للفك بسرعة 92 tok/s). المرجع الأساسي."
+            }
+          },
+          {
+            "label": {
+              "en": "Standalone C99 CPU (vbfdot)",
+              "ar": "محرك C99 على CPU ‏(vbfdot)"
+            },
+            "value": 17.9,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Direct safetensors mmap + BatchNorm folding + NEON vbfdotq_f32 cut total to 558.5 ms (2.43×).",
+              "ar": "قراءة safetensors مباشرة عبر mmap مع طي BatchNorm وNEON vbfdotq_f32 خفّضت الزمن إلى 558.5 ms ‏(2.43×)."
+            }
+          },
+          {
+            "label": {
+              "en": "FP16 HMX + spin-barrier + input reuse",
+              "ar": "FP16 HMX + حاجز دوران + إعادة استخدام الدخل"
+            },
+            "value": 57.4,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Persistent Hexagon v81 FP16 HMX ring (12 ms DSP) + zero-futex spin-barrier pushed decoder to 572.9 tok/s and total to 174.6 ms.",
+              "ar": "حلقة Hexagon v81 FP16 HMX المستمرة (12 ms على DSP) مع حاجز دوران بلا futex رفعت الفك إلى 572.9 tok/s والإجمالي إلى 174.6 ms."
+            }
+          },
+          {
+            "label": {
+              "en": "Parallel SwiGLU/RoPE/Subsampling + WAV",
+              "ar": "توازي SwiGLU وRoPE + WAV مدمج"
+            },
+            "value": 65.7,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Eliminated 21.6 ms of serial elementwise ops, dropping encoder to 37.15 ms (19.7× PyTorch) and total to 152.6 ms (688.8 MiB RSS, 64/64 exact).",
+              "ar": "إلغاء 21.6 ms من الحلقات المتسلسلة خفّض المُشفِّر إلى 37.15 ms ‏(19.7× PyTorch) والإجمالي إلى 152.6 ms بذاكرة 688.8 MiB وتطابق 64/64."
+            }
+          }
+        ]
+      },
+      "delta": {
+        "before": 7.4,
+        "beforeShow": "7.4",
+        "beforeLabel": {
+          "en": "Before · PyTorch BF16",
+          "ar": "قبل · PyTorch BF16"
+        },
+        "after": 65.7,
+        "afterShow": "65.7",
+        "afterLabel": {
+          "en": "After · Lossless HMX + BFDOT",
+          "ar": "بعد · HMX + BFDOT بلا خسارة"
+        },
+        "unit": "× RT",
+        "gain": {
+          "en": "8.9× · 100% lossless",
+          "ar": "8.9× · بلا خسارة"
+        },
+        "kind": "verified"
+      },
+      "cardTitle": "Cohere Transcribe 2",
+      "cardOpt": {
+        "en": "Lossless FP16 HMX + BFDOT ASR",
+        "ar": "تحويل صوت بلا خسارة HMX + BFDOT"
+      },
+      "reproduce": {
+        "cmd": "# 1. Download official Hugging Face checkpoint (Nano 450M or 2B)\nhf download CohereLabs/cohere-transcribe-2.0-nano --local-dir ./cohere-transcribe-2.0-nano\n\n# 2. Pin lossless BF16 baseline to the 12 Oryon Prime cores on X2 Elite\nOMP_NUM_THREADS=12 taskset -c 6-17 python3 -c \"import torch; from transformers import AutoModelForSpeechSeq2Seq; AutoModelForSpeechSeq2Seq.from_pretrained('./cohere-transcribe-2.0-nano', dtype=torch.bfloat16)\"",
+        "upstream": {
+          "en": "Universal techniques: fp8_scales outlier check, direct safetensors mmap + MADV_DONTNEED, load-time BatchNorm1d folding, built-in aux_ctc timestamps, atomic spin-barrier, and ARMv8.6 vbfdotq_f32 work on any Linux/macOS ARM64/x86 machine.",
+          "ar": "التقنيات العامة: فحص القيم الشاذة وقراءة safetensors عبر mmap مع MADV_DONTNEED وطي BatchNorm1d ورأس aux_ctc وحاجز الدوران تعمل على أي جهاز Linux/macOS."
+        },
+        "experimental": {
+          "en": "X2 Elite NPU benchmark receipts (65.7× RT AR / 89.3× RT EN, 52–102 MiB 1-layer streaming) were measured on our private C99 + Hexagon v81 FP16 prototype (not yet packaged publicly).",
+          "ar": "قياسات X2 Elite NPU ‏(65.7× عربي / 89.3× إنجليزي وتدفق 52–102 MiB) أُخذت على نموذجنا الأولي الخاص بلغة C99 مع Hexagon v81 FP16 (غير منشور كحزمة عامة بعد)."
+        }
+      },
+      "links": [
+        "cohere2-nano-hf",
+        "cohere2-2b-hf",
+        "omarchy",
+        "mia"
+      ],
+      "viz": {
+        "lanes": [
+          "NPU HMX",
+          "CPU Prime",
+          "LPDDR5X"
+        ],
+        "states": [
+          {
+            "id": "before",
+            "label": {
+              "en": "Before (PyTorch BF16 CPU)",
+              "ar": "قبل (PyTorch BF16 على CPU)"
+            },
+            "rate": "7.4× RT · 1,358 ms",
+            "caption": {
+              "en": "NPU sits 100% idle while 12 CPU cores grind through 24 encoder layers (730 ms) and mutex-bound decoder GEMVs (628 ms).",
+              "ar": "وحدة NPU خاملة تمامًا بينما ينفّذ المعالج 24 طبقة مُشفِّر (730 ms) وفك ترميز مقيد بالأقفال (628 ms)."
+            },
+            "segs": [
+              [
+                0,
+                0,
+                100,
+                "wait",
+                "NPU idle"
+              ],
+              [
+                1,
+                0,
+                54,
+                "cpu",
+                "24L Conformer enc (730 ms)"
+              ],
+              [
+                1,
+                54,
+                46,
+                "mem",
+                "4L BF16 decode (628 ms)"
+              ]
+            ]
+          },
+          {
+            "id": "after",
+            "label": {
+              "en": "After (FP16 HMX + BFDOT)",
+              "ar": "بعد (FP16 HMX + BFDOT)"
+            },
+            "rate": "65.7× RT · 152.6 ms",
+            "caption": {
+              "en": "Hexagon v81 FP16 HMX runs all 288 encoder GEMMs in 11.6 ms DSP, MADV_DONTNEED frees 715 MB RSS, and spin-barrier vbfdotq_f32 decodes at 546.6 tok/s.",
+              "ar": "تنفّذ وحدة Hexagon v81 FP16 HMX كامل إسقاطات المُشفِّر في 11.6 ms، ويحرر MADV_DONTNEED الذاكرة، ويفك vbfdotq_f32 بسرعة 546.6 tok/s."
+            },
+            "segs": [
+              [
+                0,
+                0,
+                12,
+                "npu",
+                "HMX FP16 (11.6 ms)"
+              ],
+              [
+                1,
+                12,
+                14,
+                "cpu",
+                "sub+attn+conv"
+              ],
+              [
+                2,
+                26,
+                52,
+                "mem",
+                "spin-barrier BFDOT decode (546.6 tok/s)"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cohere-transcribe-2-rtx5090",
+      "hw": "5090",
+      "status": "verified",
+      "title": {
+        "en": "Cohere Transcribe 2.0 · RTX 5090 + Ryzen 9 9950X",
+        "ar": "Cohere Transcribe 2.0 · RTX 5090 وRyzen 9 9950X"
+      },
+      "subtitle": {
+        "en": "551× RT Arabic (18.2 ms) & 742× RT English (13.5 ms) on RTX 5090 CUDA Graph, 2,074× RT 8-layer aligner (4.8 ms), and 107× RT on Ryzen 9 9950X AVX-512 — all 64/64 + 42/42 exact.",
+        "ar": "تحويل عربي بسرعة 551× الزمن الحقيقي (18.2 ms) وإنجليزي بسرعة 742× (13.5 ms) على RTX 5090، ومحاذاة بـ2,074× (4.8 ms)، و107× على Ryzen 9 9950X AVX-512 بتطابق تام 64/64 و42/42."
+      },
+      "model": {
+        "name": "Cohere Transcribe 2.0 Nano (450M) & 2B",
+        "quant": "BF16 Lossless & Asymmetric BF16 Enc + Q4_0 Dec",
+        "engines": "RTX 5090 sm_120 CUDA Graph ‖ Ryzen 9 9950X Zen 5 AVX512_BF16"
+      },
+      "headline": {
+        "label": {
+          "en": "Nano Arabic 10s (RTX 5090 Q4_0 Graph, 64/64 exact)",
+          "ar": "العربية 10 ثوانٍ (RTX 5090 Q4_0، تطابق 64/64)"
+        },
+        "value": 551.3,
+        "unit": "× RT",
+        "tag": "end-to-end",
+        "receipt": "Measured Dec 8, 2026 · RTX 5090 + 9950X · R-COHERE2-5090"
+      },
+      "mini": [
+        {
+          "label": {
+            "en": "RTX 5090 EN 10s",
+            "ar": "إنجليزي 5090"
+          },
+          "value": "741.7× (13.5 ms)"
+        },
+        {
+          "label": {
+            "en": "9950X AVX-512",
+            "ar": "معالج 9950X"
+          },
+          "value": "107.2× (93.5 ms)"
+        },
+        {
+          "label": {
+            "en": "8-Layer Align",
+            "ar": "المحاذاة 8 طبقات"
+          },
+          "value": "2,074× (4.83 ms)"
+        }
+      ],
+      "compare": {
+        "value": 741.7,
+        "unit": "× RT",
+        "tag": "end-to-end",
+        "ratio": 5.7,
+        "label": {
+          "en": "English 10s clip (13.51 ms vs 77.16 ms PyTorch CUDA eager)",
+          "ar": "مقطع إنجليزي 10 ثوانٍ (13.51 ms مقابل 77.16 ms على PyTorch CUDA)"
+        },
+        "receipt": "Measured Dec 8, 2026 · RTX 5090 sm_120 · R-COHERE2-5090-EN"
+      },
+      "baseline": {
+        "value": 85.8,
+        "unit": "× RT",
+        "tag": "end-to-end",
+        "label": {
+          "en": "PyTorch CUDA BF16 eager baseline (116.84 ms)",
+          "ar": "خط أساس PyTorch CUDA BF16 ‏(116.84 ms)"
+        },
+        "gain": "6.4×",
+        "receipt": "Measured Dec 8, 2026 · RTX 5090 sm_120 · R-COHERE2-5090-BASE"
+      },
+      "stats": [
+        {
+          "label": {
+            "en": "RTX 5090 BF16 Graph (AR)",
+            "ar": "RTX 5090 BF16 (عربي)"
+          },
+          "value": 26.66,
+          "unit": "ms",
+          "gain": "375.9× RT (64/64 exact)",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 8, 2026 · RTX 5090"
+        },
+        {
+          "label": {
+            "en": "RTX 5090 Q4_0 Graph (AR)",
+            "ar": "RTX 5090 Q4_0 (عربي)"
+          },
+          "value": 18.18,
+          "unit": "ms",
+          "gain": "551.3× RT (beats transcribe.cpp)",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 8, 2026 · RTX 5090"
+        },
+        {
+          "label": {
+            "en": "RTX 5090 2B Q4_0 (AR)",
+            "ar": "RTX 5090 2B Q4_0"
+          },
+          "value": 44.04,
+          "unit": "ms",
+          "gain": "227.5× AR / 313.7× EN",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 8, 2026 · RTX 5090"
+        },
+        {
+          "label": {
+            "en": "9950X AVX-512 BF16 (16P)",
+            "ar": "9950X AVX-512 BF16"
+          },
+          "value": 191.81,
+          "unit": "ms",
+          "gain": "52.2× AR (4.3× vs transcribe.cpp CPU)",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 8, 2026 · Ryzen 9 9950X"
+        },
+        {
+          "label": {
+            "en": "9950X AVX-512 Q4_0 (16P)",
+            "ar": "9950X AVX-512 Q4_0"
+          },
+          "value": 93.5,
+          "unit": "ms",
+          "gain": "107.2× AR / 115.3× EN",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 8, 2026 · Ryzen 9 9950X"
+        },
+        {
+          "label": {
+            "en": "Hybrid 5090+9950X ASR+CTC",
+            "ar": "هجين 5090+9950X"
+          },
+          "value": 366.6,
+          "unit": "× RT",
+          "gain": "526.7× EN (sustained 10-clip)",
+          "tag": "end-to-end",
+          "receipt": "Measured Dec 8, 2026 · RTX 5090 + 9950X"
+        }
+      ],
+      "ceiling": null,
+      "thermals": {
+        "cpuPeakC": 82.5,
+        "gpuPeakC": 42.0,
+        "receipt": "Measured Dec 8, 2026 · RTX 5090 + 9950X · R-COHERE2-5090"
+      },
+      "parity": {
+        "kind": "exact-greedy-ids",
+        "result": "64/64 AR · 42/42 EN",
+        "detail": {
+          "en": "Exact greedy token parity vs PyTorch CUDA BF16 across RTX 5090 BF16/Q4_0 Graphs, Ryzen 9 9950X AVX-512 BF16/Q4_0, and 2B flagship (0 word edits, 0 NaNs).",
+          "ar": "تطابق جشع تام أمام PyTorch CUDA BF16 عبر RTX 5090 BF16/Q4_0 ومعالج Ryzen 9 9950X AVX-512 ونموذج 2B (0 تعديل كلمات، 0 NaN)."
+        },
+        "receipt": "Measured Dec 8, 2026 · RTX 5090 + 9950X · R-COHERE2-5090-PARITY"
+      },
+      "rejected": [
+        {
+          "en": "Zen 5 32-thread SMT: 2.5× slower than 16 physical cores (480.8 ms vs 191.8 ms) due to sibling contention; original busy-wait barrier hit 8.24 s before switching to futex wait.",
+          "ar": "تشغيل 32 خيطاً مع SMT على Zen 5: أبطأ بـ2.5× من 16 نواة فعلية (480.8 ms مقابل 191.8 ms)؛ تم حصر التنفيذ على الأنوية الفعلية الـ16."
+        }
+      ],
+      "warnings": [],
+      "story": "/blog/snapdragon-x2-cohere-transcribe-2-lossless.html",
+      "storyAr": "/blog/snapdragon-x2-cohere-transcribe-2-lossless-ar.html",
+      "storyTitle": {
+        "en": "Cohere Transcribe 2.0 on RTX 5090 + Ryzen 9 9950X",
+        "ar": "Cohere Transcribe 2.0 على RTX 5090 وRyzen 9 9950X"
+      },
+      "progress": {
+        "unit": "× RT",
+        "metric": {
+          "en": "Nano Arabic 10s transcription speed (× real-time)",
+          "ar": "سرعة التحويل العربي لـ10 ثوانٍ (مضاعف الزمن الحقيقي)"
+        },
+        "receipt": "Measured Dec 8, 2026 · RTX 5090 + 9950X · R-COHERE2-5090-LADDER",
+        "steps": [
+          {
+            "label": {
+              "en": "PyTorch CPU BF16 (9950X)",
+              "ar": "PyTorch CPU على 9950X"
+            },
+            "value": 28.7,
+            "tag": "end-to-end",
+            "why": {
+              "en": "348.7 ms total on 16 Zen 5 cores. Stock transcribe.cpp CPU BF16 ran at 12.2× (823.7 ms).",
+              "ar": "348.7 ms إجمالًا على 16 نواة Zen 5. بينما سجل transcribe.cpp CPU BF16 سرعة 12.2×."
+            }
+          },
+          {
+            "label": {
+              "en": "Zen 5 AVX-512 Q4_0 (16P)",
+              "ar": "Zen 5 AVX-512 Q4_0"
+            },
+            "value": 107.2,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Native 512-bit VDPBF16PS + VPDPBUSD on 16 physical cores hit 93.5 ms (3.2× faster than transcribe.cpp CPU Q4_K_M).",
+              "ar": "تعليمات VDPBF16PS وVPDPBUSD بعرض 512-بت على 16 نواة فعلية حققت 93.5 ms ‏(أسرع بـ3.2× من transcribe.cpp CPU)."
+            }
+          },
+          {
+            "label": {
+              "en": "RTX 5090 BF16 Graph",
+              "ar": "RTX 5090 BF16 Graph"
+            },
+            "value": 375.9,
+            "tag": "end-to-end",
+            "why": {
+              "en": "cuBLAS BF16 Tensor Core encoder (3.06 ms) + conditional CUDA Graph decoder hit 26.7 ms (4.4× faster than PyTorch CUDA eager).",
+              "ar": "مُشفِّر cuBLAS BF16 ‏(3.06 ms) مع حلقة فك داخل CUDA Graph حققت 26.7 ms ‏(أسرع بـ4.4× من PyTorch CUDA)."
+            }
+          },
+          {
+            "label": {
+              "en": "RTX 5090 Q4_0 Graph",
+              "ar": "RTX 5090 Q4_0 Graph"
+            },
+            "value": 551.3,
+            "tag": "end-to-end",
+            "why": {
+              "en": "Asymmetric BF16 encoder + Q4_0 CUDA Graph decoder hit 18.2 ms AR / 13.5 ms EN (742× RT), beating transcribe.cpp CUDA BF16 & Q4_K_M with 64/64 exact parity.",
+              "ar": "مُشفِّر BF16 مع فك Q4_0 داخل CUDA Graph حقق 18.2 ms عربي و13.5 ms إنجليزي (742×)، متفوقًا على transcribe.cpp CUDA بتطابق 64/64."
+            }
+          }
+        ]
+      },
+      "delta": {
+        "before": 85.8,
+        "beforeShow": "85.8",
+        "beforeLabel": {
+          "en": "Before · PyTorch CUDA Eager",
+          "ar": "قبل · PyTorch CUDA"
+        },
+        "after": 551.3,
+        "afterShow": "551.3",
+        "afterLabel": {
+          "en": "After · RTX 5090 Q4_0 Graph",
+          "ar": "بعد · RTX 5090 Q4_0 Graph"
+        },
+        "unit": "× RT",
+        "gain": {
+          "en": "6.4× · 64/64 exact",
+          "ar": "6.4× · تطابق 64/64"
+        },
+        "kind": "verified"
+      },
+      "cardTitle": "Cohere Transcribe 2",
+      "cardOpt": {
+        "en": "CUDA Graph + Zen 5 AVX-512 ASR",
+        "ar": "CUDA Graph + Zen 5 AVX-512"
+      },
+      "reproduce": {
+        "cmd": "# 1. Pin Ryzen 9 9950X to 16 physical Zen 5 cores (avoid 2.5x SMT slowdown)\nOMP_NUM_THREADS=16 taskset -c 0-15 python3 -c \"import torch; from transformers import AutoModelForSpeechSeq2Seq; AutoModelForSpeechSeq2Seq.from_pretrained('./cohere-transcribe-2.0-nano', dtype=torch.bfloat16)\"\n\n# 2. Upstream transcribe.cpp CUDA on RTX 5090 (sm_120)\ncmake -B build-cuda -DTRANSCRIBE_CUDA=ON -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=120",
+        "upstream": {
+          "en": "16-physical-core pinning (avoiding Zen 5 SMT contention), asymmetric BF16 encoder + 4-bit decoder, conditional CUDA Graphs, and 8-layer CTC alignment apply to any AVX-512 CPU or modern NVIDIA GPU.",
+          "ar": "حصر التنفيذ على الأنوية الفعلية الـ16 وفك التشفير غير المتماثل وCUDA Graph ومحاذاة الطبقات الـ8 تنطبق على أي معالج AVX-512 أو بطاقة NVIDIA حديثة."
+        },
+        "experimental": {
+          "en": "Native Zen 5 AVX-512 (107× RT) and Blackwell CUDA Graph (551× AR / 742× EN, 2,074× align) receipts were measured on our standalone C/CUDA prototypes with 64/64 + 42/42 exact parity.",
+          "ar": "قياسات Zen 5 AVX-512 ‏(107×) وBlackwell CUDA Graph ‏(551× عربي / 742× إنجليزي ومحاذاة 2,074×) أُخذت على نماذجنا الأولية المستقلة بتطابق 64/64 و42/42."
+        }
+      },
+      "links": [
+        "cohere2-nano-hf",
+        "cohere2-2b-hf",
+        "omarchy"
+      ],
+      "viz": {
+        "lanes": [
+          "RTX 5090",
+          "9950X Zen 5",
+          "GDDR7"
+        ],
+        "states": [
+          {
+            "id": "before",
+            "label": {
+              "en": "Before (PyTorch CUDA Eager)",
+              "ar": "قبل (PyTorch CUDA)"
+            },
+            "rate": "85.8× RT · 116.8 ms",
+            "caption": {
+              "en": "Python launch overhead dominates the 58-step autoregressive decoder (87.1 ms) while the 5090 sits mostly idle between tiny kernels.",
+              "ar": "عبء الإطلاق في Python يسيطر على فك التشفير (87.1 ms) بينما تبقى بطاقة 5090 خاملة بين النوى الصغيرة."
+            },
+            "segs": [
+              [
+                1,
+                0,
+                10,
+                "cpu",
+                "Mel + WAV (6 ms)"
+              ],
+              [
+                0,
+                10,
+                15,
+                "gpu",
+                "Eager enc (12 ms)"
+              ],
+              [
+                0,
+                25,
+                75,
+                "wait",
+                "Python eager decode loop (87 ms)"
+              ]
+            ]
+          },
+          {
+            "id": "after",
+            "label": {
+              "en": "After (CUDA Q4_0 Graph + Zen 5)",
+              "ar": "بعد (CUDA Q4_0 Graph)"
+            },
+            "rate": "551.3× RT · 18.2 ms",
+            "caption": {
+              "en": "cuBLAS BF16 encoder runs in 3.07 ms, conditional CUDA Graph executes all 58 Q4_0 decode steps on-device in 13.6 ms, and 9950X pipelines Mel + Viterbi.",
+              "ar": "ينفّذ مُشفِّر cuBLAS BF16 في 3.07 ms وتُنفّذ خطوات فك Q4_0 الـ58 داخل CUDA Graph في 13.6 ms على البطاقة مباشرة."
+            },
+            "segs": [
+              [
+                1,
+                0,
+                8,
+                "cpu",
+                "Mel (1.3 ms)"
+              ],
+              [
+                0,
+                8,
+                17,
+                "gpu",
+                "BF16 TC enc (3.1 ms)"
+              ],
+              [
+                2,
+                25,
+                75,
+                "mem",
+                "Q4_0 CUDA Graph decode (13.6 ms)"
+              ]
+            ]
+          }
+        ]
+      }
+    },
     {
       "id": "llama-3-2-1b",
       "hw": "x2",
@@ -1483,7 +2201,7 @@
       "warnings": [
         "vram"
       ],
-      "story": "/blog/snapdragon-x2-npu-hybrid-llm.html",
+      "story": "/blog/rtx-5090-qwen4-35b-a3b.html",
       "delta": {
         "before": 204.32,
         "beforeShow": "204.3",
@@ -1996,6 +2714,20 @@
       "label": {
         "en": "Mia's AI Lab: inspiration for receipt-backed local-AI benchmarks",
         "ar": "مختبر Mia للذكاء الاصطناعي: مصدر إلهام لقياسات محلية موثقة بإيصالات"
+      }
+    },
+    "cohere2-nano-hf": {
+      "href": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+      "label": {
+        "en": "CohereLabs/cohere-transcribe-2.0-nano (Apache 2.0)",
+        "ar": "نموذج CohereLabs/cohere-transcribe-2.0-nano ‏(Apache 2.0)"
+      }
+    },
+    "cohere2-2b-hf": {
+      "href": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+      "label": {
+        "en": "CohereLabs/cohere-transcribe-2.0 (2B, Apache 2.0)",
+        "ar": "نموذج CohereLabs/cohere-transcribe-2.0 ‏(2B، Apache 2.0)"
       }
     }
   }

@@ -24,21 +24,18 @@ socialImage: /assets/7142594c44c75adc25835782.webp
 
 ![RTX 5090 Blackwell silicon die with glowing green GDDR7 memory highways converging into an on-chip L2 cache core](/assets/7142594c44c75adc25835782.webp)
 
-When **Qwen4-35B-A3B** (`UD-Q4_K_XL`, 40 layers, 128 experts with top-8 active) landed, stock `llama.cpp` ran it at **204.3 tok/s** plain decode and **5,380 tok/s** `pp512` prefill on my Linux workstation (**NVIDIA RTX 5090 32 GB GDDR7** at `1,792 GB/s` + **AMD Ryzen 9 9950X**).
+`204 tok/s` on a local 35B model sounds fast until you check the hardware physics. **Qwen4-35B-A3B** (`UD-Q4_K_XL`, 3B active) only streams `~3.1 GB` of weights per token — which puts an RTX 5090's cold GDDR7 ceiling (`1,792 GB/s`) near **`577 tok/s`**. Stock `llama.cpp` was leaving almost two-thirds of the GPU's bandwidth unused.
 
-204 tok/s sounds fast until you check the hardware physics. Active weights per token are `~3.1 GB`, which puts the RTX 5090 cold GDDR7 decode ceiling near **577 tok/s**. Stock `llama.cpp` was leaving almost two-thirds of the card's bandwidth unused.
+Most of the fixes below work on **any CUDA GPU** — bypassing a wasted sparse-attention indexer (`#33873`), fitting full `256K` context inside `32 GB` VRAM with `q8_0` KV cache, and an adaptive speculation gate that never slows down hard refactors.
 
-This post walks through every bottleneck we profiled and cleared while enforcing **64/64 exact greedy parity**, **0 swap**, and safe GPU thermals (`49 °C` plain, `61 °C` max across 192 HTTP runs):
+On our RTX 5090 + Ryzen 9 9950X workstation, they lifted plain decode to **`275–320 tok/s`**, prefill to **`10,853 tok/s`**, and code edits to **`1,008 tok/s`** with **`64/64` exact greedy parity**, `0` swap, and `49–61 °C` GPU thermals:
 
-| Workload | Stock | Tuned | Gain |
+| Workload (`64/64` exact parity, `0` swap) | Stock | Tuned | Gain |
 | :--- | ---: | ---: | :--- |
-| Plain decode (`tg128`, 64/64 exact) | 204.3 tok/s | **275.1 tok/s** | **+34.6%** (server) |
+| Plain decode (`tg128` server / persistent CUDA) | 204.3 tok/s | **275.1** / **319.7 tok/s** | **+34.6%** / **+56.5%** |
 | Prefill (`pp512`) | 5,380 tok/s | **10,853 tok/s** | **2.02×** |
-| 40L persistent CUDA (standalone) | 204.3 tok/s | **319.7 tok/s** | **+56.5%** (bit-exact) |
-| Reasoning (adaptive spec) | 204.3 tok/s | **809.8 tok/s** | **3.96×** (100% exact) |
-| Code edit (adaptive spec) | 204.3 tok/s | **1,007.9 tok/s** | **4.93×** (100% exact) |
-| Hard refactor (adaptive gate) | 188.6 tok/s | **275.4 tok/s** | **0% regression** |
-| Steady SSE (`n=512`, 192 runs) | 204.3 tok/s | **2,269.4 tok/s** | **11.1×** (61 °C max) |
+| Adaptive speculation (reasoning / code edit) | 204.3 tok/s | **809.8** / **1,007.9 tok/s** | **3.96×** / **4.93×** |
+| Hard refactor (adaptive gate) / Steady SSE (`n=512`) | 188.6 / 204.3 tok/s | **275.4** / **2,269.4 tok/s** | **0% regression** / **11.1×** |
 | 256K context VRAM (`q8_0` KV) | OOM / swap | **27.87 GiB** | **0 swap** in 32 GB |
 | 128K multi-turn TTFT (prefix reuse) | 15,430 ms | **92.9 ms** | **166×** faster |
 | Fused `DFloat11` BF16 (*kernel-only*) | 1,792 GB/s | **1,890.5 GB/s** | **Beats GDDR7 peak** |

@@ -18,6 +18,7 @@ tags:
   - machine-learning
   - projects
   - note
+socialImage: /assets/a549e7cebe09955213b3ab9f.webp
 ---
 
 ## Table of contents

@@ -8,7 +8,7 @@ const dateOf = (note: any) => String(note.frontmatter?.modified ?? note.frontmat
 
 export default (() => {
   const Listing: QuartzComponent = ({ fileData, allFiles }) => {
-    const published = allFiles.filter(note => note.frontmatter?.publish === true && !note.frontmatter?.listing && ["blog", "til"].includes(String(note.frontmatter?.section)))
+    const published = allFiles.filter(note => note.frontmatter?.publish === true && !note.frontmatter?.listing && !note.frontmatter?.unlisted && ["blog", "til"].includes(String(note.frontmatter?.section)))
 
     // Homepages: the latest writing (Arabic homepage shows everything, English homepage shows English).
     if (fileData.slug === "index" || fileData.slug === "en/index") {
@@ -36,7 +36,7 @@ export default (() => {
 
     const kind = fileData.frontmatter?.listing
     if (!kind) return null
-    const notes = allFiles.filter(f => !f.frontmatter?.listing && f.frontmatter?.publish === true && (kind === "embedding" ? f.frontmatter?.series === "embedding" : f.frontmatter?.section === (kind === "til" ? "til" : "blog")))
+    const notes = allFiles.filter(f => !f.frontmatter?.listing && !f.frontmatter?.unlisted && f.frontmatter?.publish === true && (kind === "embedding" ? f.frontmatter?.series === "embedding" : f.frontmatter?.section === (kind === "til" ? "til" : "blog")))
       .sort((a, b) => String(b.frontmatter?.date ?? "").localeCompare(String(a.frontmatter?.date ?? "")))
     const root = pathToRoot(fileData.slug!)
     const english = isEnglish(fileData.frontmatter?.lang)

@@ -22,6 +22,7 @@
     "build": "node scripts/site.mjs build",
     "preview": "node scripts/site.mjs preview",
     "verify": "node --test scripts/publish-vault.test.mjs && node scripts/verify.mjs",
+    "lint:prose": "node scripts/lint-prose.mjs",
     "postinstall": "node scripts/setup-plugins.mjs",
     "typecheck": "tsc --noEmit",
     "test:publishing": "node --test scripts/publish-vault.test.mjs",

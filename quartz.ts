@@ -31,7 +31,8 @@ if (folderPage && contentPage) {
   folderPage.body = options => {
     const folder = folderBody(options)
     const content = contentPage.body(undefined)
-    return Object.assign(((props) => isDigitalArtGallery(String(props.fileData.slug)) || isLabHub(String(props.fileData.slug))
+    // en/index is the English homepage (hero + publications), not a folder listing.
+    return Object.assign(((props) => isDigitalArtGallery(String(props.fileData.slug)) || isLabHub(String(props.fileData.slug)) || props.fileData.slug === "en/index"
       ? content(props) : folder(props)) as QuartzComponent, folder)
   }
 }
@@ -128,9 +129,11 @@ function adaptUI(component: QuartzComponent): QuartzComponent {
       ["Ai(),await Ti(),await wi(),Li()", "Ai(),await wi(),Li()"],
       ["W=_=>{Me=_", "W=_=>{Ti().catch(console.error);Me=_"],
       ["nt=async _=>{let A=_.target.value", "nt=async _=>{await Ti();let A=_.target.value"],
-      ['"Search results"', '"نتائج البحث"'], ['"Tag suggestions"', '"وسوم مقترحة"'],
+      ...([['"Search results"', '"نتائج البحث"'], ['"Tag suggestions"', '"وسوم مقترحة"'],
       ['"No results."', '"لا توجد نتائج"'], ['"Try another search term?"', '"جرّب كلمات أخرى"'],
       ['"No matching tags"', '"لا توجد وسوم مطابقة"'], ['"Filter by tag"', '"تصفية حسب الوسم"'],
+      // Arabic on Arabic pages, the plugin's English on English pages.
+      ] as const).map(([en, ar]) => [en, `(document.documentElement.lang.startsWith("ar")?${ar}:${en})`]),
     ]
     let script = original
     for (const [before, after] of replacements) {
@@ -163,8 +166,32 @@ function adaptUI(component: QuartzComponent): QuartzComponent {
       return cloneElement(footer, { dir: en ? "ltr" : "rtl", class: "kareem-footer" }, [
         h("p", { class: "footer-name" }, en ? "Abdelkareem Elkhateb — AI engineer & Arabic NLP researcher" : "عبدالكريم الخطيب — مهندس ذكاء اصطناعي وباحث في معالجة اللغة العربية"),
         h("ul", { class: "footer-links" }, links.map(([label, href]) => h("li", null, h("a", { href }, label)))),
-        h("p", { class: "kareem-support", dir: "rtl", lang: "ar" }, "يمكنك دعمي بدعوة صادقة!"),
+        en
+          ? h("p", { class: "kareem-support", dir: "ltr", lang: "en" }, "Built with care · Open benchmarks & Arabic NLP")
+          : h("p", { class: "kareem-support", dir: "rtl", lang: "ar" }, "يمكنك دعمي بدعوة صادقة!"),
       ])
+    }) as QuartzComponent, component)
+  }
+  if (component.name === "Breadcrumbs" || (component.name === "ConditionalRender" && String(component.css ?? "").includes(".breadcrumb-container"))) {
+    // English trails start at the English homepage instead of the Arabic root crumb.
+    adapted = Object.assign(((props) => {
+      let crumbs: any = component(props)
+      const en = String(props.fileData.frontmatter?.lang ?? "ar").startsWith("en")
+      if (en && typeof crumbs?.type === "function") crumbs = crumbs.type(crumbs.props) // unwrap the not-index condition
+      if (!en || !crumbs || !Array.isArray(crumbs.props?.children)) return crumbs
+      if (crumbs.props.children.length < 3) return null // the English homepage needs no trail
+      return cloneElement(crumbs, { dir: "ltr" }, crumbs.props.children.slice(1))
+    }) as QuartzComponent, component)
+  }
+  if (component.name === "ExplorerComponent" || component.name === "Explorer") {
+    // The explorer's mapFn ships in the HTML; English pages get English folder labels.
+    const englishMap = `(node) => { if (node.isFolder) { const names = { blog: "Blog", posts: "Posts", til: "TIL", tils: "Notes", courses: "Courses", ds_and_algo: "Data structures & algorithms", dspy: "DSPy", fl: "Federated learning", life_style: "Life & work", math: "Math", minishlab: "MinishLab", ml_life: "Working in ML", mteb_encoding: "Embedding benchmarks", nlp: "NLP", embedding_world: "Embeddings & vector search", sparse_embedding: "Sparse embeddings", on_device: "On-device AI", products_reviews: "Hardware reviews", seo: "SEO", speech_recognition: "Speech recognition", tools_reviews: "Tool reviews", voice: "Voice", lab: "Kobo Lab" }; node.displayName = names[node.slugSegment] ?? node.displayName; } else { const titles = { papers: "Papers", publish: "Projects", about: "About", "blog/feed": "Blog", "til/index": "TIL" }; node.displayName = titles[node.slug] ?? node.displayName; } return node; }`
+    adapted = Object.assign(((props) => {
+      const explorer: any = component(props)
+      const en = String(props.fileData.frontmatter?.lang ?? "ar").startsWith("en")
+      const fns = explorer?.props?.["data-data-fns"]
+      if (!en || typeof fns !== "string") return explorer
+      return cloneElement(explorer, { "data-data-fns": JSON.stringify({ ...JSON.parse(fns), mapFn: englishMap }) })
     }) as QuartzComponent, component)
   }
   if (component.name === "PageTitle") {

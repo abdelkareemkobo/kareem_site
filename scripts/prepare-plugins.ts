@@ -35,7 +35,9 @@ for (const name of await fs.readdir("node_modules/@quartz-community")) {
         let text = await fs.readFile(file, "utf8")
         text = text.replace(marker, `// Site Arabic locale\nconst arabicNotes = ${arabicNotes.toString()};\nvar ar_SA_default = ${js(locale)};\n`)
         if (name === "graph") text = text.replaceAll('"Global Graph"', '"عرض خريطة الروابط كاملة"')
-        if (name === "search") text = text.replaceAll('children: "Search"', 'children: "بحث"')
+        // The search icon's <title> follows the page locale (Arabic pages: بحث, English pages: Search).
+        if (name === "search") text = text.replaceAll('children: "Search"', 'children: i18n(locale).components.search.title')
+        if (name === "explorer") text = text.replace(/(var en_US_default = \{\s*components: \{\s*explorer: \{\s*title: )"Explorer"/, '$1"Browse notes"')
         await fs.writeFile(file, text)
       }
     }
