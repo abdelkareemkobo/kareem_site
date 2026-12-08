@@ -178,6 +178,13 @@ Every unquantized and 4-bit decoder path below matched the exact `64/64` Arabic 
 
 Full desktop receipts, CCD sweeps, and thermal logs: [Kobo Lab · Cohere Transcribe 2 on RTX 5090 + 9950X](/en/lab/cohere-transcribe-2-rtx5090.md).
 
+### Drop-In Optimized GGUFs (Hugging Face Hub)
+
+We also packaged these findings into two drop-in mixed-precision GGUFs at **[Abdelkareem/cohere-transcribe-2.0-nano-gguf](https://huggingface.co/Abdelkareem/cohere-transcribe-2.0-nano-gguf)** for unmodified `transcribe.cpp 0.6.0` and **Hex 3.7.0**:
+
+- **`cohere-transcribe-2.0-nano-BF16enc-Q4Kdec.gguf` (`830 MB`):** Keeps all 840 encoder/aux tensors in pure `BF16` and quantizes only the 75 decoder tensors to `Q4_K_M`. On RTX 5090 CUDA it hits **`18.3 ms` Arabic (`547×`) / `14.0 ms` English (`714×`)** — faster than both official `BF16` (`20.7 / 15.9 ms`) and `Q4_K_M` (`22.1 / 17.4 ms`).
+- **`cohere-transcribe-2.0-nano-OutlierSafe-Q4_K_M.gguf` (`367 MB`):** Keeps only the 14 `2,954×` spike tensors (`enc.blocks.{12,13,19–23}.ff{1,2}.down_proj`) in `BF16` and the rest in `Q4_K_M`, hitting **`253.3 ms` (`39.6×`)** on Ryzen 9 9950X CPU (`16P`).
+
 ---
 
 ## 5. What Applies to Your Machine

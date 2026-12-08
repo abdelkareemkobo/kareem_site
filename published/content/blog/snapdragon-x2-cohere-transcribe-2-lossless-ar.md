@@ -155,6 +155,13 @@ print("top-5:", vals[-5:])
 
 الوصفة الكاملة وقياسات الحرارة: [مختبر كوبو · Cohere Transcribe 2 على RTX 5090 و9950X](/lab/cohere-transcribe-2-rtx5090.md).
 
+### ملفات GGUF محسّنة جاهزة للتشغيل (Hugging Face Hub)
+
+حوّلنا هذه النتائج إلى ملفي GGUF جاهزين للتشغيل المباشر في `transcribe.cpp 0.6.0` و**Hex 3.7.0** على **[Abdelkareem/cohere-transcribe-2.0-nano-gguf](https://huggingface.co/Abdelkareem/cohere-transcribe-2.0-nano-gguf)**:
+
+- **`cohere-transcribe-2.0-nano-BF16enc-Q4Kdec.gguf` (`830 MB`):** يبقي كامل المُشفِّر بـ`BF16` ويُكمِّم المُفكِّك فقط إلى `Q4_K_M`. يحقق على RTX 5090 CUDA **`18.3 ms` عربية (`547×`) / `14.0 ms` إنجليزية (`714×`)** — أسرع من ملفي `BF16` و`Q4_K_M` الرسميين.
+- **`cohere-transcribe-2.0-nano-OutlierSafe-Q4_K_M.gguf` (`367 MB`):** يحمي فقط الأوزان الـ14 ذات قفزة `2,954×` بـ`BF16` والباقي `Q4_K_M`، ويحقق **`253.3 ms` (`39.6×`)** على معالج Ryzen 9 9950X وحده.
+
 ---
 
 ## 5. ما الذي ينطبق على جهازك؟
