@@ -53,6 +53,7 @@
     "blog/snapdragon-x2-cohere-transcribe-2-lossless.md",
     "blog/snapdragon-x2-npu-hybrid-llm.md",
     "blog/voice/arabic_turn_detection.md",
+    "blog/zenbook-a16-linux.md",
     "digital-art/freebuds.md",
     "digital-art/index.md",
     "digital-art/khati.md",
@@ -186,6 +187,7 @@
     "assets/e9efecc5530dc70f17cca2fb.mp4",
     "assets/1a42a263bff0b42f4bebcfd1.jpg",
     "assets/f1203d423b9dac450618e9af.png",
+    "assets/42c11edd5f4a5d8a9cbed752.jpg",
     "assets/d8290a65b4fac9ff5d18b5f4.png",
     "assets/7d6c7c495a61aa6b35ab440b.png",
     "assets/fd10e25d1a17083312f21987.png",
@@ -464,6 +466,11 @@
     {
       "note": "blog/voice/arabic_turn_detection.md",
       "permalink": "/blog/voice/arabic_turn_detection",
+      "section": "blog"
+    },
+    {
+      "note": "blog/zenbook-a16-linux.md",
+      "permalink": "/blog/zenbook-a16-linux",
       "section": "blog"
     },
     {
