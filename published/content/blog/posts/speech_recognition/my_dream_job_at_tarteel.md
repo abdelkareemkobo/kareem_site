@@ -16,7 +16,7 @@ tags:
   - blogging
   - tarteel
   - speech_recognition
-  - machine_learning
+  - machine-learning
   - quran
   - job
 socialImage: /assets/791bb7f14f810938c24a0fcd.webp

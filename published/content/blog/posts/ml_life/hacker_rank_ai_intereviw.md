@@ -15,7 +15,7 @@ tags:
   - note
   - blogging
   - til
-  - "blog/opinion/tech\_"
+  - blog/opinion/tech
 socialImage: /assets/ff31cc27c3f5b38c15b7b1d7.svg
 ---
 

@@ -18,7 +18,6 @@ tags:
   - blog/learn/concept
   - tts
   - nlp
-  - a
 socialImage: /assets/ba4836a0ef21521580bed219.png
 ---
 

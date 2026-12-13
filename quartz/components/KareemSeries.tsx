@@ -24,10 +24,15 @@ interface ReadingPath {
   question: (file: QuartzPluginData) => string | undefined
 }
 
-export function readingPath(files: QuartzPluginData[], id: string, en: boolean): ReadingPath | undefined {
-  const guide = files.find(f => f.frontmatter?.guideFor === id && isEnglish(f) === en && listed(f))
+export function readingPath(files: QuartzPluginData[], id: string, en: boolean, current?: QuartzPluginData): ReadingPath | undefined {
+  // The embedding feed is a broader collection. Only its numbered BM25 posts form a sequence.
+  const collection = id === "embedding"
+  if (collection && current && !Number.isFinite(step(current))) return
+  const guide = files.find(f => (collection ? f.frontmatter?.listing === id :
+    f.frontmatter?.guideFor === id && isEnglish(f) === en) && listed(f))
   if (!guide) return
-  const members = files.filter(f => f.frontmatter?.series === id && !f.frontmatter.listing && listed(f))
+  const members = files.filter(f => f.frontmatter?.series === id && !f.frontmatter.listing && listed(f)
+    && (!collection || Number.isFinite(step(f))))
   // The published Arabic translation is deliberately omitted from the chronological
   // feed. Follow the existing alternate in its place, never list both as stories.
   if (!en && members.some(f => f.slug === cohere)) {

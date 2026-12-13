@@ -2,6 +2,7 @@
 permalink: "/blog/posts/nlp/embedding_world/sparse_embedding/bm25_benchmark_full"
 section: "blog"
 series: "embedding"
+seriesStep: 30
 title: 'BM25 Part 3: Benchmarking Python BM25 Libraries'
 description: 'Benchmarking BM25 implementations: bm25-sparse, rankbm25, numpy vectorization,
   scipy, and plain Python. Find the fastest BM25 for your search use case.'
@@ -13,6 +14,7 @@ date: '2025-12-20'
 tags:
 - blogging
 - embedding
+- bm25
 - qdrant
 socialImage: images/bm25.webp
 ---

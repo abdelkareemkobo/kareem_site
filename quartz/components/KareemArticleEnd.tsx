@@ -1,9 +1,10 @@
 import type { QuartzComponent, QuartzComponentConstructor } from "./types"
 import type { QuartzPluginData } from "../plugins/vfile"
 import { pageURL, readingPath, SeriesEnd } from "./KareemSeries"
+import { isTopic } from "./KareemTags"
 
 const isEnglish = (lang: unknown) => String(lang ?? "ar").startsWith("en")
-const tagsOf = (note: QuartzPluginData) => (Array.isArray(note.frontmatter?.tags) ? note.frontmatter.tags : []).map(String).filter(t => !["blogging", "templates", "til"].includes(t))
+const tagsOf = (note: QuartzPluginData) => (note.frontmatter?.tags ?? []).filter(isTopic)
 
 // Shown after every published article or note: who wrote it, what to read next, how to get in touch.
 export default (() => {
@@ -12,7 +13,7 @@ export default (() => {
     if (!["blog", "til", "lab"].includes(section) || fileData.frontmatter?.listing) return null
     const en = isEnglish(fileData.frontmatter?.lang)
     const series = fileData.frontmatter?.series
-    const path = typeof series === "string" ? readingPath(allFiles, series, en) : undefined
+    const path = typeof series === "string" ? readingPath(allFiles, series, en, fileData) : undefined
     if (section === "lab") return path ? <SeriesEnd path={path} current={fileData} /> : null
     const t = en
       ? { more: "Keep reading", prev: "Previous", next: "Next", bio: "AI engineer and Arabic NLP researcher. I write about embeddings, semantic search, speech and small, fast models.", work: "Open to Arabic NLP and applied AI work —", email: "email me", about: "About me" }
@@ -51,7 +52,10 @@ export default (() => {
       {(prev || next || path) && <nav class="prev-next" aria-label={path ? (en ? "In this series" : "في هذه السلسلة") : (en ? "More articles" : "مقالات أخرى")}>
         {prev && <div class="prev"><small>{en ? "← " : "→ "}{t.prev}</small>{link(prev)}</div>}
         {next && <div class="next"><small>{t.next}{en ? " →" : " ←"}</small>{link(next)}</div>}
-        {!next && path && <div class="next"><a href={en ? "/en/lab/index.html" : "/lab/index.html"}>{en ? "Explore Kobo Lab →" : "تصفّح مختبر كوبو ←"}</a></div>}
+        {!next && path && <div class="next">{series === "embedding"
+          ? <a href={pageURL(String(path.guide.slug))}>More on embeddings and search →</a>
+          : <a href={en ? "/en/lab/index.html" : "/lab/index.html"}>{en ? "Explore Kobo Lab →" : "تصفّح مختبر كوبو ←"}</a>}
+        </div>}
       </nav>}
       <aside class="author-box" aria-label={t.about}>
         <a href={en ? "/en/about.html" : "/about.html"}>{t.about}</a>

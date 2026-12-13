@@ -2,6 +2,7 @@
 permalink: "/blog/posts/nlp/embedding_world/sparse_embedding/bm25_from_scratch"
 section: "blog"
 series: "embedding"
+seriesStep: 10
 title: 'BM25 Search Algorithm: Python Implementation from Scratch'
 description: Learn how BM25 improves search relevance over TF-IDF. This guide covers
   the math and Python code for implementing BM25 ranking from scratch with clear examples.
@@ -13,6 +14,7 @@ date: '2025-12-19'
 tags:
 - blogging
 - embedding
+- bm25
 - qdrant
 socialImage: images/bm25.webp
 ---

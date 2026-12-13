@@ -3,7 +3,7 @@ import { PageTypeDispatcher } from "./quartz/plugins/pageTypes/dispatcher"
 import Navigation from "./quartz/components/KareemNavigation"
 import Listing from "./quartz/components/KareemListing"
 import Contents, { SideContents, RecentSide } from "./quartz/components/KareemContents"
-import Tags, { tagLabel } from "./quartz/components/KareemTags"
+import Tags, { isTopic, tagLabel } from "./quartz/components/KareemTags"
 import ArticleEnd from "./quartz/components/KareemArticleEnd"
 import Home from "./quartz/components/KareemHome"
 import DigitalArt, { DigitalArtGallery, isDigitalArtGallery } from "./quartz/components/KareemDigitalArt"
@@ -283,7 +283,15 @@ for (const slots of [layout.defaults, ...Object.values(layout.byPageType)]) {
   slots.right = [sideContents, recentSide, ...(slots.right ?? []).filter(component => component.name !== "Backlinks")]
   // Topics are useful for further reading, not a prerequisite to starting a post.
   const before = slots.beforeBody ?? []
-  const topics = before.filter(component => component.name === "TagList")
+  const topics = before.filter(component => component.name === "TagList").map(component =>
+    Object.assign(((props) => {
+      const { fileData } = props
+      const meta = fileData.frontmatter
+      if (!meta?.tags?.length) return null
+      const tags = meta.tags.filter(isTopic)
+      if (!tags.length) return null
+      return component({ ...props, fileData: { ...fileData, frontmatter: { ...meta, tags } } })
+    }) as QuartzComponent, component))
   slots.beforeBody = [...before.filter(component => component.name !== "TagList"), contents, home, digitalArt, lab]
   slots.afterBody = [DigitalArtGallery, LabGallery, listing, articleEnd, ...topics, backlinkTree, ...(slots.afterBody ?? [])]
   slots.beforeBody = slots.beforeBody?.map(component => {

@@ -97,6 +97,11 @@ for (const route of JSON.parse(await fs.readFile('migration/legacy-urls.json', '
   if (item) assert(item[0].includes(`<guid isPermaLink="true">${original}</guid>`), `RSS identity changed for ${route.old}`)
 }
 const redirects = await fs.readFile('public/_redirects', 'utf8')
+const historical = JSON.parse(await fs.readFile('migration/historical-redirects.json', 'utf8'))
+for (const { old, current } of historical.filter(route => route.old.startsWith('/tags/'))) {
+  assert(redirects.includes(`${old} ${current} 301!`), `Missing topic redirect: ${old}`)
+  assert(publicFiles.has(current.slice(1)), `Missing destination for ${old}`)
+}
 for (const route of JSON.parse(await fs.readFile('migration/urls.json', 'utf8'))) {
   if (route.redirect) assert(redirects.includes(`${encodeURI(route.old)} ${encodeURI(route.current)} 301`), `Missing redirect for ${route.old}`)
   if (route.redirect && route.old.endsWith('.html') && route.old !== '/index.html') {
@@ -140,6 +145,10 @@ assert.equal(Object.keys(navigation).length, manifest.notes.length)
 assert(Object.values(navigation).every(n => !('content' in n) && !('richContent' in n)), 'Navigation must not download article bodies')
 assert(Object.values(search).every(n => !('richContent' in n)), 'Search must not duplicate full HTML')
 assert(Object.values(search).some(n => n.content?.length > 100), 'Full-text search must retain article text')
+for (const { old } of historical.filter(route => route.old.startsWith('/tags/'))) {
+  const tag = old.slice('/tags/'.length, -'.html'.length)
+  assert(!Object.values(search).some(note => note.tags?.includes(tag)), `Redirect would hide new notes tagged ${tag}`)
+}
 const postscript = await fs.readFile('public/postscript.js', 'utf8')
 // English strings may only survive inside the page-language switch (Arabic pages get Arabic, English pages English).
 const untranslated = postscript.replace(/lang\.startsWith\("ar"\)\?"[^"]*":"[^"]*"/g, '')

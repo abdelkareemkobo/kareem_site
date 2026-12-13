@@ -15,7 +15,7 @@ tags:
 - note
 - blogging
 - til
-- blog/review/book 
+- blog/review/book
 socialImage: images/vector_database_book.webp
 ---
 

@@ -1,6 +1,7 @@
 ---
 section: blog
 series: embedding
+seriesStep: 20
 title: BM25 Explained Part 2 | Qdrant hybrid search for real estate
 description: >-
   Step-by-step guide to building a bilingual hybrid search system using Qdrant
@@ -14,6 +15,7 @@ date: '2025-12-19'
 tags:
   - blogging
   - embedding
+  - bm25
   - qdrant
   - sparse
 socialImage: /assets/4f6c3d8a4dd655aaaf454094.webp

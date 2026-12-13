@@ -15,7 +15,7 @@ tags:
 - note
 - blogging
 - til
-- blog/opinion/tech 
+- blog/opinion/tech
 socialImage: images/hackerank.svg
 ---
 

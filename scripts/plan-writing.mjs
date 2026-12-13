@@ -2,9 +2,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 import matter from 'gray-matter'
+import internalTags from '../data/internal-tags.json' with { type: 'json' }
 
 const usage = 'Usage: bun run plan:writing [path-to-markdown] [--json]'
-const internal = new Set(['publish', 'note', 'projects', 'idea_forge', 'blogging', 'til'])
 const common = new Set(`the and for are was with from that this into how why what when where who your you our not can
   use using used without about more than one two first new today learned guide introduction building running
   work writing blog post notes project review test testing code learning data machine model models language
@@ -22,7 +22,8 @@ function readNote(file) {
 
 function topics(tags) {
   const values = Array.isArray(tags) ? tags : [tags]
-  return [...new Set(values.filter(tag => typeof tag === 'string' && tag && !internal.has(tag)))]
+  return [...new Set(values.filter(tag => typeof tag === 'string').map(tag => tag.trim())
+    .filter(tag => tag && !internalTags.includes(tag.toLowerCase())))]
 }
 
 const dateOf = date => date instanceof Date ? date.toISOString().slice(0, 10) : date
@@ -134,7 +135,7 @@ function review(items, file, root) {
     paired.find(item => item.lang === lang) ?? paired[0] ?? ranked.find(item => item.section === 'lab') ?? null
   const following = grouped.filter(item => item.section !== 'lab' && item.seriesStep > step)
     .sort((a, b) => a.seriesStep - b.seriesStep || Number(b.lang === lang) - Number(a.lang === lang))
-  const next = following[0] ?? reads[1] ?? reads[0] ?? null
+  const next = following[0] ?? (grouped.length ? null : reads[1] ?? reads[0] ?? null)
   const link = item => item && ({ title: item.title, url: item.url, lang: item.lang })
   return { series, tags, related: reads.filter(item => item !== next).slice(0, 3).map(link), recipe: link(recipe), next: link(next), checks }
 }

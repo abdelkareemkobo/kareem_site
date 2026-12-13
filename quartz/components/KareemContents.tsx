@@ -41,8 +41,7 @@ export default (() => {
     const archiveTitle = note ? (en ? "Short notes" : "ملاحظات قصيرة") : (en ? "Writing" : "المقالات")
     const archiveURL = `${archive}.html${en ? "#en" : ""}`
     const series = fileData.frontmatter?.series
-    const path = typeof series === "string" ? readingPath(allFiles, series, en) : undefined
-    // The embeddings series has a collection rather than a numbered reading guide.
+    const path = typeof series === "string" ? readingPath(allFiles, series, en, fileData) : undefined
     const guide = path?.guide ?? (series === "embedding" ? allFiles.find(f => f.frontmatter?.listing === series && f.frontmatter.publish) : undefined)
     const index = path?.stories.findIndex(f => f.slug === fileData.slug) ?? -1
     const number = (n: number) => en ? n : n.toLocaleString("ar-EG")

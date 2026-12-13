@@ -14,7 +14,7 @@ tags:
   - note
   - blogging
   - til
-  - "blog/review/book\_"
+  - blog/review/book
 socialImage: /assets/ff9b4306e6cb99d40b96f173.webp
 ---
 

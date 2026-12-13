@@ -351,6 +351,46 @@
     "redirect": true
   },
   {
+    "old": "/tags/machine_learning.html",
+    "current": "/tags/machine-learning.html",
+    "redirect": true
+  },
+  {
+    "old": "/tags/local_llm.html",
+    "current": "/tags/local-llm.html",
+    "redirect": true
+  },
+  {
+    "old": "/tags/blog/learn/concept-.html",
+    "current": "/tags/blog/learn/concept.html",
+    "redirect": true
+  },
+  {
+    "old": "/tags/blog/learn/journey-.html",
+    "current": "/tags/blog/learn/journey.html",
+    "redirect": true
+  },
+  {
+    "old": "/tags/blog/opinion/tech-.html",
+    "current": "/tags/blog/opinion/tech.html",
+    "redirect": true
+  },
+  {
+    "old": "/tags/blog/review/book-.html",
+    "current": "/tags/blog/review/book.html",
+    "redirect": true
+  },
+  {
+    "old": "/tags/a.html",
+    "current": "/tags/tts.html",
+    "redirect": true
+  },
+  {
+    "old": "/tags/templates.html",
+    "current": "/blog/voice/arabic_turn_detection.html",
+    "redirect": true
+  },
+  {
     "old": "/lab/learn/index.html",
     "current": "/lab/index.html",
     "redirect": true

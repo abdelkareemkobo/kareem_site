@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises'
+import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawn } from 'node:child_process'
@@ -76,7 +77,11 @@ export async function finish(manifest, options = {}) {
   const urls = legacy.filter(route => manifest.notes.includes(route.current.slice(1).replace(/\.html$/, '.md'))).map(route => ({ ...route, redirect: route.old !== route.current }))
   let historical = []
   try { historical = JSON.parse(await fs.readFile(path.join(migration, 'historical-redirects.json'), 'utf8')) } catch {}
-  for (const route of historical) if (route.current === '/' || manifest.notes.includes(route.current.slice(1).replace(/\.html$/, '.md'))) urls.push({ ...route, redirect: true })
+  for (const route of historical) {
+    // Topic collections are generated pages, not notes in the vault manifest.
+    const target = route.current === '/' ? 'index.html' : route.current.slice(1)
+    if (existsSync(path.join(output, target))) urls.push({ ...route, redirect: true })
+  }
   if (manifest.notes.includes('blog/feed.md')) {
     for (const old of ['/blog/', '/blog/index.html', '/blog.html']) urls.push({ old, current: '/blog/feed.html', redirect: true })
   }

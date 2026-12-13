@@ -11,7 +11,8 @@ dir: rtl
 date: '2026-08-28'
 modified: '2026-08-28'
 tags:
-  - templates
+  - arabic-nlp
+  - speech_recognition
   - blogging
   - til
 socialImage: /assets/f1203d423b9dac450618e9af.png

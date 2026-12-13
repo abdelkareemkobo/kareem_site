@@ -1,6 +1,7 @@
 ---
 section: blog
 series: embedding
+seriesStep: 30
 title: 'BM25 Part 3: Benchmarking Python BM25 Libraries'
 description: >-
   Benchmarking BM25 implementations: bm25-sparse, rankbm25, numpy vectorization,
@@ -13,6 +14,7 @@ date: '2025-12-20'
 tags:
   - blogging
   - embedding
+  - bm25
   - qdrant
 socialImage: /assets/3ab4fcaf08eb27a74f281da0.webp
 ---

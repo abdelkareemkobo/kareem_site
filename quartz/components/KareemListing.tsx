@@ -44,7 +44,7 @@ function storyLabel(note: QuartzPluginData, en: boolean) {
   return [topic, kind, language].filter(Boolean).join(" · ")
 }
 
-function Series({ files, entries, en }: { files: QuartzPluginData[]; entries: QuartzPluginData[]; en: boolean }) {
+function Series({ files, en }: { files: QuartzPluginData[]; en: boolean }) {
   const block = (guide: QuartzPluginData, title: string, subtitle: string, stories: QuartzPluginData[],
     question?: (story: QuartzPluginData) => string | undefined) => {
     if (!stories.length) return null
@@ -72,19 +72,14 @@ function Series({ files, entries, en }: { files: QuartzPluginData[]; entries: Qu
   }
   const guides = files.filter(f => f.frontmatter?.guideFor && published(f) && !f.frontmatter.unlisted &&
     isEnglish(f.frontmatter.lang) === en)
-  // The embeddings hub already curates the BM25 posts in reading order.
-  const hub = files.find(f => f.frontmatter?.listing === "embedding" && published(f) && !f.frontmatter.unlisted)
-  const order: readonly string[] | undefined = hub?.links
-  const bm25 = entries.filter(f => f.frontmatter?.series === "embedding" && /^BM25\b/i.test(f.frontmatter.title))
-    .sort((a, b) => (order?.indexOf(String(a.slug)) ?? -1) - (order?.indexOf(String(b.slug)) ?? -1) ||
-      date(a).localeCompare(date(b)))
+  const bm25 = readingPath(files, "embedding", en)
   return <div data-edition={en ? "en" : "ar"} lang={en ? "en" : "ar"} dir={en ? "ltr" : "rtl"}>
     {guides.map(guide => {
       const path = readingPath(files, String(guide.frontmatter?.guideFor), en)
       return path && block(guide, guide.frontmatter!.title, en ? "Reading guide & lab notes" : "دليل القراءة وملاحظات المختبر", path.stories, path.question)
     })}
-    {hub && block(hub, en ? "Search with BM25" : "البحث باستخدام BM25",
-      en ? "Python · Arabic and English" : "بايثون · العربية والإنجليزية", bm25)}
+    {bm25 && block(bm25.guide, en ? "Search with BM25" : "البحث باستخدام BM25",
+      en ? "Python · Arabic and English search" : "البحث بالعربية والإنجليزية · الشرح بالإنجليزية", bm25.stories)}
   </div>
 }
 
@@ -172,8 +167,8 @@ export default (() => {
           <a href="#archive" data-view="archive">{copy("Archive", "الأرشيف")} {arrow}</a>
         </nav>
         <div id="series">
-          <Series files={allFiles} entries={entries} en={false} />
-          <Series files={allFiles} entries={entries} en={true} />
+          <Series files={allFiles} en={false} />
+          <Series files={allFiles} en={true} />
         </div>
       </>}
       {notes && <p data-edition="en" class="writing-intro">Small experiments, tools and things I learned while working.</p>}

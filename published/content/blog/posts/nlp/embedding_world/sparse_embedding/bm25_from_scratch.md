@@ -1,6 +1,7 @@
 ---
 section: blog
 series: embedding
+seriesStep: 10
 title: 'BM25 Search Algorithm: Python Implementation from Scratch'
 description: >-
   Learn how BM25 improves search relevance over TF-IDF. This guide covers the
@@ -14,6 +15,7 @@ date: '2025-12-19'
 tags:
   - blogging
   - embedding
+  - bm25
   - qdrant
 socialImage: /assets/3ab4fcaf08eb27a74f281da0.webp
 ---

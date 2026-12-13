@@ -163,7 +163,7 @@ function catalogue(en: boolean, stats: Stats): Project[] {
       name: "Bojji & Zarra",
       task: en ? "Find related sentences" : "البحث عن جمل متقاربة في المعنى",
       description: en ? "Static Arabic embeddings for CPU search. Compare similarity and retrieval results before choosing a model." : "نماذج تضمين ثابتة للعربية تعمل على المعالج المركزي. قارن نتائج التشابه والاسترجاع قبل اختيار النموذج.",
-      links: [["Bojji", modelURL(bojjiId)], ["Zarra", modelURL(zarraId)], [en ? "Evaluation" : "التقييم", "/blog/posts/minishlab/blog_zaraah.html"]],
+      links: [["Bojji", modelURL(bojjiId)], ["Zarra", modelURL(zarraId)], [en ? "Evaluation" : "التقييم بالإنجليزية", "/blog/posts/minishlab/blog_zaraah.html"]],
       downloads: (stats.models?.[bojjiId] ?? 0) + (stats.models?.[zarraId] ?? 0),
       snippet: {
         title: en ? "Try Zarra in Python" : "جرّب Zarra باستخدام بايثون", lang: "Python",
@@ -177,7 +177,7 @@ vectors = model.encode(["مرحباً بالعالم"])`,
       name: "Gemma Arabic tools",
       task: en ? "Call a tool in Arabic" : "استدعاء الأدوات بالعربية",
       description: en ? "A Gemma 3 fine-tune that searches with grep instead of a vector database." : "ضبطت Gemma 3 للبحث باستخدام grep بدلًا من قاعدة بيانات متجهات.",
-      links: [[en ? "GGUF & adapter" : "ملفات GGUF والمحوّل", modelURL(gemmaId)], [en ? "Method" : "الطريقة", "/blog/posts/nlp/gemma_tool_calling.html"]],
+      links: [[en ? "GGUF & adapter" : "ملفات GGUF والمحوّل", modelURL(gemmaId)], [en ? "Method" : "الطريقة بالإنجليزية", "/blog/posts/nlp/gemma_tool_calling.html"]],
       downloads: stats.models?.[gemmaId],
       snippet: {
         title: en ? "Load the adapter with llama.cpp" : "شغّل المحوّل باستخدام llama.cpp", lang: "Bash",
@@ -190,7 +190,7 @@ llama-cli -m gemma-ar/gemma-3-1b-it.Q4_K_M.gguf \\
       name: "HyperRun",
       task: en ? "Search documentation" : "البحث في التوثيق",
       description: en ? "A self-hosted question box for documentation sites, with ColGrep for code search." : "أداة تستضيفها على خادمك للإجابة عن أسئلة زوّار موقع التوثيق، وتستخدم ColGrep للبحث في الكود.",
-      links: [[source, hyperrun], [en ? "Walkthrough" : "الشرح", "/blog/posts/nlp/embedding_world/hyperrun.html"]],
+      links: [[source, hyperrun], [en ? "Walkthrough" : "الشرح بالإنجليزية", "/blog/posts/nlp/embedding_world/hyperrun.html"]],
       stars: stats.repos?.hyperrun,
       snippet: { title: en ? "Set up HyperRun" : "إعداد HyperRun", lang: "Bash", code: `git clone ${hyperrun}\ncd hyperrun && uv sync` },
     },
@@ -206,7 +206,10 @@ llama-cli -m gemma-ar/gemma-3-1b-it.Q4_K_M.gguf \\
       name: "Kobo Lab",
       task: en ? "Compare local inference runs" : "مقارنة أداء النماذج محليًا",
       description: en ? "Compare my results on a Snapdragon laptop and an RTX 5090, then try the public commands." : "قارن قياساتي على لابتوب بمعالج Snapdragon وبطاقة RTX 5090، وجرّب الأوامر المتاحة.",
-      links: [[en ? "Kobo Lab" : "مختبر كوبو", en ? "/en/lab/index.html" : "/lab/index.html"]],
+      links: [
+        [en ? "Compare runs" : "قارن النتائج", en ? "/en/lab/index.html" : "/lab/index.html"],
+        [en ? "How I ran the models" : "كيف شغّلت النماذج؟", en ? "/en/local-ai.html" : "/local-ai.html"],
+      ],
     },
     {
       name: "Arabic font search",

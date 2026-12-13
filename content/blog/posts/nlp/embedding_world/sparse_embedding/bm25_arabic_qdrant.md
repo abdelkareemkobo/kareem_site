@@ -2,6 +2,7 @@
 permalink: "/blog/posts/nlp/embedding_world/sparse_embedding/bm25_arabic_qdrant"
 section: "blog"
 series: "embedding"
+seriesStep: 20
 title: BM25 Explained Part 2 | Qdrant hybrid search for real estate
 description: Step-by-step guide to building a bilingual hybrid search system using
   Qdrant and BM25. Learn how to optimize real estate search with n-grams and RRF fusion.
@@ -13,6 +14,7 @@ date: '2025-12-19'
 tags:
 - blogging
 - embedding
+- bm25
 - qdrant
 - sparse
 socialImage: images/xbites_chat.webp

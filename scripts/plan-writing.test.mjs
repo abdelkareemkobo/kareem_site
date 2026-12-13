@@ -46,6 +46,20 @@ test('a legacy tag alias does not displace the draft’s chosen spelling', async
   assert.deepEqual(planWriting(root, file).tags, ['machine-learning'])
 })
 
+test('same-day articles follow the series order without looping back to an earlier part', async t => {
+  const meta = { series: 'embedding', date: '2025-12-19', tags: ['bm25', 'blog/status/draft', 'idea_Forge'] }
+  const root = await fixture(t, {
+    benchmark: { ...meta, seriesStep: 30 },
+    basics: { ...meta, seriesStep: 10 },
+    hybrid: { ...meta, seriesStep: 20 },
+  })
+  const review = name => planWriting(root, path.join(root, 'content', `${name}.md`))
+  assert.equal(review('basics').next.url, '/hybrid.html')
+  assert.equal(review('hybrid').next.url, '/benchmark.html')
+  assert.equal(review('benchmark').next, null)
+  assert.deepEqual(planWriting(root).items[0].tags, ['bm25'])
+})
+
 test('an Arabic draft can find a technical series and the Arabic recipe without suggesting itself', async t => {
   const story = { series: 'acceleration', tags: ['qwen4', 'llama-cpp'], title: 'Qwen4 on llama.cpp' }
   const root = await fixture(t, {
