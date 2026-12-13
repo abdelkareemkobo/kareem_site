@@ -2,6 +2,7 @@ import { QuartzComponent, QuartzComponentConstructor } from "./types"
 import type { QuartzPluginData } from "../plugins/vfile"
 import { pageURL, readingPath, SeriesGuide, translations } from "./KareemSeries"
 import { coverArt } from "./KareemCover"
+import { TelegramNote } from "./KareemTelegram"
 import fs from "node:fs"
 import path from "node:path"
 
@@ -126,6 +127,7 @@ export default (() => {
         <p>{english
           ? <><a href="/blog/feed.html#en">All articles</a> · <a href="/til/index.html#en">Short notes</a></>
           : <><a href="/blog/feed.html">جميع المقالات</a> · <a href="/til/index.html">الملاحظات القصيرة</a></>}</p>
+        <TelegramNote en={english} />
         {videos.length > 0 && <div class="home-videos">
           <h2>{english ? "On YouTube" : "على يوتيوب"}</h2>
           <div class="video-grid">{videos.map(v => <a class="vcard" href={`https://www.youtube.com/watch?v=${v.id}`}>

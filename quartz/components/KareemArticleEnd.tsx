@@ -2,6 +2,7 @@ import type { QuartzComponent, QuartzComponentConstructor } from "./types"
 import type { QuartzPluginData } from "../plugins/vfile"
 import { pageURL, readingPath, SeriesEnd } from "./KareemSeries"
 import { isTopic } from "./KareemTags"
+import { TelegramNote } from "./KareemTelegram"
 
 const isEnglish = (lang: unknown) => String(lang ?? "ar").startsWith("en")
 const tagsOf = (note: QuartzPluginData) => (note.frontmatter?.tags ?? []).filter(isTopic)
@@ -60,6 +61,7 @@ export default (() => {
       <aside class="author-box" aria-label={t.about}>
         <a href={en ? "/en/about.html" : "/about.html"}>{t.about}</a>
         <p>{t.bio}</p>
+        <TelegramNote en={en} />
         <p>{t.work} <a href="mailto:kareem01095134688@gmail.com">{t.email}</a> · <a href="https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/">LinkedIn</a> · <a href="https://www.youtube.com/@abdelkareemai">YouTube</a></p>
       </aside>
     </section>

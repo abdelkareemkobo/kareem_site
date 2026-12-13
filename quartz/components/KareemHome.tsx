@@ -5,6 +5,7 @@ import type { ComponentChildren } from "preact"
 import { visit } from "unist-util-visit"
 import type { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { pageURL, readingPath, SeriesFeature } from "./KareemSeries"
+import { TelegramNote } from "./KareemTelegram"
 
 // Public Hugging Face, GitHub and YouTube data refreshed by scripts/site-stats.mjs.
 
@@ -418,6 +419,7 @@ export default (() => {
       const en = slug === "en/about"
       return <div class="home about-page" dir={en ? "ltr" : "rtl"}>
         <p class="projects-intro">{en ? "I build smaller, faster Arabic models and AI systems that are used in real products. My interests are text embeddings, semantic search, on-device AI and Arabic speech recognition." : "أعمل على بناء نماذج عربية أصغر وأسرع، وأنظمة ذكاء اصطناعي تُستخدم في منتجات حقيقية. تدور اهتماماتي حول نماذج التضمين، والبحث الدلالي، وتشغيل النماذج على الأجهزة، والتعرّف على الكلام العربي."}</p>
+        <TelegramNote en={en} />
         {journeySection(en)}
       </div>
     }

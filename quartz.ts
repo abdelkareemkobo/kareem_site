@@ -1,6 +1,7 @@
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
 import { PageTypeDispatcher } from "./quartz/plugins/pageTypes/dispatcher"
 import Navigation from "./quartz/components/KareemNavigation"
+import { telegramURL } from "./quartz/components/KareemTelegram"
 import Listing from "./quartz/components/KareemListing"
 import Contents, { SideContents, RecentSide } from "./quartz/components/KareemContents"
 import Tags, { isTopic, tagLabel } from "./quartz/components/KareemTags"
@@ -221,7 +222,15 @@ function adaptUI(component: QuartzComponent): QuartzComponent {
       const footer = component(props)
       if (!footer) return null
       const en = String(props.fileData.frontmatter?.lang ?? "ar").startsWith("en")
-      const links: [string, string][] = [[en ? "Email" : "البريد", "mailto:kareem01095134688@gmail.com"], ["LinkedIn", "https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/"], ["GitHub", "https://github.com/abdelkareemkobo"], ["Google Scholar", "https://scholar.google.com/citations?user=lF1wxvcAAAAJ"], ["YouTube", "https://www.youtube.com/@abdelkareemai"], ["RSS", "/index.xml"]]
+      const links: [string, string][] = [
+        [en ? "Email" : "البريد", "mailto:kareem01095134688@gmail.com"],
+        ["LinkedIn", "https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/"],
+        ["GitHub", "https://github.com/abdelkareemkobo"],
+        ["Google Scholar", "https://scholar.google.com/citations?user=lF1wxvcAAAAJ"],
+        ["YouTube", "https://www.youtube.com/@abdelkareemai"],
+        ["Telegram", telegramURL],
+        ["RSS", "/index.xml"],
+      ]
       return cloneElement(footer, { dir: en ? "ltr" : "rtl", class: "kareem-footer" }, [
         h("ul", { class: "footer-links" }, [
           [en ? "Short notes" : "ملاحظات قصيرة", en ? "/til/index.html#en" : "/til/index.html"],
