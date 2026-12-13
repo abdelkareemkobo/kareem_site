@@ -4,14 +4,71 @@ const press = (group: Element, target: Element, selector: string) =>
   group.querySelectorAll(selector).forEach(b => b.setAttribute("aria-pressed", String(b === target)))
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 
-// Hub hardware filter.
-document.querySelectorAll<HTMLElement>(".lab-filter").forEach(bar => bar.addEventListener("click", e => {
-  const b = e.target instanceof Element ? e.target.closest<HTMLButtonElement>("[data-lab-filter]") : null
-  if (!b) return
-  press(bar, b, "[data-lab-filter]")
-  const f = b.dataset.labFilter!
-  document.querySelectorAll<HTMLElement>(".lab-card, .lab-hw").forEach(c => { c.hidden = f !== "all" && c.dataset.hw !== f })
-}))
+// The static hub contains every experiment and its links. The desktop list and
+// mobile picker share a recipe slug, including across history and translations.
+document.querySelectorAll<HTMLElement>(".lab-hub").forEach(hub => {
+  const machines = [...hub.querySelectorAll<HTMLButtonElement>("[data-lab-filter]")]
+  const runs = [...hub.querySelectorAll<HTMLButtonElement>("[data-lab-run]")]
+  const panels = hub.querySelectorAll<HTMLElement>("[data-lab-panel]")
+  const hardware = hub.querySelectorAll<HTMLElement>(".lab-machine [data-hw], .lab-hw")
+  const picker = hub.querySelector<HTMLSelectElement>(".lab-picker select")!
+  const options = [...picker.options]
+  const translation = document.querySelector<HTMLAnchorElement>("a.lang-switch[hreflang]")
+  let current: HTMLButtonElement | undefined
+
+  function select(run: HTMLButtonElement, navigate = true) {
+    if (current === run) return
+    const { hw, labRun } = run.dataset
+    if (current?.dataset.hw !== hw) {
+      machines.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.labFilter === hw)))
+      hardware.forEach(el => { el.hidden = el.dataset.hw !== hw })
+      runs.forEach(b => { b.hidden = b.dataset.hw !== hw })
+      picker.replaceChildren(...options.filter(option => option.dataset.hw === hw))
+    }
+    current = run
+    press(hub, run, "[data-lab-run]")
+    picker.value = labRun!
+    panels.forEach(el => { el.hidden = el.id !== labRun })
+    if (translation) translation.hash = labRun!
+    if (navigate) history.pushState(null, "", `#${labRun}`)
+  }
+
+  function fromURL() {
+    select(runs.find(b => b.dataset.labRun === location.hash.slice(1)) ?? runs[0], false)
+  }
+  fromURL()
+  hub.dataset.js = ""
+  window.addEventListener("hashchange", fromURL)
+  picker.addEventListener("change", () => select(runs.find(b => b.dataset.labRun === picker.value)!))
+  runs.forEach(b => b.addEventListener("click", () => select(b)))
+  machines.forEach(machine => machine.addEventListener("click", () => {
+    const hw = machine.dataset.labFilter
+    select(runs.find(b => b.dataset.hw === hw && b.dataset.model === current?.dataset.model)
+      ?? runs.find(b => b.dataset.hw === hw)!)
+  }))
+
+  // Natural Tab/Space/Enter still work. Arrow keys move along each control group.
+  hub.addEventListener("keydown", event => {
+    const target = event.target
+    if (!(target instanceof HTMLButtonElement) || event.altKey || event.ctrlKey || event.metaKey) return
+    const horizontal = machines.includes(target)
+    const buttons = horizontal ? machines : runs.filter(b => !b.hidden)
+    const index = buttons.indexOf(target)
+    if (index < 0) return
+    const rtl = document.documentElement.dir === "rtl"
+    const next = horizontal ? (rtl ? "ArrowLeft" : "ArrowRight") : "ArrowDown"
+    const prev = horizontal ? (rtl ? "ArrowRight" : "ArrowLeft") : "ArrowUp"
+    let to: number
+    if (event.key === next) to = (index + 1) % buttons.length
+    else if (event.key === prev) to = (index + buttons.length - 1) % buttons.length
+    else if (event.key === "Home") to = 0
+    else if (event.key === "End") to = buttons.length - 1
+    else return
+    event.preventDefault()
+    buttons[to].focus()
+    buttons[to].click()
+  })
+})
 
 // Silicon diagram: one state at a time. Showing a state restarts its CSS lane animation.
 document.querySelectorAll<HTMLElement>("[data-lab-viz]").forEach(fig => {

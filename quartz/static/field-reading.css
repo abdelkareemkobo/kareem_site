@@ -1,0 +1,235 @@
+/* Quartz owns the title and date. Keep them in the same grid as the reading guide. */
+#quartz-body .page-header > .popover-hint:has(> .reading-prelude) {
+  --lead-space: clamp(32px, 4vw, 54px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  font-family: var(--headerFont);
+  color: var(--ed-ink);
+}
+#quartz-body .article-title bdi { white-space: nowrap; }
+#quartz-body .page-header > .popover-hint:has(> .reading-specimen) {
+  grid-template-columns: minmax(0, 59fr) minmax(0, 35fr);
+  column-gap: 6%;
+}
+.reading-prelude, .reading-context {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: calc(-1 * var(--field-pad));
+  padding-inline: var(--field-pad);
+  font-size: .9375rem;
+  line-height: 1.5;
+  gap: 12px 24px;
+}
+.reading-prelude {
+  grid-row: 1;
+  border-bottom: var(--field-rule);
+  padding-block: 17px;
+  margin-bottom: var(--lead-space);
+}
+.reading-prelude .reading-position, .reading-prelude > a:last-child { white-space: nowrap; }
+#quartz-body :is(.reading-prelude, .reading-context, .reading-specimen, .article-end) a {
+  color: inherit;
+  font-weight: inherit;
+  background: none;
+  text-decoration: none;
+}
+#quartz-body :is(.reading-prelude > a:last-child, .reading-context a:not(.reading-author), .author-box a) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--ed-muted);
+}
+#quartz-body :is(.reading-prelude, .reading-context, .reading-specimen, .article-end) :is(a, summary):hover {
+  color: var(--ed-accent);
+  text-decoration-color: currentColor;
+}
+#quartz-body :is(.reading-prelude, .reading-context, .reading-specimen, .article-end, .kareem-contents) :focus-visible {
+  outline: 2px solid var(--ed-accent);
+  outline-offset: 4px;
+}
+#quartz-body .popover-hint:has(> .reading-prelude) > .content-meta {
+  grid-area: 2 / 1;
+  align-self: end;
+  flex-wrap: wrap;
+  margin: 0 0 17px;
+}
+#quartz-body .popover-hint:has(> .reading-prelude) > .article-title {
+  grid-area: 3 / 1;
+  margin: 0;
+  max-width: 25ch;
+}
+#quartz-body .reading-scope {
+  grid-area: 4 / 1;
+  align-self: start;
+  margin: 18px 0 0;
+  padding-inline-start: 15px;
+  border-inline-start: 2px solid var(--ed-accent);
+  color: var(--ed-muted);
+  font: 400 1rem/1.57 var(--headerFont);
+  text-wrap: pretty;
+}
+#quartz-body .reading-scope:lang(ar) { line-height: 1.78; }
+
+/* The specimen stays left-to-right so the wave, seek direction and elapsed time agree. */
+.reading-specimen {
+  grid-area: 2 / 2 / 5;
+  align-self: center;
+  margin: 0;
+  min-width: 0;
+  color: var(--ed-muted);
+  font: 400 .6875rem/1.6 var(--mono);
+}
+.reading-specimen figcaption, .specimen-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+.reading-specimen figcaption { text-transform: uppercase; letter-spacing: .075em; }
+.reading-specimen audio[controls] { width: 100%; margin-block: 14px; }
+.specimen-player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-block: 14px;
+  background: radial-gradient(var(--ed-line) .78px, transparent .9px) 0 0 / 10px 10px;
+  color: var(--ed-ink);
+}
+.specimen-wave { flex: 1; height: 135px; min-width: 0; }
+.specimen-player button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--ed-ink);
+  color: var(--ed-paper);
+  cursor: pointer;
+}
+.specimen-player button:hover { background: var(--ed-accent); }
+.specimen-player button svg { fill: currentColor; width: 44%; }
+.specimen-controls input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--ed-accent);
+  height: 25px;
+  cursor: pointer;
+}
+.specimen-caption a { display: inline-block; padding-block: 5px; }
+.specimen-caption a:lang(ar), .reading-specimen :is(summary, [role="status"]):lang(ar) { font: 400 .9rem/1.6 var(--headerFont); }
+.reading-specimen [role="status"]:not(:empty) { display: block; font-size: .875rem; color: var(--ed-accent); }
+.reading-specimen details p { margin: .5rem 0 0; color: var(--ed-text); font: 400 1rem/1.7 var(--headerFont); }
+.reading-context summary, .reading-specimen summary { cursor: pointer; width: fit-content; padding-block: 4px; }
+.reading-context summary::marker, .reading-specimen summary::marker { color: var(--ed-accent); }
+
+.reading-context {
+  grid-row: 6;
+  flex-wrap: wrap;
+  margin-top: var(--lead-space);
+  border-top: var(--field-rule);
+  padding-top: 28px;
+}
+#quartz-body .reading-author { display: inline-flex; align-items: center; gap: 11px; font-weight: 550; font-size: 1rem; }
+.reading-author img { border-radius: 50%; object-fit: cover; margin: 0; width: 36px; height: 36px; }
+.reading-context details a { display: block; padding-block: 6px; }
+#quartz-body .popover-hint:has(> .reading-prelude) > .kareem-contents {
+  grid-area: 7 / 1 / auto / -1;
+  margin-block-start: 20px;
+  border-block: var(--field-rule);
+}
+#quartz-body .side-col { font-family: var(--headerFont); overflow-wrap: anywhere; }
+#quartz-body .side-col .toc-side-title, #quartz-body .article-end :is(h2, small) {
+  font: 400 .6875rem/1.6 var(--mono);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  color: var(--ed-accent);
+}
+#quartz-body .side-col .toc-side-title:lang(ar), #quartz-body .article-end :is(h2, small):lang(ar), #quartz-body .recent-all:lang(ar) {
+  font: 500 .9375rem/1.65 var(--headerFont);
+  letter-spacing: 0;
+}
+
+.article-end {
+  font: 400 1rem/1.55 var(--headerFont);
+  color: var(--ed-ink);
+  margin-block: 40px 8px;
+  overflow-wrap: anywhere;
+}
+.article-end .related h2 { border: 0; margin: 0 0 .8rem; }
+.article-end .related ul { list-style: none; margin: 0; padding: 0; }
+.article-end .related li { border-top: 1px solid var(--ed-line); margin: 0; }
+.article-end .related a { display: block; padding-block: 14px; }
+.article-end .prev-next {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px 32px;
+  border-top: var(--field-rule);
+  padding-block: 24px;
+}
+.article-end .prev-next > div { flex: 0 1 48%; }
+.article-end .next { text-align: end; margin-inline-start: auto; }
+.article-end small { display: block; margin-bottom: 6px; }
+.article-end .author-box {
+  border-top: var(--field-rule);
+  color: var(--ed-muted);
+  padding-block: 24px;
+  font-size: .9375rem;
+}
+.article-end .author-box > a { color: var(--ed-ink); }
+.article-end .author-box p { margin: .55rem 0 0; font: inherit; color: inherit; }
+
+#quartz-body article .article-plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin: 1.4em 0;
+  padding-block: 14px;
+  border-block: var(--field-rule);
+}
+#quartz-body article .article-plate img {
+  width: min(78%, 260px);
+  height: auto;
+  margin: 0 auto;
+  border-radius: 0;
+}
+#quartz-body article .article-plate figcaption {
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font: 400 .95rem/1.6 var(--headerFont);
+  color: var(--ed-muted);
+}
+#quartz-body article .article-plate figcaption::first-line { font-weight: 600; color: var(--ed-ink); }
+@media (min-width: 561px) {
+  #quartz-body article .article-plate { grid-template-columns: 48% minmax(0, 1fr); column-gap: 5%; }
+  #quartz-body article .article-plate img { width: 100%; }
+  #quartz-body article .article-plate figcaption { text-align: start; font-size: 1rem; }
+}
+
+@media (max-width: 740px) {
+  #quartz-body .page-header > .popover-hint:has(> .reading-prelude) {
+    --lead-space: 28px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reading-prelude { font-size: .875rem; gap: 8px; padding-block: 12px; }
+  #quartz-body .popover-hint:has(> .reading-prelude) > .content-meta { margin-bottom: 13px; }
+  #quartz-body .reading-scope { margin-top: 14px; font-size: .9375rem; }
+  .reading-specimen { grid-area: 5 / 1; margin-top: 24px; }
+  .specimen-player { margin-block: 0; }
+  .specimen-wave { height: 84px; }
+  .specimen-player button { width: 44px; height: 44px; }
+  .reading-context { margin-top: 22px; padding-top: 22px; }
+  .article-end .prev-next { flex-direction: column; }
+  .article-end .next { text-align: start; margin-inline-start: 0; }
+}

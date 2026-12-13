@@ -73,6 +73,8 @@
     "en/lab/llama-3-2-1b.md",
     "en/lab/qwen4-35b-a3b-rtx5090.md",
     "en/lab/qwen4-35b-a3b.md",
+    "en/local-ai.md",
+    "en/publish.md",
     "index.md",
     "lab/cohere-transcribe-2-nano.md",
     "lab/cohere-transcribe-2-rtx5090.md",
@@ -81,6 +83,7 @@
     "lab/llama-3-2-1b.md",
     "lab/qwen4-35b-a3b-rtx5090.md",
     "lab/qwen4-35b-a3b.md",
+    "local-ai.md",
     "papers.md",
     "publish.md",
     "til/index.md",
@@ -102,7 +105,6 @@
     "til/tils/start_youtube_channel_as_ai_developer.md"
   ],
   "attachments": [
-    "assets/9a80a90db120ccc59edca0a4.webp",
     "assets/a549e7cebe09955213b3ab9f.webp",
     "assets/b76a68ad8c9b380e3b701f30.webp",
     "assets/1b3c573e7a1a42ae2dceb86d.webp",
@@ -181,8 +183,8 @@
     "assets/c428481b41a79492465f5708.webp",
     "assets/791bb7f14f810938c24a0fcd.webp",
     "assets/a3c56c87e2df2c2338d7774b.webp",
-    "assets/7142594c44c75adc25835782.webp",
     "assets/5b5bd8512b50d2ed1ca932b0.mp4",
+    "assets/7142594c44c75adc25835782.webp",
     "assets/4776684d142498c1d6324d4b.webp",
     "assets/e9efecc5530dc70f17cca2fb.mp4",
     "assets/1a42a263bff0b42f4bebcfd1.jpg",
@@ -569,6 +571,16 @@
       "section": "lab"
     },
     {
+      "note": "en/local-ai.md",
+      "permalink": "/en/local-ai",
+      "section": "page"
+    },
+    {
+      "note": "en/publish.md",
+      "permalink": "/en/publish",
+      "section": "page"
+    },
+    {
       "note": "index.md",
       "permalink": "/index",
       "section": "page"
@@ -607,6 +619,11 @@
       "note": "lab/qwen4-35b-a3b.md",
       "permalink": "/lab/qwen4-35b-a3b",
       "section": "lab"
+    },
+    {
+      "note": "local-ai.md",
+      "permalink": "/local-ai",
+      "section": "page"
     },
     {
       "note": "papers.md",

@@ -6,6 +6,8 @@ description: >-
   (65.7× الزمن الحقيقي، 152.6 ms لـ10 ثوانٍ) وإنجليزي بـ89.3× وتطابق تام 64/64
   و42/42.
 section: lab
+series: local-ai
+seriesStep: 40
 date: '2026-12-08'
 lang: ar
 dir: rtl

@@ -1,6 +1,8 @@
 ---
 permalink: /blog/zenbook-a16-linux
 section: blog
+series: local-ai
+seriesStep: 10
 title: "I Do AI Research. Why Did I Buy a Laptop Without NVIDIA?"
 seoTitle: "ASUS Zenbook A16 Linux Review: Why I Skipped NVIDIA"
 description: "I paid 100,000 EGP for a Snapdragon X2 Elite Extreme laptop. Here’s how I use Omarchy for coding and local AI, and what my battery logs missed."
@@ -29,7 +31,10 @@ My old MSI had a GTX 1660 Ti. By the end, I couldn't count on getting even an ho
 
 I wanted to be able to finish what I was doing.
 
-![Illustration of a Zenbook connected to a phone hotspot at a window overlooking a dark Egyptian skyline.](zenbook-a16-linux-card.jpg)
+<figure class="article-plate">
+  <img class="field-plate" src="/static/field/plates/laptop.svg" alt="An open laptop with a terminal on screen." width="480" height="360">
+  <figcaption>ASUS Zenbook A16<br>Snapdragon X2 Elite Extreme · Omarchy</figcaption>
+</figure>
 
 ## I already bought the expensive GPU
 

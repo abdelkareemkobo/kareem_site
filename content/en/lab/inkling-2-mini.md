@@ -3,6 +3,8 @@ permalink: /en/lab/inkling-2-mini
 title: "Inkling-2-Mini · Lossless Spec Decode"
 description: "Kobo Lab recipe: Inkling-2-Mini (26.4B looped MoE, NVFP4 + Q4_0) on Snapdragon X2 Elite under Omarchy Linux. Expert-budgeted lossless spec decode reaches 45.61 tok/s (1.49x best plain decode, 9.1x stock llama.cpp) with 64/64 exact parity."
 section: lab
+series: local-ai
+seriesStep: 20
 date: 2026-12-05
 lang: en
 dir: ltr

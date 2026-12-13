@@ -1,5 +1,7 @@
 ---
 section: til
+series: local-ai
+seriesStep: 30
 title: 'Two Missing ARMv8.6 Kernels in llama.cpp: BFDOT (29.6x) and 2x2 i8mm MoE'
 description: >-
   Per-op profiling on Snapdragon X2 Elite (Omarchy Linux) caught a scalar BF16

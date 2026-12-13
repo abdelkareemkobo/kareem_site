@@ -1,6 +1,8 @@
 ---
 permalink: "/til/tils/2026-12-05-arm64-llama-cpp-bfdot-i8mm-moe"
 section: "til"
+series: local-ai
+seriesStep: 30
 title: "Two Missing ARMv8.6 Kernels in llama.cpp: BFDOT (29.6x) and 2x2 i8mm MoE"
 description: "Per-op profiling on Snapdragon X2 Elite (Omarchy Linux) caught a scalar BF16 loop and 1-row MoE dot products in llama.cpp. Two small ARMv8.6-A patches speed up every ARM64 CPU."
 lang: en

@@ -6,6 +6,8 @@ description: >-
   45.61 tok/s (1.49x best plain decode, 9.1x stock llama.cpp) with 64/64 exact
   parity.
 section: lab
+series: local-ai
+seriesStep: 20
 date: '2026-12-05'
 lang: en
 dir: ltr

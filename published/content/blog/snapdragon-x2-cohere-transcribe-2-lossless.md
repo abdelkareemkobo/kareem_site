@@ -1,5 +1,7 @@
 ---
 section: blog
+series: local-ai
+seriesStep: 40
 title: 'Cohere Transcribe 2.0: 65×–137× Real-Time, Without Losing a Word'
 description: >-
   Universal lossless lessons from profiling Cohere Transcribe 2.0 Nano (450M)
@@ -23,7 +25,10 @@ tags:
 socialImage: /assets/4776684d142498c1d6324d4b.webp
 ---
 
-![Cohere Transcribe 2.0 100% lossless speech-to-text cover showing 24-layer encoder activation scales with 2,954x outlier spikes on layers 12-23 crossing the INT8 clip zone](/assets/4776684d142498c1d6324d4b.webp)
+<figure class="article-plate">
+  <img class="field-plate" src="/static/field/plates/mic.svg" alt="A studio microphone with a sound wave." width="480" height="360">
+  <figcaption>Cohere Transcribe 2 Nano<br>The median encoder activation scale was 4.35. The largest was 2,954. <a href="/assets/4776684d142498c1d6324d4b.webp">View the original chart</a></figcaption>
+</figure>
 
 <p class="post-lang-link"><a href="/blog/snapdragon-x2-cohere-transcribe-2-lossless-ar.md" hreflang="ar" lang="ar" dir="rtl">اقرأ هذا المقال بالعربية</a></p>
 

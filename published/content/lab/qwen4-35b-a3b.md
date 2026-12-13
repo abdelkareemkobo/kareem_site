@@ -6,6 +6,8 @@ description: >-
   184.38 tok/s معالجة مسبقة (2.68× CPU) و32.06 tok/s فك ترميز عادي عند 61.7 °C،
   بتطابق 64/64 وبدون swap.
 section: lab
+series: local-ai
+seriesStep: 30
 date: '2026-12-05'
 modified: '2026-12-06'
 lang: ar

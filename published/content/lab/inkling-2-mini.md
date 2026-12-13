@@ -5,6 +5,8 @@ description: >-
   Snapdragon X2 Elite تحت Omarchy Linux. فك تخميني بميزانية خبراء يصل إلى 45.61
   tok/s ‏(1.49× أفضل فك عادي، و9.1× llama.cpp الافتراضي) بتطابق 64/64.
 section: lab
+series: local-ai
+seriesStep: 20
 date: '2026-12-05'
 lang: ar
 dir: rtl

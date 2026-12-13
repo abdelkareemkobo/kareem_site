@@ -10,7 +10,6 @@ publish: true
 lang: ar
 dir: rtl
 seoTitle: مشاريع | عبدالكريم الخطيب
-socialImage: /kareem.webp
 ---
 
 للأوراق البحثية كاملة راجع [صفحة الأبحاث](/papers.html).

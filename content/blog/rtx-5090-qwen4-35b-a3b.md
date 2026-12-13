@@ -1,6 +1,8 @@
 ---
 permalink: /blog/rtx-5090-qwen4-35b-a3b
 section: blog
+series: local-ai
+seriesStep: 50
 title: "Qwen4-35B-A3B on an RTX 5090: Closing the Bandwidth Gap"
 description: "How we tuned Qwen4-35B-A3B (UD-Q4_K_XL) on a single 32 GB RTX 5090 + Ryzen 9 9950X from 204 tok/s stock to 275 tok/s server, 319.7 tok/s persistent CUDA, 1,008 tok/s adaptive code edits, and 256K context with 64/64 exact parity."
 author: kareem
@@ -20,7 +22,10 @@ tags:
 socialImage: rtx-5090-qwen4-cover.webp
 ---
 
-![RTX 5090 Blackwell silicon die with glowing green GDDR7 memory highways converging into an on-chip L2 cache core](rtx-5090-qwen4-cover.webp)
+<figure class="article-plate">
+  <img class="field-plate" src="/static/field/plates/gpu.svg" alt="Illustration of a dual-fan desktop graphics card." width="480" height="360">
+  <figcaption>RTX 5090 · 32 GB GDDR7<br>1,792 GB/s peak memory bandwidth</figcaption>
+</figure>
 
 `204 tok/s` on a local 35B model sounds fast until you check the hardware physics. **Qwen4-35B-A3B** (`UD-Q4_K_XL`, 3B active) only streams `~3.1 GB` of weights per token — which puts an RTX 5090's cold GDDR7 ceiling (`1,792 GB/s`) near **`577 tok/s`**. Stock `llama.cpp` was leaving almost two-thirds of the GPU's bandwidth unused.
 

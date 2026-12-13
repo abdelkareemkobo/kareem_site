@@ -3,6 +3,8 @@ permalink: /lab/qwen4-35b-a3b-rtx5090
 title: "Qwen4-35B-A3B · RTX 5090 ‏(32 GB)"
 description: "وصفة مختبر كوبو: قياسات محلية مُثبتة لـ Qwen4-35B-A3B ‏(UD-Q4_K_XL) على RTX 5090 ‏(32 GB) + Ryzen 9 9950X. فك عادي 271.1 tok/s ‏(+32.7%، و275.1 عبر الخادم)، ومعالجة مسبقة 10,853 tok/s ‏(2.02×)، وتعديل كود تكيّفي 1,008 tok/s، وبث SSE عند 2,269 tok/s، وسياق 256K كامل في 32 GB VRAM بتطابق 64/64."
 section: lab
+series: local-ai
+seriesStep: 50
 date: 2026-12-05
 modified: 2026-12-06
 lang: ar

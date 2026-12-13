@@ -6,6 +6,8 @@ description: >-
   tok/s pp512 (2.02x), 1,008 tok/s adaptive code edit, 2,269 tok/s steady SSE,
   and full 256K context in 32 GB VRAM with 64/64 exact parity.
 section: lab
+series: local-ai
+seriesStep: 50
 date: '2026-12-05'
 modified: '2026-12-06'
 lang: en

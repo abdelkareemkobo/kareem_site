@@ -1,6 +1,8 @@
 ---
 permalink: /blog/snapdragon-x2-npu-hybrid-llm
 section: blog
+series: local-ai
+seriesStep: 20
 title: "Running Inkling 2 Mini on Snapdragon X2 Elite Linux (Hexagon NPU + Oryon CPU)"
 description: "My guide and benchmarks for optimizing Inkling 2 Mini (26.4B MoE) on Qualcomm Snapdragon X2 Elite (ASUS Zenbook A16, Omarchy Linux) using llama.cpp with Hexagon v81 NPU prefill (247.7 tok/s) and Oryon CPU decode (22.7-30.5 tok/s)."
 author: kareem
@@ -26,7 +28,10 @@ Running a 26B Mixture-of-Experts model on a thin laptop usually forces a bad tra
 
 On a unified-memory ARM64 laptop (**Snapdragon X2 Elite**, `48 GB` LPDDR5X at `136 GB/s`, Omarchy Linux), you can break that trade completely. By sharing **one** in-place weight buffer between the Hexagon NPU (for prompt prefill) and the Oryon CPU (for token-by-token decode), we pushed **Inkling 2 Mini** (`26.4B` MoE) from `5.0 tok/s` to **`247.7 tok/s` prefill** and **`22.7–30.5 tok/s` decode** with zero extra RAM and `0 ms` handoff.
 
-![Snapdragon X2 Elite AI Inference with Hexagon NPU and Oryon CPU (248 tok/s Prefill, 30.5 tok/s Decode)](snapdragon-x2-npu-card.jpg)
+<figure class="article-plate">
+  <img class="field-plate" src="/static/field/die.webp" alt="Exploded view of a processor package." width="320">
+  <figcaption>Inkling 2 Mini · Snapdragon X2 Elite<br>Hexagon NPU: 247.7 tok/s prefill<br>Oryon CPU: 22.7–30.5 tok/s decode</figcaption>
+</figure>
 
 > [!tip] Dec 5 Update — Newer numbers live in Kobo Lab
 > The story below is the Dec 3 baseline. Follow-up work pushed **Inkling-2-Mini** to **`45.61 tok/s`** ([recipe](/en/lab/inkling-2-mini.html)), **Llama-3.2-1B** prefill to **`13,716 tok/s`** ([recipe](/en/lab/llama-3-2-1b.html)), and **Qwen4-35B-A3B** prefill to **`184.4 tok/s`** ([recipe](/en/lab/qwen4-35b-a3b.html)) — all verified `64/64` exact in [Kobo Lab](/en/lab/index.html).

@@ -1,6 +1,6 @@
 import micromorph from "micromorph"
-import { FullSlug, RelativeURL, getFullSlug, normalizeRelativeURLs } from "../../util/path"
-import { fetchCanonical } from "./util"
+import { FullSlug, RelativeURL, getFullSlug } from "../../util/path"
+import { fetchCanonical, normalizeRelativeURLs } from "./util"
 
 // adapted from `micromorph`
 // https://github.com/natemoo-re/micromorph

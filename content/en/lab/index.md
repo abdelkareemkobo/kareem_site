@@ -18,4 +18,4 @@ tags:
 toc: false
 comments: false
 ---
-Pushing local AI on Linux to the silicon physics ceiling — across both ARM64 (Snapdragon X2 Elite) and NVIDIA RTX 5090. Not just raw tok/s: exact parity, lossless compression, long context, and real-world serving, backed by receipts.
+I measured these speeds on Linux. Each recipe shows what you can run yourself.

@@ -40,21 +40,6 @@ import { clone } from "./clone"
 
 export const QUARTZ = "quartz"
 
-// from micromorph/src/utils.ts
-// https://github.com/natemoo-re/micromorph/blob/main/src/utils.ts#L5
-const _rebaseHtmlElement = (el: Element, attr: string, newBase: string | URL) => {
-  const rebased = new URL(el.getAttribute(attr)!, newBase)
-  el.setAttribute(attr, rebased.pathname + rebased.hash)
-}
-export function normalizeRelativeURLs(el: Element | Document, destination: string | URL) {
-  el.querySelectorAll('[href=""], [href^="./"], [href^="../"]').forEach((item) => {
-    _rebaseHtmlElement(item, "href", destination)
-  })
-  el.querySelectorAll('[src=""], [src^="./"], [src^="../"]').forEach((item) => {
-    _rebaseHtmlElement(item, "src", destination)
-  })
-}
-
 const _rebaseHastElement = (
   el: HastElement,
   attr: string,

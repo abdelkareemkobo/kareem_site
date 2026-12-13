@@ -6,6 +6,8 @@ description: >-
   الخادم)، ومعالجة مسبقة 10,853 tok/s ‏(2.02×)، وتعديل كود تكيّفي 1,008 tok/s،
   وبث SSE عند 2,269 tok/s، وسياق 256K كامل في 32 GB VRAM بتطابق 64/64.
 section: lab
+series: local-ai
+seriesStep: 50
 date: '2026-12-05'
 modified: '2026-12-06'
 lang: ar

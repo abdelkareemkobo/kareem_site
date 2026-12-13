@@ -1,6 +1,5 @@
 body:is([data-slug="digital-art/index"], [data-slug="en/digital-art/index"]) .page { max-width: 980px; }
 body:is([data-slug="digital-art/index"], [data-slug="en/digital-art/index"]) #quartz-body article { margin-block: 0 1.4rem; }
-.kareem-nav a[aria-current="location"] { color: var(--ed-accent); }
 
 .digital-art { color: var(--ed-ink); margin-bottom: 2.5rem; }
 .art-intro { max-width: 46rem; margin: 0 0 1.5rem; color: var(--ed-text); font-size: 1.06rem; line-height: 1.8; }

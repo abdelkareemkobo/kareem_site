@@ -6,6 +6,8 @@ description: >-
   (13.5 ms) on CUDA Graph, 2,074x RT 8-layer alignment (4.8 ms), and 107x RT on
   Zen 5 AVX-512 with 64/64 + 42/42 exact parity.
 section: lab
+series: local-ai
+seriesStep: 40
 date: '2026-12-08'
 lang: en
 dir: ltr

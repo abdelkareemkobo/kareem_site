@@ -776,6 +776,12 @@
     "force": true
   },
   {
+    "old": "/blog/zenbook-a16-linux",
+    "current": "/blog/zenbook-a16-linux.html",
+    "redirect": true,
+    "force": true
+  },
+  {
     "old": "/digital-art/freebuds",
     "current": "/digital-art/freebuds.html",
     "redirect": true,
@@ -938,6 +944,18 @@
     "force": true
   },
   {
+    "old": "/en/local-ai",
+    "current": "/en/local-ai.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/en/publish",
+    "current": "/en/publish.html",
+    "redirect": true,
+    "force": true
+  },
+  {
     "old": "/index",
     "current": "/",
     "redirect": true,
@@ -994,6 +1012,12 @@
   {
     "old": "/lab/qwen4-35b-a3b",
     "current": "/lab/qwen4-35b-a3b.html",
+    "redirect": true,
+    "force": true
+  },
+  {
+    "old": "/local-ai",
+    "current": "/local-ai.html",
     "redirect": true,
     "force": true
   },

@@ -1,3 +1,14 @@
+// Keep DOM-only helpers separate from the build-time HAST and cloning utilities.
+// Adapted from https://github.com/natemoo-re/micromorph/blob/main/src/utils.ts#L5
+export function normalizeRelativeURLs(el: Element | Document, destination: string | URL) {
+  for (const attr of ["href", "src"]) {
+    el.querySelectorAll(`[${attr}=""], [${attr}^="./"], [${attr}^="../"]`).forEach((item) => {
+      const rebased = new URL(item.getAttribute(attr)!, destination)
+      item.setAttribute(attr, rebased.pathname + rebased.hash)
+    })
+  }
+}
+
 export function registerEscapeHandler(outsideContainer: HTMLElement | null, cb: () => void) {
   if (!outsideContainer) return
   function click(this: HTMLElement, e: HTMLElementEventMap["click"]) {

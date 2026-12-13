@@ -3,6 +3,8 @@ permalink: /lab/cohere-transcribe-2-rtx5090
 title: "Cohere Transcribe 2.0 · RTX 5090 وRyzen 9 9950X"
 description: "وصفة Kobo Lab لنموذج Cohere Transcribe 2.0 على RTX 5090 وRyzen 9 9950X: سرعة 551× بالعربية (18.2 ms) و742× بالإنجليزية (13.5 ms) على CUDA Graph، ومحاذاة 2,074×، و107× على معالج Zen 5 AVX-512 بتطابق تام 64/64 و42/42."
 section: lab
+series: local-ai
+seriesStep: 40
 date: 2026-12-08
 lang: ar
 dir: rtl

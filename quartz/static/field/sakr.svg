@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="#211f1b" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="stipple" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)"><circle cx="1" cy="1" r=".82" fill="#302b22" stroke="none"/><circle cx="3" cy="3" r=".5" stroke="none" fill="#201f1a"/></pattern>
+ <pattern id="hatch" width="3.1" height="3.1" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M.5 0v4" stroke-width="1.35"/></pattern>
+ <path id="tuft" d="M0 0Q3 9-7 23Q6 16 9 4L5 14Q13 8 16 1Q14 10 9 19Q21 14 24 7M10 3q-1 6-7 12M18 6l-5 9"/>
+ <g id="plume" stroke-width="1.3"><use href="#tuft"/><use href="#tuft" x="17" y="2"/><use href="#tuft" x="35" y="-2"/></g>
+ <path id="chest" d="M0 0Q2 14-4 25Q7 22 10 15Q2 17 0 0Z" fill="#28251e"/>
+</defs>
+<g stroke="#ab4227"><circle cx="200" cy="151" r="124" stroke-width=".65"/><circle cx="200" cy="151" r="130" stroke-dasharray="1 7.16"/><path d="M21 96h354M247 13v274" stroke-width=".5" stroke-dasharray="2 5"/><path d="M76 146v11m-6-6h12m242-6v12m-6-6h12M194 27h12m-6-6v12M196 275h9m-5-5v10"/></g>
+<path d="M60 241Q98 190 111 150l-8 6 9-23-8 7 11-33-6 5Q119 61 182 47Q230 38 261 61q13 9 21 28 52 16 31 74l-10-16-8-3-8-5-20 8q-7 34 3 57l-8-5q0 22-9 33l-6-9-19 26-1-9-15 13-1-6-17 11-2-10-19 11 1-10-25 10 4-13-22 6 3-9-37 14 7-13-40 7Z" fill="#f8f6ef" stroke-width="2"/>
+<path d="M63 242q54-75 48-120 12-84 105-77 48 4 65 43l-21 2-24 25q-9 42-28 54l1-19-22 34-5-17-19 24-11-8-6 18-5-9-19 26-4-7Z" fill="url(#hatch)"/>
+<path fill="#28251e" d="M127 87q19-35 64-40 52-7 80 28l-12-3 9 7q-21-1-47 9l-1-6-24 11 10-13-44 21 18-18-44 27 15-18-30 18 24-30Z"/>
+<path d="M158 68q47-28 88-5m-93 12q42-30 90-7m-104 21q35-29 71-27m-78 36q16-19 44-29m46-16 41 20m-32-5 17 5m-36-20 37 10m-71 15 38-11" stroke="#ece5d8" stroke-width=".95"/>
+<path d="M122 126q61-66 145-48l-8 9-18 22q-11 31-31 51l3-16-19 26 1-15-19 15 5-16-17 8 4-18-22 13 5-23-27 16Z" fill="url(#stipple)"/>
+<path d="m193 88 25-7q26-9 49 4l-3 12-16 11q-6 26-22 51l3-22-19 20 8-21-12 9 14-33-17 4 10-16Z" fill="#201e19"/>
+<path d="M213 90q21-18 45 1l-18 17-14 4Z" fill="#faf4e9"/>
+<circle cx="237" cy="94" r="15" fill="#393329" stroke-width="2"/><circle cx="237" cy="94" r="12.2" stroke="#ded2b7"/><circle cx="237" cy="94" r="9.5" fill="#181715"/><circle cx="242" cy="90" r="3.2" fill="white" stroke="none"/>
+<path d="M194 87q51-27 78-2l-9 5-20-8-27 6Z" fill="#f4eddf"/><path d="m212 88 22-5 23 6M203 81q36-18 61 1M216 110q14 11 32-1" stroke-width="1.4"/>
+<path d="M255 107q0-19 21-20 21 2 27 16l-19 8-9 13-14-10-13 3Z" fill="url(#stipple)"/><ellipse cx="273" cy="99" rx="6" ry="3.2" transform="rotate(-25 273 99)" fill="#26231b"/>
+<path d="M282 90q52 14 31 73-6-30-25-31l-13 10-32-19 7-6q30 14 32-27Z" fill="url(#hatch)" stroke-width="1.65"/>
+<path d="M289 99q28 19 24 48-9-32-38-22l-25-5 31 16 12-5 13 12 7 20q22-51-24-64Z" fill="#25231c"/>
+<path d="M249 125q25 8 41 7l8 9-26 7Z" fill="url(#stipple)"/>
+<g transform="rotate(24 140 150)"><use href="#plume" x="137" y="99"/><use href="#plume" x="119" y="113"/><use href="#plume" x="117" y="130"/><use href="#plume" x="121" y="146"/><use href="#plume" x="106" y="163"/><use href="#plume" x="127" y="183"/><use href="#plume" x="119" y="203"/></g>
+<path d="m79 239 51-55-18 13 43-56-50 43 8-9-22 25 27-18Zm86-47q28-8 34-28l-3 16 12-11-5 22-9-7-11 15 2-12Z" fill="#27251d"/>
+<path d="M61 248q29-11 56-37m-46 39q43-17 62-46m-30 40q25-14 38-39m-42 48q26-13 36-29m-26 27 44-32m-16 16 15-10m-14 26 31-30-7 14 18-10M91 208l33-40m4 77 25-33-29 26m29 13q16-10 19-20m-26 27 26-15m18-40q33-12 44-37m-18 34q14-10 19-24m-10 26 21-28m-24 49 19-25m-6 35 11-20m-35-86 22-12m-29 9 21-23" stroke-width="1.8"/>
+<g transform="translate(240 131) rotate(-22)"><use href="#chest"/><use href="#chest" x="12" y="9"/><use href="#chest" x="-10" y="21"/><use href="#chest" x="-33" y="29"/><use href="#chest" x="-48" y="42"/><use href="#chest" x="-17" y="49"/></g>
+<use href="#chest" x="179" y="198"/><use href="#chest" x="160" y="190"/><use href="#chest" x="205" y="218"/><use href="#chest" x="191" y="224"/><use href="#chest" x="245" y="183"/>
+</svg>

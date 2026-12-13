@@ -3,8 +3,6 @@ import { QuartzEmitterPlugin } from "../types"
 
 // @ts-ignore
 import spaRouterScript from "../../components/scripts/spa.inline"
-// @ts-ignore
-import popoverScript from "../../components/scripts/popover.inline"
 import styles from "../../styles/base.scss"
 import siteStyles from "../../styles/custom.scss"
 import popoverStyle from "../../components/styles/popover.scss"
@@ -17,7 +15,8 @@ import {
   processGoogleFonts,
 } from "../../util/theme"
 import { Features, transform } from "lightningcss"
-import { transform as transpile } from "esbuild"
+import { build, transform as transpile } from "esbuild"
+import path from "node:path"
 import { write } from "./helpers"
 
 type ComponentResources = {
@@ -69,16 +68,37 @@ function getComponentResources(ctx: BuildCtx): ComponentResources {
   }
 }
 
-async function joinScripts(scripts: string[]): Promise<string> {
-  // wrap with iife to prevent scope collision
-  const script = scripts.map((script) => `(function () {${script}})();`).join("\n")
+function wrapScripts(scripts: string[]) {
+  // Plugins can reuse the same top-level names.
+  return scripts.map((script) => `(function () {${script}})();`).join("\n")
+}
 
-  // minify with esbuild
-  const res = await transpile(script, {
+async function bundlePostscript(ctx: BuildCtx, scripts: string[]) {
+  // Bundle the browser entry as ESM so dynamic imports stay separate. The
+  // bootstrap is versioned by the site build; its imports are content-addressed.
+  const popovers = ctx.cfg.configuration.enablePopovers
+    ? 'import "./quartz/components/scripts/popover.inline.ts";'
+    : ""
+  return build({
+    stdin: {
+      contents: popovers + wrapScripts(scripts),
+      resolveDir: process.cwd(),
+      sourcefile: "postscript.js",
+    },
+    entryNames: "postscript",
+    chunkNames: "static/[name]-[hash]",
+    outdir: ctx.argv.output,
+    platform: "browser",
+    format: "esm",
+    // Browser ESM has no CommonJS module. Otherwise FlexSearch's Node worker
+    // branch adds a blocking helper request even on pages that never search.
+    define: { module: "undefined" },
+    external: ["worker_threads"],
+    bundle: true,
+    splitting: true,
     minify: true,
+    write: false,
   })
-
-  return res.code
 }
 
 function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentResources) {
@@ -86,7 +106,6 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
 
   // popovers
   if (cfg.enablePopovers) {
-    componentResources.afterDOMLoaded.push(popoverScript)
     componentResources.css.push(popoverStyle)
   }
 
@@ -338,8 +357,8 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
       const stylesheet = `@layer quartz-base, obsidian-theme, quartz-themes-base, obsidian-theme-overrides; @layer quartz-base { ${baseStylesheet} } @layer obsidian-theme-overrides { ${siteStyles} }`
 
       const [prescript, postscript] = await Promise.all([
-        joinScripts(componentResources.beforeDOMLoaded),
-        joinScripts(componentResources.afterDOMLoaded),
+        transpile(wrapScripts(componentResources.beforeDOMLoaded), { minify: true }),
+        bundlePostscript(ctx, componentResources.afterDOMLoaded),
       ])
 
       yield write({
@@ -365,15 +384,17 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
         ctx,
         slug: "prescript" as FullSlug,
         ext: ".js",
-        content: prescript,
+        content: prescript.code,
       })
 
-      yield write({
-        ctx,
-        slug: "postscript" as FullSlug,
-        ext: ".js",
-        content: postscript,
-      })
+      for (const file of postscript.outputFiles) {
+        yield write({
+          ctx,
+          slug: path.relative(ctx.argv.output, file.path) as FullSlug,
+          ext: "",
+          content: file.text,
+        })
+      }
     },
     async *partialEmit() {},
   }

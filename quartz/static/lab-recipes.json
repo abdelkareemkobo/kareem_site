@@ -148,6 +148,7 @@
             "ar": "الزمن الكلي للعربية (10 ثوانٍ)"
           },
           "before": "1,358 ms",
+          "baselineMs": 1358,
           "value": 152.6,
           "unit": "ms",
           "gain": "8.9×",
@@ -496,6 +497,7 @@
             "en": "RTX 5090 Q4_0 Graph (AR)",
             "ar": "RTX 5090 Q4_0 (عربي)"
           },
+          "baselineMs": 116.84,
           "value": 18.18,
           "unit": "ms",
           "gain": "551.3× RT (beats transcribe.cpp)",

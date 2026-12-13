@@ -3,6 +3,8 @@ permalink: /en/lab/qwen4-35b-a3b
 title: "Qwen4-35B-A3B · Async CPU ‖ NPU"
 description: "Kobo Lab recipe: Qwen4-35B-A3B (UD-Q4_K_XL, 33.75 GiB) on Snapdragon X2 Elite under Omarchy Linux. Async Hexagon HMX + Oryon BFDOT/i8mm reaches 184.38 tok/s pp214 prefill (2.68x CPU) and 32.06 tok/s plain M=1 decode at 61.7 °C, 64/64 exact, 0 swap."
 section: lab
+series: local-ai
+seriesStep: 30
 date: 2026-12-05
 modified: 2026-12-06
 lang: en

@@ -3,6 +3,8 @@ permalink: /lab/inkling-2-mini
 title: "Inkling-2-Mini · فك تخميني بلا خسارة"
 description: "وصفة مختبر كوبو: Inkling-2-Mini ‏(MoE بـ26.4 مليار معامل، NVFP4 + Q4_0) على Snapdragon X2 Elite تحت Omarchy Linux. فك تخميني بميزانية خبراء يصل إلى 45.61 tok/s ‏(1.49× أفضل فك عادي، و9.1× llama.cpp الافتراضي) بتطابق 64/64."
 section: lab
+series: local-ai
+seriesStep: 20
 date: 2026-12-05
 lang: ar
 dir: rtl

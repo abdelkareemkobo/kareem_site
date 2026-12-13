@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 230" fill="none" stroke="#272621" stroke-linejoin="round">
+<defs>
+ <pattern id="shadow" width="3" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M0 0V4" stroke-width="1.1"/></pattern>
+ <pattern id="paper" width="10" height="2.8" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path d="M0 0h10" stroke-width="1.1"/></pattern>
+ <g id="type" stroke-width="1.3"><path d="M0 0h23m2 0h14m2 0h24m2 0h13m3 0h29M0 5h32m2 0h7m1 0h17m1 0h12m3 0h13m2 0h22M0 10h8m2 0h17m1 0h29m2 0h14m2 0h26m2 0h9M0 15h17m1 0h19m2 0h7m2 0h19m1 0h9m3 0h32"/></g>
+</defs>
+<path d="M25 141H438M106 11v187M343 18v181M223 11v208" stroke-dasharray="1 5" stroke-opacity=".6"/><path d="M99 141h14m-7-7v14m230-7h14m-7-7v14M218 38h10m-5-5v10" stroke="#af3923"/>
+<path d="m67 142 158 59 177-74-146-25Z" stroke="none" fill="url(#shadow)"/>
+<path d="M59 106 177 54l76 15 19-12 125 41-112 54-12 1q-11 13-24 8L117 126Z" transform="translate(0 23)" fill="#36342c" stroke-width="2.5"/>
+<path d="m66 90 117-50 92 70 114-46v49l-112 51q-20 12-35 3l-176-49Z" fill="#f8f6ef"/>
+<path d="m69 100 112-54 70 28 135-5 2 40-112 51q-21 12-35 3l-175-47Z" fill="url(#paper)"/>
+<path d="m62 96 113-53q55-9 88 13 27-23 65-6l62 19-113 51q-20 12-35 4Z" fill="#f8f6ef"/>
+<path d="m68 92 117-55q34-13 76 16 22-17 64-11l64 24-117 50q-17-2-29 5Z" fill="#f8f6ef"/>
+<path d="m71 89 113-53q48-10 75 15l-115 52Z" fill="url(#shadow)"/>
+<path d="m71 88 109-55q49-10 80 18l-112 54q-25-23-77-17ZM148 105l112-54q37-23 78-7l48 16-113 53q-82-25-125-8Z" fill="#f8f6ef" stroke-width="1.4"/>
+<path d="M71 88v27l77 23 125 25v-50q-82-25-125-8-25-23-77-17Z" fill="#f8f6ef"/>
+<g transform="matrix(.78 -.375 .83 .105 90 82)"><use href="#type"/><use href="#type" y="21"/><path d="M0-8h58" stroke-width="4"/></g>
+<g transform="matrix(.81 -.386 1 .232 180 95)"><use href="#type" y="28"/><use href="#type" y="48"/><path d="M40 69h72M0-4h112"/><path d="M0 19h2l3-9 3 9 6-13 5 15 4-11 2 9 4-13 4 14 3-17 4 18 4-13 7 11 5-8 3 8 4-5 4 6 5-18 5 19 3-17 3 17 3-13 4 12 5-7 4 7 5-13 5 12h4" stroke="#ba3823" stroke-width="2"/></g>
+<g stroke-width=".7"><path id="pages" d="M71 90Q122 88 148 107q41-16 125 8M71 93q51-1 77 18 41-16 125 8M71 96q51-1 77 19 41-16 125 8M71 99q51-1 77 20 41-15 125 9M71 102q51 0 77 21 41-14 125 10M71 105q51 0 77 22 41-13 125 11M71 108q51 0 77 23 41-12 125 12M71 111q51 0 77 24 41-11 125 13M71 114q51 0 77 24 41-9 125 15"/><use href="#pages" y="1.2" opacity=".6"/></g>
+<path d="M71 115q54 0 77 24 39-8 125 16v10l-126-19-76-23Z" fill="url(#shadow)"/>
+<path d="M71 119q54 0 75 24 45-11 127 17v7q-82-24-127-19-33-25-75-23Z" fill="#25251f"/>
+<path d="M147 106v34m127-27 112-53m-112 98 112-49m-106 7 97-45M278 123l101-47m-99 61 89-40"/>
+<path d="M207 112c-20 14-11 46-45 61l12-1 9 6c30-21 19-44 40-62Z" fill="#b13820" stroke="#762613"/>
+</svg>

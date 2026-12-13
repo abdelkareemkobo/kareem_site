@@ -140,6 +140,11 @@ export async function publishVault({ vaultRoot, projectRoot, target, manifestPat
   }
   async function link(ref, note, wiki = false) {
     if (external(ref) && !ref.startsWith('https://kareemai.com/')) return { url: ref }
+    // Site illustrations are deployed by Quartz, not copied from the author's vault.
+    if (/^\/static\/field\/(?:plates\/)?[\w-]+\.(?:svg|webp)$/.test(ref)) {
+      await fs.access(path.join(projectRoot, 'quartz', ref))
+      return { url: ref }
+    }
     const result = lookup(ref, note, wiki)
     if (result.missing) {
       // Generated Quartz folder pages have no physical Markdown source.

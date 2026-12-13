@@ -20,11 +20,17 @@ publish: true
 
 Normal `![[photo.png]]`, `![[Attachments/photo.png|320]]`, Markdown image links, `[[Note|Alias]]`, heading links and published note embeds are resolved against the vault. Only images/media referenced by approved notes are included. Links or embeds to unpublished notes become plain labels; their content and attachments are never exported. If two files have the same name and the link is ambiguous, use the full Obsidian vault path; the build reports the exact problem.
 
+Articles, notes and Kobo Lab recipes get a Field Guide illustration automatically. The archive shows the illustration; shared links pair it with the post title in Arabic or English. To pick artwork yourself, add `plate: laptop` in the note properties. Choices: `arabic`, `book`, `buds`, `chip`, `compass`, `falcon`, `gpu`, `index`, `keys`, `laptop`, `lens`, `mic`, `nutrition`, `pen`, `tablet`, `tower`, `vector`, `watch`. Home uses the Arabic wordmark, About uses the pen, and Digital Art shows the work itself. The author photo is separate from social previews.
+
 The first successful build adds a stable **permalink**, **section**, and (for a new article without one) **date** to the source note. Keep these properties when moving or renaming it. They preserve its public URL and RSS GUID independently of its current folder. These additions preserve the rest of the note and its YAML formatting. Existing imported URLs are retained. New notes get `/notes/<name>.html`; duplicate names get separate URLs automatically.
 
 Move notes and images through Obsidian so it updates relative links. `alwaysUpdateLinks` has been enabled in this vault's `.obsidian/app.json`. Moving an image with a unique filename also resolves by filename, but ambiguous duplicate filenames need an updated path.
 
 New notes default to `section: blog`. Use `section: til` for the TIL listing/feed, and optionally `series: embedding` for that series feed. These values follow the note when you move it. A missing publish flag, `publish: false`, or `draft: true` excludes it.
+
+Run `bun run plan:writing` to browse the approved inventory or `bun run plan:writing /path/to/draft.md` for a local placement suggestion. Nothing is published by that command. Tags describe subjects, and series suggest a reading order. Leave standalone work ungrouped.
+
+Use `series: local-ai` for an article, TIL or Lab note in **Making AI smaller and faster**. The Arabic and English guides update at build time. Use the same optional numeric `seriesStep` for a story and its companion measurements; without it, the piece appears at the end. The guide notes (`local-ai.md` and `en/local-ai.md`) hold the introductions and optional question labels. No dates or URL changes are needed to connect existing work.
 
 Hidden folders, `.obsidian`, `.trash`, dependency/build folders, and Quartz runtime files are excluded. `content/` remains a convenient home for the imported website notes; it is no longer a required publishing location. The original Quarto copies remain unchanged.
 
@@ -70,7 +76,9 @@ The website repository is `abdelkareemkobo/kareem_site`. Its `master` branch bui
 
 Before pushing, run `bun run build`, `bun run verify`, and `bun run typecheck`, then commit the updated `published/` export. Cloud builds use `KAREEM_PUBLISHED_ONLY=1` and never read the private vault. Only approved notes and referenced media belong in this public repository; keep unpublished notes in the vault outside this checkout.
 
-The Things theme uses pinned Quartz theme packages, a cached stylesheet, Arabic fonts, and responsive site navigation. Graph and backlinks are visible by default, with a bounded scrollable backlinks list. GitHub Pages retains legacy `.html` addresses with canonical, noindex redirect pages; these are browser redirects because Pages does not support custom HTTP redirect rules. RSS keeps the original article identities.
+Field Guide opens in light mode and remembers your theme choice. Writing separates reading order from the latest posts. In Kobo Lab, choose a machine and an experiment, then copy the URL to share that result. Projects includes saved model outputs alongside code you can run locally.
+
+GitHub Pages retains legacy `.html` addresses with canonical, noindex redirect pages; these are browser redirects because Pages does not support custom HTTP redirect rules. RSS keeps the original article identities.
 
 The original Quarto history and `gh-pages` branch are retained for rollback. `netlify.toml` remains an optional alternative host configuration.
 

@@ -3,6 +3,8 @@ permalink: /en/lab/qwen4-35b-a3b-rtx5090
 title: "Qwen4-35B-A3B · RTX 5090 (32 GB)"
 description: "Kobo Lab recipe: Qwen4-35B-A3B (UD-Q4_K_XL) locally verified on RTX 5090 (32 GB) + Ryzen 9 9950X. 271.1 tok/s plain lossless (+32.7%, 275.1 server), 10,853 tok/s pp512 (2.02x), 1,008 tok/s adaptive code edit, 2,269 tok/s steady SSE, and full 256K context in 32 GB VRAM with 64/64 exact parity."
 section: lab
+series: local-ai
+seriesStep: 50
 date: 2026-12-05
 modified: 2026-12-06
 lang: en

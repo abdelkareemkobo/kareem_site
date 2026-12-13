@@ -10,7 +10,7 @@ toc: false
 publish: true
 dir: rtl
 seoTitle: عن عبدالكريم الخطيب | باحث NLP ومهندس ذكاء اصطناعي
-socialImage: kareem.webp
+plate: pen
 ---
 
 <section class="cv">

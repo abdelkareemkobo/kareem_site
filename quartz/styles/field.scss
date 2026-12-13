@@ -1,0 +1,104 @@
+// The frame supplies the margins; illustrated hubs run from rule to rule.
+body {
+  --field-pad: clamp(20px, 3.5vw, 64px);
+  --field-rule: 1px dashed var(--ed-line);
+}
+// Match the illustration's paper to the dark page without sampling the backdrop.
+html[saved-theme="dark"] .field-plate { filter: invert(92%) hue-rotate(180deg); }
+#quartz-root.page {
+  max-width: 1300px; width: 91%; margin: 0 auto; padding: 0;
+  border-inline: var(--field-rule); min-height: 100dvh;
+}
+#quartz-root.page > #quartz-body {
+  margin: 0; padding: 0;
+  > .center, > .sidebar.right { box-sizing: border-box; padding-inline: var(--field-pad); margin-inline: auto; max-width: calc(740px + 2 * var(--field-pad)); }
+  > .sidebar.right:empty, > .center > hr { display: none; }
+  > footer.kareem-footer { border-top: var(--field-rule); padding: 30px var(--field-pad); }
+}
+body:is([data-slug="index"],[data-slug="en/index"],[data-slug="blog/feed"],[data-slug="publish"],[data-slug="en/publish"],[data-slug="lab/index"],[data-slug="en/lab/index"]) #quartz-root.page > #quartz-body {
+  > .center { max-width: none; padding: 0; }
+  > .sidebar.right { display: none; }
+  .page-header,.page-footer,.popover-hint { margin: 0; padding: 0; }
+  .page-footer > .tags { margin-inline: var(--field-pad); }
+}
+body:is([data-slug="about"],[data-slug="en/about"],[data-slug="papers"],[data-slug*="digital-art/"],[data-slug*="lab/"]:not([data-slug$="lab/index"])) #quartz-root.page > #quartz-body > .center { max-width: 1080px; }
+@media(min-width:1180px) {
+  #quartz-root.page:has(.side-col) > #quartz-body {
+    grid-template-areas: 'left left' 'headline headline' 'prose right' 'links right' 'footer footer';
+    grid-template-columns: minmax(0, 1fr) minmax(245px, 26%); column-gap: 0;
+    > .center { display: contents; }
+    .page-header { grid-area: headline; padding-inline: var(--field-pad); }
+    .center > article, .page-footer { width: 100%; max-width: calc(740px + 2 * var(--field-pad)); box-sizing: border-box; padding-inline: var(--field-pad); margin-inline: auto; }
+    .center > article { grid-area: prose; }
+    .page-footer { grid-area: links; }
+    > .sidebar.right { padding-block: 30px; padding-inline: 0 var(--field-pad); }
+    .center > article, .page-footer { justify-self: start; }
+  }
+}
+@media(max-width:980px) { #quartz-root.page { width: 95%; } }
+@media(max-width:370px) { body { --field-pad: 15px; } }
+
+// One navigation row with the existing search, theme switch and notes drawer.
+#quartz-root.page > #quartz-body > .sidebar.left {
+  display: grid; grid-template-columns: 1fr auto auto auto auto auto;
+  align-items: center; gap: 0; margin: 0; padding: 0 var(--field-pad);
+  min-height: 82px; border-bottom: var(--field-rule); box-sizing: border-box;
+  font: 510 15px/1.45 var(--headerFont); direction: inherit;
+  .kareem-nav { display: contents; }
+  a { color: var(--ed-ink); background: transparent; font-weight: inherit; text-decoration: none; }
+  a:hover { color: var(--ed-accent); }
+  .field-brand { display: inline-flex; align-items: center; justify-self: start; gap: 10px; font-weight: 660; font-size: clamp(17px, 1.48vw, 22px); }
+  .field-brand:lang(en) { letter-spacing: -.05em; }
+  .field-brand img { margin: 0; flex: none; width: 1.55em; height: auto; border-radius: 0; }
+  .field-pages { display: flex; align-items: center; gap: clamp(18px,2.5vw,45px); padding-inline: 15px clamp(24px,6vw,100px); }
+  .field-pages a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  .field-pages a[aria-current] { text-decoration: underline; text-decoration-color: var(--ed-accent); text-underline-offset: 6px; }
+  .lang-switch { padding: 10px 12px; }
+  .field-contact { display: inline-flex; gap: 14px; align-items: center; padding: 9px 16px; margin-inline: 8px 14px; color: var(--ed-paper); background: var(--ed-ink); border-radius: 3px; }
+  .field-contact:hover { background: var(--ed-accent); }
+  .flex-component { gap: 0 !important; }
+  .flex-component > div { padding: 0; }
+  .search { width: auto; }
+  .search-button p { display: none; }
+  .explorer { width: 38px; height: 38px; order: 0; margin: 0; }
+  :is(.search-button,button.darkmode,.explorer .mobile-explorer) {
+    display: grid; place-items: center; width: 38px; height: 38px; min-width: 38px; padding: 0; margin: 0;
+    font-size: 16px; color: var(--ed-ink); background: transparent; border: none; border-radius: 3px;
+  }
+  :is(.search-button,button.darkmode,.explorer .mobile-explorer):hover { background: var(--ed-card); }
+  .search-button svg { margin: 0; width: 18px; height: 18px; }
+}
+#quartz-root #quartz-body:has(.kareem-listing[lang="en"]) > .sidebar.left .kareem-nav[lang="ar"],
+#quartz-root #quartz-body:has(.kareem-listing:not([lang="en"])) > .sidebar.left .kareem-nav[lang="en"] { display: none; }
+@media(max-width:1100px) {
+  #quartz-root.page > #quartz-body > .sidebar.left {
+    grid-template-columns: 1fr auto auto auto auto;
+    .field-contact { display: none; }
+    .field-pages { padding-inline-end: 15px; }
+  }
+}
+@media(max-width:900px) {
+  #quartz-root.page > #quartz-body > .sidebar.left {
+    padding: 0; grid-template-columns: 1fr auto auto auto; grid-template-rows: minmax(62px, auto) auto;
+    .field-brand { margin-inline-start: var(--field-pad); gap: 7px; font-size: 18px; }
+    .field-pages { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 5px; padding: 0 var(--field-pad); border-top: var(--field-rule); font-size: 15px; }
+    .explorer { margin-inline-end: calc(var(--field-pad) - 7px); }
+    .lang-switch { padding-inline: 8px; }
+  }
+}
+@media(max-width:510px) {
+  #quartz-root.page > #quartz-body > .sidebar.left {
+    grid-template-columns: 1fr auto auto;
+    .lang-switch { grid-row: 2; grid-column: 3; justify-self: end; padding-inline: 0; margin-inline-end: var(--field-pad); font-size: 14px; }
+    .field-pages { padding-inline-end: 22%; font-size: clamp(13px,3.6vw,15px); }
+    .field-brand { font-size: clamp(15px,4.4vw,18px); }
+    .field-brand img { width: 1.36em; }
+  }
+}
+@media(max-width:370px) {
+  #quartz-root.page > #quartz-body > .sidebar.left {
+    .field-brand { gap: 4px; }
+    .field-pages { padding-inline-end: 23%; }
+    .lang-switch { font-size: 13px; }
+  }
+}

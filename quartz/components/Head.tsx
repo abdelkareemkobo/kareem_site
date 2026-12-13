@@ -4,6 +4,9 @@ import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/re
 import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
+import { pageURL, translations } from "./KareemSeries"
+import { coverArt } from "./KareemCover"
+import { galleryCover } from "./KareemDigitalArt"
 export default (() => {
   const Head: QuartzComponent = ({
     cfg,
@@ -29,8 +32,13 @@ export default (() => {
 
     // Url of current page
     const socialUrl = new URL(fileData.slug === "index" ? "/" : `/${fileData.slug}.html`, url).href
-    const image = fileData.frontmatter?.socialImage
-    const imagePath = typeof image === "string" ? image : "/static/kareem.webp"
+    const slug = String(fileData.slug)
+    const section = fileData.frontmatter?.section
+    const illustrated = fileData.frontmatter?.publish === true
+    const gallery = /^(en\/)?digital-art\//.test(slug)
+    // The portrait identifies the author in Person schema, not the link being shared.
+    const imagePath = !illustrated ? "/static/field/die.webp"
+      : gallery ? galleryCover(slug) : coverArt(fileData)
     const ogImageDefaultPath = new URL(imagePath, new URL(`/${fileData.slug}.html`, url)).href
     const isoDate = (value: unknown) => {
       if (value === undefined || value === null) return undefined
@@ -49,16 +57,28 @@ export default (() => {
       alumniOf: { "@type": "CollegeOrUniversity", name: "Kafrelsheikh University" }, nationality: { "@type": "Country", name: "Egypt" },
       sameAs: ["https://github.com/abdelkareemkobo", "https://scholar.google.com/citations?user=lF1wxvcAAAAJ", "https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/", "https://x.com/AbdelkareemElk1", "https://www.youtube.com/@abdelkareemai"],
     }
-    const section = fileData.frontmatter?.section
+    const personRef = { "@id": person["@id"] }
+    const fieldStyle = /^(en\/)?(index|publish)$/.test(slug) ? "home"
+      : /^(en\/)?lab\//.test(slug) ? "lab"
+      : /^(en\/)?about$/.test(slug) || slug === "papers" ? "profile"
+      : fileData.frontmatter?.listing || fileData.frontmatter?.guideFor || /^tags(\/|$)/.test(slug) ? "writing"
+      : (section === "blog" || section === "til") && dated ? "reading" : undefined
     const hub = section === "til" ? { name: "ملاحظات", url: `${url.origin}/til/index.html` } : section === "blog" ? { name: "المدونة", url: `${url.origin}/blog/feed.html` } : section === "lab" ? (language.startsWith("en") ? { name: "Kobo Lab", url: `${url.origin}/en/lab/index.html` } : { name: "مختبر كوبو", url: `${url.origin}/lab/index.html` }) : undefined
     const englishPage = language.startsWith("en")
+    const edition = section === "lab" ? (englishPage ? "Kobo Lab" : "مختبر كوبو")
+      : section === "digital-art" ? (englishPage ? "Digital art" : "فن رقمي")
+      : slug === "index" || slug === "en/index" ? (englishPage ? "Arabic NLP" : "معالجة اللغة العربية")
+      : section === "til" ? (englishPage ? "Short notes" : "ملاحظات قصيرة")
+      : section === "blog" ? (englishPage ? "Writing" : "الكتابات")
+      : (englishPage ? "Abdelkareem Elkhateb" : "عبدالكريم الخطيب")
     const breadcrumbs = [{ "@type": "ListItem", position: 1, name: englishPage ? "Home" : "الرئيسية", item: url.origin + (englishPage ? "/en/index.html" : "/") }, ...(dated && hub ? [{ "@type": "ListItem", position: 2, name: hub.name, item: hub.url }] : []), { "@type": "ListItem", position: dated && hub ? 3 : 2, name: String(fileData.frontmatter?.title ?? title), item: socialUrl }]
     const schema = {
       "@context": "https://schema.org",
       "@graph": [
-        ...(home ? [{ "@type": "WebSite", "@id": `${url.origin}/#website`, url: url.origin + "/", name: cfg.pageTitle, alternateName: ["Abdelkareem Elkhateb", "Kareem AI"], inLanguage: ["ar", "en"], publisher: person }, person] : []),
-        { "@type": "WebPage", "@id": socialUrl + "#webpage", url: socialUrl, name: title, description, inLanguage: language, isPartOf: { "@id": `${url.origin}/#website` }, ...(home ? { mainEntity: { "@id": person["@id"] } } : {}) },
-        ...(dated ? [{ "@type": "BlogPosting", "@id": socialUrl + "#article", headline: fileData.frontmatter?.title, description, image: ogImageDefaultPath, datePublished: dated, dateModified: modified, inLanguage: language, author: person, publisher: person, mainEntityOfPage: { "@id": socialUrl + "#webpage" } }] : []),
+        ...(home ? [{ "@type": "WebSite", "@id": `${url.origin}/#website`, url: url.origin + "/", name: cfg.pageTitle, alternateName: ["Abdelkareem Elkhateb", "Kareem AI"], inLanguage: ["ar", "en"], publisher: personRef }] : []),
+        ...(home || dated ? [person] : []),
+        { "@type": "WebPage", "@id": socialUrl + "#webpage", url: socialUrl, name: title, description, inLanguage: language, isPartOf: { "@id": `${url.origin}/#website` }, ...(home ? { mainEntity: personRef } : {}) },
+        ...(dated ? [{ "@type": "BlogPosting", "@id": socialUrl + "#article", headline: fileData.frontmatter?.title, description, image: ogImageDefaultPath, datePublished: dated, dateModified: modified, inLanguage: language, author: personRef, publisher: personRef, mainEntityOfPage: { "@id": socialUrl + "#webpage" } }] : []),
         ...(!home && fileData.slug !== "404" && fileData.slug !== "en/index" ? [{ "@type": "BreadcrumbList", itemListElement: breadcrumbs }] : []),
       ],
     }
@@ -85,11 +105,10 @@ export default (() => {
         {fileData.frontmatter?.series === "embedding" && <link rel="alternate" type="application/rss+xml" title="Embedding Models & Vector Search" href={`${baseDir}/blog/posts/nlp/embedding_world/index.xml`} />}
         {(language.startsWith("ar")
           ? ["ibm-plex-sans-arabic-arabic-400-normal", "ibm-plex-sans-arabic-arabic-700-normal"]
-          : ["ibm-plex-sans-arabic-latin-400-normal", "jetbrains-mono-latin-500-normal"]
+          : ["dm-sans-latin"]
         ).map(font => <link rel="preload" href={`${baseDir}/static/fonts/${font}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />)}
         {(() => {
-          const pairs: Record<string, [string, string]> = { "index": ["/", "/en/index.html"], "en/index": ["/", "/en/index.html"], "about": ["/about.html", "/en/about.html"], "en/about": ["/about.html", "/en/about.html"], "blog/snapdragon-x2-cohere-transcribe-2-lossless": ["/blog/snapdragon-x2-cohere-transcribe-2-lossless-ar.html", "/blog/snapdragon-x2-cohere-transcribe-2-lossless.html"], "blog/snapdragon-x2-cohere-transcribe-2-lossless-ar": ["/blog/snapdragon-x2-cohere-transcribe-2-lossless-ar.html", "/blog/snapdragon-x2-cohere-transcribe-2-lossless.html"] }
-          const pair = pairs[String(fileData.slug)]
+          const pair = translations(String(fileData.slug))?.map(pageURL)
           return pair ? <>
             <link rel="alternate" hrefLang="ar" href={url.origin + pair[0]} />
             <link rel="alternate" hrefLang="en" href={url.origin + pair[1]} />
@@ -119,7 +138,7 @@ export default (() => {
 
         {(
           <>
-            <meta property="og:image" content={ogImageDefaultPath} />
+            <meta property="og:image" content={ogImageDefaultPath} data-edition={illustrated ? edition : undefined} />
             <meta property="og:image:url" content={ogImageDefaultPath} />
             <meta name="twitter:image" content={ogImageDefaultPath} />
             <meta
@@ -142,6 +161,9 @@ export default (() => {
         <meta name="generator" content="Quartz" />
 
         {css.map((resource) => CSSResourceToStyleElement(resource, true))}
+        {fieldStyle && <link rel="stylesheet" href={`/static/field-${fieldStyle}.css`}
+          data-popover-style={fieldStyle === "profile" || fieldStyle === "lab" ? fieldStyle : undefined} />}
+        {/^(en\/)?digital-art\//.test(String(fileData.slug)) && <link rel="stylesheet" href="/static/digital-art.css" />}
         {js
           .filter((resource) => resource.loadTime === "beforeDOMReady")
           .map((res) => JSResourceToScriptElement(res, true))}

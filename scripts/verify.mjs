@@ -12,17 +12,28 @@ const manifest = JSON.parse(await fs.readFile('.quartz/publish-manifest.json', '
 const publicFiles = new Set((await files(path.join(root, 'public'))).map(f => path.relative(path.join(root, 'public'), f)))
 const failures = []
 const brokenLinks = []
+const indexed = new Set()
+const alternates = new Map()
 for (const note of manifest.notes) {
   const file = slugifyFilePath(note) + '.html'
   const html = await fs.readFile(path.join('public', file), 'utf8')
   const tree = fromHtml(html)
   const data = matter(await fs.readFile(path.join('.publish-content', note), 'utf8')).data
   const expectedURL = file === 'index.html' ? 'https://kareemai.com/' : `https://kareemai.com/${file}`
-  let canonical = 0, description = 0, schema = 0
+  indexed.add(expectedURL)
+  let canonical = 0, description = 0, schema = 0, headings = 0
+  let socialImage, twitterImage, articleImage
   visit(tree, 'element', node => {
     const p = node.properties
     if (node.tagName === 'link' && String(p.rel).includes('canonical')) { canonical++; if (p.href !== expectedURL) failures.push(`${file}: canonical URL differs from published URL`) }
+    if (node.tagName === 'h1') headings++
+    if (node.tagName === 'link' && p.hrefLang && String(p.rel).includes('alternate')) {
+      if (!alternates.has(expectedURL)) alternates.set(expectedURL, {})
+      alternates.get(expectedURL)[p.hrefLang] = p.href
+    }
     if (node.tagName === 'meta' && p.name === 'description') description++
+    if (node.tagName === 'meta' && p.property === 'og:image') socialImage = p.content
+    if (node.tagName === 'meta' && p.name === 'twitter:image') twitterImage = p.content
     if (node.tagName === 'script' && p.type === 'application/ld+json') {
       schema++
       try {
@@ -31,6 +42,7 @@ for (const note of manifest.notes) {
         if (file === 'index.html' && !graph.some(n => n['@type'] === 'WebSite')) failures.push('Missing WebSite schema')
         if (data.date) {
           const article = graph.find(n => n['@type'] === 'BlogPosting')
+          articleImage = article?.image
           if (!article || article.headline !== data.title || Number.isNaN(Date.parse(article.datePublished)) || article.mainEntityOfPage?.['@id'] !== expectedURL + '#webpage') failures.push(`${file}: invalid article identity/date/schema`)
         }
       } catch { failures.push(`${file}: invalid JSON-LD`) }
@@ -53,11 +65,26 @@ for (const note of manifest.notes) {
       else brokenLinks.push(issue)
     }
   })
+  const asset = socialImage?.replace(/^https:\/\/kareemai\.com\//, '')
+  if (!asset?.endsWith('.jpg') || !publicFiles.has(asset) || socialImage !== twitterImage || (data.date && articleImage !== socialImage)) {
+    failures.push(`${file}: expected one local JPEG for Open Graph, X and article schema`)
+  }
   if (canonical !== 1 || description !== 1) failures.push(`${file}: expected one canonical and description`)
+  if (headings !== 1) failures.push(`${file}: expected one main heading, found ${headings}`)
   if (schema !== 1) failures.push(`${file}: expected one structured data graph`)
   if (html.includes('::: {.')) failures.push(`${file}: leftover Quarto fences`)
 }
 for (const name of ['sitemap.xml', 'blog/feed.xml', 'robots.txt', 'CNAME']) assert(publicFiles.has(name), `Missing ${name}`)
+const sitemap = await fs.readFile('public/sitemap.xml', 'utf8')
+const locations = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1])
+assert.equal(locations.length, indexed.size, 'Sitemap must list each published page once')
+assert.deepEqual(new Set(locations), indexed, 'Sitemap must use exact published canonical URLs')
+for (const [url, pair] of alternates) {
+  assert([pair.ar, pair.en].includes(url), `Missing self alternate for ${url}`)
+  for (const target of [pair.ar, pair.en]) {
+    assert.deepEqual(alternates.get(target), pair, `Missing reciprocal alternate: ${url} → ${target}`)
+  }
+}
 const blogFeed = await fs.readFile('public/blog/feed.xml', 'utf8')
 const tilFeed = await fs.readFile('public/til/index.xml', 'utf8')
 assert(!blogFeed.includes('<link>https://kareemai.com/til/'), 'Blog feed must exclude TIL notes')

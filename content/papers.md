@@ -9,7 +9,6 @@ publish: true
 lang: ar
 dir: rtl
 seoTitle: الأبحاث | عبدالكريم الخطيب
-socialImage: /kareem.webp
 ---
 
 للقائمة الكاملة وأرقام الاستشهاد المحدّثة، راجع صفحتي على [Google Scholar](https://scholar.google.com/citations?user=lF1wxvcAAAAJ).

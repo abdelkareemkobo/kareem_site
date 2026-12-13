@@ -3,6 +3,8 @@ permalink: /lab/cohere-transcribe-2-nano
 title: "Cohere Transcribe 2 Nano · تحويل صوت بلا خسارة على X2 Elite"
 description: "وصفة مختبر كوبو: نموذج Cohere Transcribe 2.0 Nano (450M) و2B بدقة BF16/FP16 بلا خسارة على Snapdragon X2 Elite تحت Omarchy Linux. تحويل عربي أسرع بـ8.9× (65.7× الزمن الحقيقي، 152.6 ms لـ10 ثوانٍ) وإنجليزي بـ89.3× وتطابق تام 64/64 و42/42."
 section: lab
+series: local-ai
+seriesStep: 40
 date: 2026-12-08
 lang: ar
 dir: rtl

@@ -1,9 +1,12 @@
 import fs from "node:fs"
 import path from "node:path"
-import { QuartzComponent, QuartzComponentConstructor } from "./types"
+import { toString } from "hast-util-to-string"
+import type { ComponentChildren } from "preact"
+import { visit } from "unist-util-visit"
+import type { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
+import { pageURL, readingPath, SeriesFeature } from "./KareemSeries"
 
-// Homepage hero (name, buttons, stat chips, typed terminal) and project cards.
-// Numbers come from data/site-stats.json, refreshed at build time by scripts/site-stats.mjs.
+// Public Hugging Face, GitHub and YouTube data refreshed by scripts/site-stats.mjs.
 
 type Stats = { hfDownloads?: number; hfModelCount?: number; models?: Record<string, number>; repos?: Record<string, number>; videos?: { id: string; title: string; date: string }[] }
 const readStats = (): Stats => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "site-stats.json"), "utf8")) } catch { return {} } }
@@ -11,98 +14,333 @@ const short = (n?: number) => n === undefined ? "" : n >= 10000 ? `${Math.floor(
 
 // Line-art icons: 2px strokes in currentColor, one rust accent each.
 const svg = (body: string) => <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: body }} />
-const icons: Record<string, string> = {
-  ocr: `<path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8"/><path d="M16 18h12M16 23h16M16 28h9"/><circle cx="31" cy="33" r="6" class="accent-stroke"/><path d="M35.5 37.5 41 43" class="accent-stroke"/>`,
-  embed: `<circle cx="10" cy="38" r="3"/><path d="M12 36 34 12M12 37l26 0M12 35l12-22"/><circle cx="35" cy="11" r="3" class="accent-fill"/><circle cx="40" cy="37" r="3"/><circle cx="25" cy="11" r="3"/><path d="M28 11h4"/>`,
-  falcon: `<path d="M8 30c4-12 14-20 26-20 4 0 6 2 6 5 0 2-2 3-4 3l4 4c-3 2-7 2-10 0"/><path d="M8 30c6 2 12 2 18-2"/><path d="M14 38c6 0 12-2 16-6"/><circle cx="31" cy="16" r="1.6" class="accent-fill"/><path d="M36 18l4 4" class="accent-stroke"/>`,
-  tools: `<path d="M8 10h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H20l-8 7v-7H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path d="M33 31l8 8" class="accent-stroke"/><circle cx="31" cy="29" r="4" class="accent-stroke"/><path d="M12 18h14M12 23h9"/>`,
-  run: `<path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8"/><path d="M26 16l-7 11h7l-4 10 10-13h-7l4-8z" class="accent-stroke"/>`,
-  font: `<path d="M6 8h14a4 4 0 0 1 4 4v28a3 3 0 0 0-3-3H6z"/><path d="M42 8H28a4 4 0 0 0-4 4v28a3 3 0 0 1 3-3h15z"/><path d="M10 20c2-3 6-3 7 0s-3 6-7 6" class="accent-stroke"/><path d="M29 17h8M29 22h8M29 27h5"/>`,
-  gpu: `<rect x="10" y="10" width="28" height="28"/><rect x="17" y="17" width="14" height="14" class="accent-stroke"/><path d="M16 4v6M24 4v6M32 4v6M16 38v6M24 38v6M32 38v6M4 16h6M4 24h6M4 32h6M38 16h6M38 24h6M38 32h6"/>`,
-  pen: `<path d="M30 8l10 10-20 20H10V28z"/><path d="M26 12l10 10" class="accent-stroke"/><path d="M8 42h32"/>`,
-  seo: `<path d="M6 40h36"/><path d="M10 34l8-8 6 5 12-14"/><path d="M30 17h6v6"/><circle cx="17" cy="15" r="7" class="accent-stroke"/><path d="M22 20l5 5" class="accent-stroke"/>`,
-}
+const ocrIcon = `<path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8"/><path d="M16 18h12M16 23h16M16 28h9"/><circle cx="31" cy="33" r="6" class="accent-stroke"/><path d="M35.5 37.5 41 43" class="accent-stroke"/>`
 
-type Project = { icon: string; name: string; ar: string; en: string; read?: string; model?: string; repo?: string; paper?: string; videoTitle?: string; downloads?: (s: Stats) => number | undefined; extra?: boolean; snippet?: { lang: string; code: string } }
-const projects: Project[] = [
-  { icon: "ocr", name: "QARI-OCR", ar: "قراءة النصوص العربية من الصور والمخطوطات بنماذج لغوية متعددة الوسائط.", en: "Reads Arabic text from images and manuscripts with a multimodal LLM.", paper: "https://arxiv.org/abs/2506.02295", model: "https://huggingface.co/NAMAA-Space/Qari-OCR-0.4.0-VL-4B-Instruct" },
-  { icon: "embed", name: "Bojji & Zarra", ar: "نماذج تضمين عربية ثابتة، صغيرة وسريعة على المعالج.", en: "Small, fast static Arabic embeddings that run on a CPU.", read: "/blog/posts/minishlab/blog_zaraah.html", model: "https://huggingface.co/NAMAA-Space/bojji", downloads: s => (s.models?.["NAMAA-Space/bojji"] ?? 0) + (s.models?.["NAMAA-Space/zarra"] ?? 0),
-    snippet: { lang: "python", code: `from model2vec import StaticModel\n\nmodel = StaticModel.from_pretrained("NAMAA-Space/zarra")\nvectors = model.encode(["مرحباً بالعالم"])` } },
-  { icon: "falcon", name: "Sakr · صقر", ar: "نموذج بحجم 50 مليون معامل لتوليد بيانات عربية على المعالج.", en: "A 50M-parameter model that generates Arabic data on a CPU.", read: "/blog/posts/nlp/embedding_world/sakr_v1.html", model: "https://huggingface.co/Abdelkareem/sakr-50m-arabic-base", downloads: s => s.models?.["Abdelkareem/sakr-50m-arabic-base"],
-    snippet: { lang: "python", code: `from transformers import pipeline\n\ngenerate = pipeline("text-generation", model="Abdelkareem/sakr-50m-arabic-base")\nprint(generate("الذكاء الاصطناعي", max_new_tokens=40)[0]["generated_text"])` } },
-  { icon: "tools", name: "Gemma Arabic tools", ar: "ضبط Gemma 3 لاستدعاء الأدوات بالعربية دون RAG.", en: "Gemma 3 fine-tuned to call tools from Arabic requests, no RAG.", read: "/blog/posts/nlp/gemma_tool_calling.html", model: "https://huggingface.co/Abdelkareem/gemma3-ar-toolcall-best-gguf", downloads: s => (s.models?.["Abdelkareem/gemma3-ar-toolcall-best-gguf"] ?? 0) + (s.models?.["Abdelkareem/functiongemma-ar-toolcall"] ?? 0),
-    snippet: { lang: "bash", code: `huggingface-cli download Abdelkareem/gemma3-ar-toolcall-best-gguf --local-dir gemma-ar\nllama-cli -m gemma-ar/gemma-3-1b-it.Q4_K_M.gguf \\\n  --lora gemma-ar/gemma3_ar_toolcall_lora.gguf` } },
-  { icon: "run", name: "HyperRun", ar: "بحث وإجابة من التوثيق التقني، مستضاف ذاتياً.", en: "Self-hosted search and answers over technical docs.", read: "/blog/posts/nlp/embedding_world/hyperrun.html", repo: "https://github.com/abdelkareemkobo/hyperrun",
-    snippet: { lang: "bash", code: `git clone https://github.com/abdelkareemkobo/hyperrun\ncd hyperrun && uv sync` } },
-  { icon: "seo", name: "SEO Otter", ar: "أداة مفتوحة المصدر لتدقيق SEO ببيانات Search Console.", en: "Open-source SEO auditor built on Search Console data.", repo: "https://github.com/abdelkareemkobo/seo_otter", videoTitle: "SEO Otter",
-    snippet: { lang: "bash", code: `pip install git+https://github.com/abdelkareemkobo/seo_otter\nseo-otter-audit --help` } },
-  { icon: "gpu", name: "Kobo Lab", ar: "وصفات محلية لنماذج اللغة بإيصالات قياس: Snapdragon X2 Elite على Omarchy Linux، وRTX 5090.", en: "Receipt-backed local LLM recipes: Snapdragon X2 Elite on Omarchy Linux, plus RTX 5090.", read: "/lab/index.html" },
-  { icon: "font", name: "Arabic font search", ar: "التعرّف على خطوط الكتب العربية القديمة بالبحث بصور DINOv3.", en: "Identifies fonts in historical Arabic books with DINOv3 image search.", read: "/blog/posts/nlp/dinvo3-for-arabic-scripts.html", extra: true },
-  { icon: "gpu", name: "GPUVec", ar: "مقارنة أسعار وحدات GPU السحابية لاختيار الأرخص للتدريب والتشغيل.", en: "Compares cloud GPU prices to find the cheapest for training and inference.", read: "/blog/posts/life_style/gpuvec.html", extra: true },
-]
-type Paper = { title: string; year: number; venue: string; cites?: number; link: string; site: string }
+const sakrId = "Abdelkareem/sakr-50m-arabic-base"
+const sakrArticle = "blog/posts/nlp/embedding_world/sakr_v1"
+const qariId = "NAMAA-Space/Qari-OCR-0.4.0-VL-4B-Instruct"
+const bojjiId = "NAMAA-Space/bojji"
+const zarraId = "NAMAA-Space/zarra"
+const gemmaId = "Abdelkareem/gemma3-ar-toolcall-best-gguf"
+const modelURL = (id: string) => `https://huggingface.co/${id}`
+const qariPaper = "https://arxiv.org/abs/2506.02295"
+const scholar = "https://scholar.google.com/citations?user=lF1wxvcAAAAJ"
+
+type Paper = { title: string; year: number; venue: string; cites?: number; link: string; site: string; selected?: boolean }
 const research: { icon: string; ar: string; en: string; papers: Paper[] }[] = [
   { icon: "ocr", ar: "تقنيات اللغة العربية", en: "Arabic language technology", papers: [
-    { title: "QARI-OCR: High-Fidelity Arabic Text Recognition through Multimodal LLM Adaptation", year: 2025, venue: "arXiv", cites: 11, link: "https://arxiv.org/abs/2506.02295", site: "arXiv" },
+    { title: "QARI-OCR: High-Fidelity Arabic Text Recognition through Multimodal Large Language Model Adaptation", year: 2025, venue: "arXiv", cites: 11, link: qariPaper, site: "arXiv", selected: true },
   ] },
   { icon: "pulse", ar: "الذكاء الاصطناعي الطبي", en: "Medical AI", papers: [
-    { title: "Explainable AI for Alzheimer’s Detection via Particle Swarm Optimization", year: 2023, venue: "IEEE Access", cites: 65, link: "https://www.researchgate.net/publication/375102394", site: "ResearchGate" },
-    { title: "Explainable Self-Supervised Learning for Medical Image Diagnosis Based on DINO V2", year: 2025, venue: "Scientific Reports", cites: 8, link: "https://www.nature.com/articles/s41598-025-15604-6", site: "Nature" },
+    { title: "Explainable AI for Alzheimer’s Detection via Particle Swarm Optimization", year: 2023, venue: "IEEE Access", cites: 65, link: "https://www.researchgate.net/publication/375102394", site: "ResearchGate", selected: true },
+    { title: "Explainable Self-Supervised Learning for Medical Image Diagnosis Based on DINO V2", year: 2025, venue: "Scientific Reports", cites: 8, link: "https://www.nature.com/articles/s41598-025-15604-6", site: "Nature", selected: true },
     { title: "Leverage DINOv2 on Parasitic Egg Detection", year: 2025, venue: "Springer ISBC", link: "https://link.springer.com/chapter/10.1007/978-3-031-87721-4_16", site: "Springer" },
     { title: "Optimizing Medical Image Classification with Advanced Segmentation", year: 2024, venue: "ICFTAC", link: "https://www.researchgate.net/publication/390783955", site: "ResearchGate" },
     { title: "AI-Powered ICare: Infant Cry Analysis and Speech Therapy", year: 2024, venue: "Egyptian Journal of AI", cites: 1, link: "https://www.researchgate.net/publication/384044186", site: "ResearchGate" },
   ] },
-  { icon: "community", ar: "التعلّم الاتحادي ونماذج اللغة", en: "Federated learning & LLMs", papers: [
-    { title: "Flowertune: A Cross-Domain Benchmark for Federated Fine-Tuning of LLMs", year: 2026, venue: "NeurIPS 2026", cites: 11, link: "https://arxiv.org/abs/2506.02961", site: "arXiv" },
-  ] },
 ]
 const allPapers = research.flatMap(g => g.papers)
+const flowerTune = "https://arxiv.org/abs/2506.02961"
+function contribution(en: boolean) {
+  const role = en ? "Benchmark contributor, not a paper author" : "ساهمت في المعيار ولم أشارك في تأليف الورقة"
+  return <a href={flowerTune}><bdi lang="en">FlowerTune · NeurIPS 2025</bdi> · {role}</a>
+}
 const drafts = [
   { ar: "دليل معالجة اللغة العربية", en: "The Arabic NLP Handbook", arNote: "بناء أنظمة حديثة للعربية، من التحليل الصرفي إلى ضبط نماذج اللغة.", enNote: "Building modern Arabic systems, from morphology to fine-tuning LLMs." },
   { ar: "المحوّلات الفعّالة", en: "Efficient Transformers", arNote: "التقطير والتكميم والتقليم لتشغيل النماذج على أجهزة محدودة.", enNote: "Distillation, quantisation and pruning for limited hardware." },
   { ar: "الذكاء الاصطناعي في الإنتاج", en: "Production AI", arNote: "تشغيل النماذج وإدارتها ومراقبتها في أنظمة حقيقية.", enNote: "Serving, managing and monitoring models in real systems." },
 ]
-const labels = (en: boolean) => en
-  ? { line: "AI engineer and Arabic NLP researcher. I build small, fast Arabic models that run on ordinary hardware.", projects: "Projects", writing: "Writing", contact: "Contact", downloads: "downloads of my models & datasets", papers: "research papers", models: "open models", projectsTitle: "Projects", read: "Read", model: "Model", code: "Code", paper: "Paper", video: "Video", dl: "downloads", stars: "stars", writingHref: "/blog/feed.html#en", allProjects: "All projects", drafts: "Writing in progress", draft: "In progress" }
-  : { line: "مهندس ذكاء اصطناعي وباحث في معالجة اللغة العربية. أبني نماذج عربية صغيرة وسريعة تعمل على أجهزة عادية.", projects: "المشاريع", writing: "المقالات", contact: "تواصل معي", downloads: "تنزيل لنماذجي وبياناتي", papers: "أوراق بحثية", models: "نموذجاً مفتوحاً", projectsTitle: "المشاريع", read: "اقرأ", model: "النموذج", code: "الكود", paper: "الورقة", video: "فيديو", dl: "تنزيل", stars: "نجمة", writingHref: "/blog/feed.html", allProjects: "كل المشاريع", drafts: "قيد الكتابة", draft: "قيد الكتابة" }
 
-const projectCard = (p: Project, en: boolean, s: Stats) => {
-  const t = labels(en)
-  const downloads = p.downloads?.(s)
-  const stars = p.repo ? s.repos?.[p.repo.split("/").pop()!] : undefined
-  const video = p.videoTitle ? s.videos?.find(v => v.title.startsWith(p.videoTitle!)) : undefined
-  return <div class="pcard">
-    <div class="pcard-icon">{svg(icons[p.icon])}</div>
-    <div class="pcard-body">
-      <h3>{p.name}</h3>
-      <p>{en ? p.en : p.ar}</p>
-      <div class="pcard-links">
-        {p.read && <a class="chip chip-solid" href={en && p.read.startsWith("/lab/") ? "/en" + p.read : p.read}>{t.read}</a>}
-        {p.paper && <a class="chip chip-solid" href={p.paper}>{t.paper}</a>}
-        {p.model && <a class="chip" href={p.model}>{t.model}</a>}
-        {p.repo && <a class="chip" href={p.repo}>{t.code}</a>}
-        {video && <a class="chip" href={`https://www.youtube.com/watch?v=${video.id}`}>{t.video}</a>}
-        {downloads ? <span class="pstat">↓ {short(downloads)} {t.dl}</span> : null}
-        {stars ? <span class="pstat">★ {stars} {t.stars}</span> : null}
+type Files = QuartzComponentProps["allFiles"]
+type Link = [string, string]
+type Snippet = { title: string; lang: "Python" | "Bash"; code: ComponentChildren; note?: string }
+
+function example({ title, lang, code, note }: Snippet, en: boolean) {
+  return <details class="field-example">
+    <summary>{title}</summary>
+    {note && <p>{note}</p>}
+    <pre dir="ltr" tabIndex={0}><code>{code}</code></pre>
+    <button type="button" data-copy aria-live="polite">{en ? `Copy ${lang}` : `نسخ كود ${lang}`}</button>
+  </details>
+}
+
+// The published CUDA evaluation is the source of the quoted text. Keep its
+// original spelling and stop at the chosen phrase, not an arbitrary character.
+const excerpts = [
+  { prompt: "الطقس اليوم", end: "بشكل كبير", en: "“The weather today” drifts into football. This model continues text; it doesn’t check facts.", ar: "بدأ النص بالطقس وانتقل إلى كرة القدم. صقر يُكمل النص ولا يتحقق من صحة المعلومات." },
+  { prompt: "مرحبا، اسمي", end: "بحياتي", en: "“Hello, my name is” leads into a colloquial first-person story.", ar: "بعد «مرحبا، اسمي» يحكي صقر قصة بالعامية على لسان المتكلم." },
+  { prompt: "اللغة العربية هي", end: "التركية والعربية.", en: "“The Arabic language is” opens like a definition, then mixes up languages.", ar: "يبدأ النص كأنه تعريف للغة العربية، ثم يخلط بين اللغات." },
+]
+
+function savedOutputs(files: Files) {
+  const article = files.find(file => file.slug === sakrArticle)
+  const outputs = new Map<string, string>()
+  if (article?.htmlAst) visit(article.htmlAst, "element", node => {
+    if (node.tagName !== "code" || outputs.size === excerpts.length) return
+    const text = toString(node).trim()
+    for (const { prompt, end } of excerpts) {
+      if (outputs.has(prompt) || !text.startsWith(prompt)) continue
+      const stop = text.indexOf(end, prompt.length)
+      if (stop !== -1) outputs.set(prompt, text.slice(prompt.length, stop + end.length))
+    }
+  })
+  return excerpts.map(excerpt => {
+    const output = outputs.get(excerpt.prompt)
+    if (!output) throw new Error(`Missing Sakr evaluation excerpt in ${sakrArticle}: ${excerpt.prompt}`)
+    return { ...excerpt, output }
+  })
+}
+
+function sakrSpotlight(files: Files, en: boolean, stats: Stats) {
+  const samples = savedOutputs(files)
+  const downloads = stats.models?.[sakrId]
+  return <section class="sakr-spotlight" id="sakr">
+    <div class="sakr-portrait">
+      <img class="field-plate" src="/static/field/sakr.svg" width="400" height="300" alt="" />
+      <span class="field-label">{en ? "01   /   Arabic generation" : "٠١   /   توليد النصوص العربية"}</span>
+      <h2><bdi lang="en">Sakr</bdi> <span lang="ar">صقر</span></h2>
+      <p>{en ? "A 50M-parameter base model trained from scratch on Arabic web pages. It runs on a CPU." : "نموذج أساسي من ٥٠ مليون معامل، درّبته من الصفر على صفحات ويب عربية. يعمل على المعالج المركزي."}</p>
+      <div class="field-resources">
+        <a href={modelURL(sakrId)}>{en ? "Model files" : "ملفات النموذج"} ↗</a>
+        <a href={pageURL(sakrArticle)} hrefLang="ar">{en ? <>Training notes · <bdi lang="ar">عربي</bdi></> : "كيف درّبت صقر؟"} ↗</a>
       </div>
-      {p.snippet && <details class="try">
-        <summary>{en ? "Try it" : "جرّبه"}</summary>
-        <div class="codebox" dir="ltr"><div class="codebox-bar"><span>{p.snippet.lang}</span><button type="button" class="copy" data-copy>{en ? "Copy" : "نسخ"}</button></div><pre><code>{p.snippet.code}</code></pre></div>
-      </details>}
+      {!!downloads && <small>{short(downloads)} {en ? "downloads" : "تنزيلاً"}</small>}
+    </div>
+    <div class="sakr-samples">
+      <h3>{en ? "What comes next?" : "كيف سيُكمل صقر النص؟"}</h3>
+      <p>{en ? "Choose a prompt to inspect a saved output from the CUDA evaluation. No model runs in this page." : "اختر بداية جملة لترى مقتطفًا من نتائج الاختبار على CUDA. هذه نتائج محفوظة، ولا يعمل النموذج على الصفحة."}</p>
+      <div class="sakr-choices" role="group" aria-label={en ? "Arabic prompt" : "بداية الجملة"}>
+        {samples.map(({ prompt }, i) => <button type="button" lang="ar" dir="rtl" aria-pressed={i === 0} aria-controls={`sakr-output-${i}`}>{prompt}</button>)}
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {samples.map((sample, i) => <div class="sakr-output" id={`sakr-output-${i}`} hidden={i !== 0}>
+          <blockquote dir="rtl" lang="ar"><em>{sample.prompt}</em>{sample.output} …</blockquote>
+          <p>{en ? sample.en : sample.ar}</p>
+        </div>)}
+      </div>
+      {example({
+        title: en ? "Try Sakr in Python" : "جرّب صقر باستخدام بايثون",
+        note: en ? "Install PyTorch and Transformers. The first run downloads the base checkpoint from Hugging Face. Sampling varies by run." : "ثبّت PyTorch وTransformers. عند التشغيل لأول مرة ستُنَزَّل أوزان النموذج من Hugging Face. تختلف النتيجة من مرة لأخرى.",
+        lang: "Python",
+        code: <>{`from transformers import pipeline
+
+generate = pipeline(
+    "text-generation",
+    model="${sakrId}",
+    device=-1,
+)
+print(generate("`}<bdi lang="ar" dir="rtl">{samples[0].prompt}</bdi>{`", max_new_tokens=40,
+               do_sample=True)[0]["generated_text"])`}</>,
+      }, en)}
+    </div>
+  </section>
+}
+
+type Project = {
+  name: string
+  task: string
+  description: string
+  links: Link[]
+  snippet?: Snippet
+  downloads?: number
+  stars?: number
+}
+
+function catalogue(en: boolean, stats: Stats): Project[] {
+  const source = en ? "Source" : "الكود"
+  const read = en ? "Read" : "اقرأ بالإنجليزية"
+  const hyperrun = "https://github.com/abdelkareemkobo/hyperrun"
+  const otter = "https://github.com/abdelkareemkobo/seo_otter"
+  const demo = stats.videos?.find(v => v.title.startsWith("SEO Otter"))
+  return [
+    {
+      name: "QARI-OCR",
+      task: en ? "Read Arabic scans" : "قراءة الصفحات الممسوحة ضوئيًا",
+      description: en ? "A vision-language model for Arabic manuscripts and printed books. The model card documents the 4B release; the paper describes the earlier research." : "نموذج لقراءة الكتب والمخطوطات العربية. تشرح بطاقة النموذج استخدام إصدار ٤ مليارات معامل، وتعرض الورقة البحثية الإصدارات السابقة.",
+      links: [[en ? "4B usage" : "استخدام إصدار 4B", `${modelURL(qariId)}#usage`], [en ? "Paper" : "الورقة البحثية", qariPaper]],
+    },
+    {
+      name: "Bojji & Zarra",
+      task: en ? "Find related sentences" : "البحث عن جمل متقاربة في المعنى",
+      description: en ? "Static Arabic embeddings for CPU search. Compare similarity and retrieval results before choosing a model." : "نماذج تضمين ثابتة للعربية تعمل على المعالج المركزي. قارن نتائج التشابه والاسترجاع قبل اختيار النموذج.",
+      links: [["Bojji", modelURL(bojjiId)], ["Zarra", modelURL(zarraId)], [en ? "Evaluation" : "التقييم", "/blog/posts/minishlab/blog_zaraah.html"]],
+      downloads: (stats.models?.[bojjiId] ?? 0) + (stats.models?.[zarraId] ?? 0),
+      snippet: {
+        title: en ? "Try Zarra in Python" : "جرّب Zarra باستخدام بايثون", lang: "Python",
+        code: `from model2vec import StaticModel
+
+model = StaticModel.from_pretrained("${zarraId}")
+vectors = model.encode(["مرحباً بالعالم"])`,
+      },
+    },
+    {
+      name: "Gemma Arabic tools",
+      task: en ? "Call a tool in Arabic" : "استدعاء الأدوات بالعربية",
+      description: en ? "A Gemma 3 fine-tune that searches with grep instead of a vector database." : "ضبطت Gemma 3 للبحث باستخدام grep بدلًا من قاعدة بيانات متجهات.",
+      links: [[en ? "GGUF & adapter" : "ملفات GGUF والمحوّل", modelURL(gemmaId)], [en ? "Method" : "الطريقة", "/blog/posts/nlp/gemma_tool_calling.html"]],
+      downloads: stats.models?.[gemmaId],
+      snippet: {
+        title: en ? "Load the adapter with llama.cpp" : "شغّل المحوّل باستخدام llama.cpp", lang: "Bash",
+        code: `hf download ${gemmaId} --include '*.gguf' --local-dir gemma-ar
+llama-cli -m gemma-ar/gemma-3-1b-it.Q4_K_M.gguf \\
+  --lora gemma-ar/gemma3_ar_toolcall_lora.gguf`,
+      },
+    },
+    {
+      name: "HyperRun",
+      task: en ? "Search documentation" : "البحث في التوثيق",
+      description: en ? "A self-hosted question box for documentation sites, with ColGrep for code search." : "أداة تستضيفها على خادمك للإجابة عن أسئلة زوّار موقع التوثيق، وتستخدم ColGrep للبحث في الكود.",
+      links: [[source, hyperrun], [en ? "Walkthrough" : "الشرح", "/blog/posts/nlp/embedding_world/hyperrun.html"]],
+      stars: stats.repos?.hyperrun,
+      snippet: { title: en ? "Set up HyperRun" : "إعداد HyperRun", lang: "Bash", code: `git clone ${hyperrun}\ncd hyperrun && uv sync` },
+    },
+    {
+      name: "SEO Otter",
+      task: en ? "Audit a website" : "تدقيق موقع",
+      description: en ? "Inspect search queries and page performance using Google Search Console data." : "راجع عبارات البحث وأداء صفحات موقعك من بيانات Google Search Console.",
+      links: [[source, otter], [en ? "Demo" : "فيديو", `https://www.youtube.com/watch?v=${demo?.id ?? "AMZbVEM1-Ck"}`]],
+      stars: stats.repos?.seo_otter,
+      snippet: { title: en ? "Install SEO Otter" : "تثبيت SEO Otter", lang: "Bash", code: `uv tool install git+${otter}.git\nseootter --help` },
+    },
+    {
+      name: "Kobo Lab",
+      task: en ? "Compare local inference runs" : "مقارنة أداء النماذج محليًا",
+      description: en ? "Compare my results on a Snapdragon laptop and an RTX 5090, then try the public commands." : "قارن قياساتي على لابتوب بمعالج Snapdragon وبطاقة RTX 5090، وجرّب الأوامر المتاحة.",
+      links: [[en ? "Kobo Lab" : "مختبر كوبو", en ? "/en/lab/index.html" : "/lab/index.html"]],
+    },
+    {
+      name: "Arabic font search",
+      task: en ? "Identify Arabic typefaces" : "التعرّف على الخطوط العربية",
+      description: en ? "Match scans from historical Arabic books against 300 fonts with DINOv3 and Qdrant." : "مطابقة صور من كتب عربية قديمة مع ٣٠٠ خط باستخدام DINOv3 وQdrant.",
+      links: [[read, "/blog/posts/nlp/dinvo3-for-arabic-scripts.html"]],
+    },
+    {
+      name: "GPUVec",
+      task: en ? "Compare cloud GPUs" : "مقارنة بطاقات الرسوميات السحابية",
+      description: en ? "Compare GPU rental prices across providers for training and inference." : "مقارنة أسعار استئجار بطاقات الرسوميات من مزوّدين مختلفين للتدريب وتشغيل النماذج.",
+      links: [[read, "/blog/posts/life_style/gpuvec.html"]],
+    },
+  ]
+}
+
+function projectsPage(files: Files, en: boolean) {
+  const stats = readStats()
+  return <div class="field-projects" dir={en ? "ltr" : "rtl"}>
+    <div class="field-project-title">
+      <h1>{en ? "Projects" : "المشاريع"}</h1>
+      <a href="#projects">{en ? "All projects" : "كل المشاريع"} ↓</a>
+    </div>
+    {sakrSpotlight(files, en, stats)}
+    <section class="field-catalogue" id="projects">
+      <h2>{en ? "More models & tools" : "نماذج وأدوات أخرى"}</h2>
+      {catalogue(en, stats).map((p, i) => <div class="field-project">
+        <span class="field-number" dir="ltr">{String(i + 2).padStart(2, "0")}</span>
+        <h3><bdi lang="en">{p.name}</bdi></h3>
+        <div>
+          <strong>{p.task}</strong>
+          <p>{p.description}</p>
+          {!!p.downloads && <small>{short(p.downloads)} {en ? "downloads" : "تنزيلاً"}</small>}
+          {!!p.stars && <small>{p.stars} {en ? "GitHub stars" : "نجمة على GitHub"}</small>}
+        </div>
+        <div class="field-resources">{p.links.map(([label, href]) => <a href={href}>{label} ↗</a>)}</div>
+        {p.snippet && example(p.snippet, en)}
+      </div>)}
+    </section>
+    <section class="field-catalogue">
+      <h2>{en ? "Writing in progress" : "قيد الكتابة"}</h2>
+      {drafts.map(d => <div class="field-draft">
+        <h3>{en ? d.en : d.ar}</h3>
+        <p>{en ? d.enNote : d.arNote}</p>
+      </div>)}
+    </section>
+    <div class="field-resources field-more">
+      <a href="/papers.html">{en ? "Research papers" : "الأوراق البحثية"}</a>
+      <a href={en ? "/en/lab/index.html" : "/lab/index.html"}>{en ? "Kobo Lab" : "مختبر كوبو"}</a>
+      <a href={en ? "/en/digital-art/index.html" : "/digital-art/index.html"}>{en ? "Digital art" : "الفن الرقمي"}</a>
+      <a href={en ? "/publish.html" : "/en/publish.html"} lang={en ? "ar" : "en"}>{en ? "المشاريع بالعربية" : "Projects in English"}</a>
     </div>
   </div>
 }
 
-const terminal = [
-  ["qari-ocr read manuscript.png", "→ Arabic text from a manuscript image · arXiv 2025"],
-  ["sakr generate --device cpu", "→ 50M params · Arabic data on a laptop CPU"],
-  ["zarra embed \"أهلاً بالعالم\"", "→ static Arabic embeddings · 8–30 MB"],
-  ["gemma-ar call_tool \"احجز موعداً غداً\"", "→ Arabic request to tool call, no RAG"],
-  ["hyperrun ask \"how do I deploy?\"", "→ answer from your docs, self-hosted"],
-  ["seo-otter audit kareemai.com", "→ SEO audit from Search Console data"],
-  ["cat lab/llama-3.2-1b-pp512.receipt", "→ 13,716 tok/s prefill on a laptop NPU · 1.92× reported HTP"],
-]
+function homePage(files: Files, en: boolean) {
+  const stats = readStats()
+  const series = readingPath(files, "local-ai", en)
+  const experiment = series?.stories.find(story => story.slug === "blog/snapdragon-x2-npu-hybrid-llm")
+  const projects = en ? "/en/publish.html" : "/publish.html"
+  const lab = en ? "/en/lab/index.html" : "/lab/index.html"
+  const arrow = en ? "→" : "←"
+  const picks = [
+    { title: "QARI-OCR", href: modelURL(qariId), detail: en ? "Read Arabic text from scanned pages and manuscripts." : "تحويل صفحات الكتب والمخطوطات إلى نص عربي." },
+    { title: "Bojji", href: modelURL(bojjiId), detail: en ? "Find similar Arabic sentences using CPU embeddings." : "البحث عن جمل متقاربة في المعنى على المعالج العادي." },
+    { title: "Cohere Transcribe 2", href: lab, detail: en ? "How long does it take to transcribe ten seconds of Arabic?" : "كم يستغرق تفريغ عشر ثوانٍ من الصوت العربي؟" },
+  ]
 
+  return <div class="field-home" dir={en ? "ltr" : "rtl"}>
+    <section class="field-hero">
+      <h1>{en ? <>How small can an<br />Arabic model be?</> : <>ما أصغر نموذج يمكنه<br />توليد نص عربي؟</>}</h1>
+      <img class="field-plate" src="/static/field/arabic.svg" width="1000" height="316" loading="eager" fetchPriority="high"
+        alt={en ? "The word العربية in Ruqaa script between two eight-pointed rosettes" : "العربية بخط الرقعة بين زخرفتين ثمانيّتين"} />
+    </section>
+    <section class="field-strip">
+      <p>{en ? "I’m Kareem, an AI engineer in Egypt. I trained Sakr, a 50-million-parameter model that generates Arabic text on a CPU." : "أنا عبد الكريم الخطيب. درّبت صقر، نموذجًا بـ٥٠ مليون معامل، ليولّد نصوصًا عربية على المعالج العادي من غير كارت شاشة."}</p>
+      <div class="field-actions">
+        <a class="field-action" href={modelURL(sakrId)}>{en ? "Get Sakr" : "نموذج صقر"} <span aria-hidden="true">↗</span></a>
+        <a href={pageURL(sakrArticle)} hrefLang="ar">{en ? <>How I trained it · <bdi lang="ar">عربي</bdi></> : "كيف درّبته؟"} <span aria-hidden="true">{arrow}</span></a>
+      </div>
+    </section>
+    <section class="field-selection" id="projects">
+      <div>
+        <span class="field-label">{en ? "Selected work" : "من أعمالي"}</span>
+        <h2>{en ? "Arabic on your own hardware" : "العربية على جهازك"}</h2>
+      </div>
+      <div>
+        {picks.map(({ title, href, detail }, i) => <a class="field-row" href={href}>
+          <span class="field-number" dir="ltr">{String(i + 1).padStart(2, "0")}</span>
+          <span><bdi lang="en">{title}</bdi><small>{detail}</small></span>
+          <span aria-hidden="true">{href.startsWith("/") ? arrow : "↗"}</span>
+        </a>)}
+        <div class="field-resources">
+          <a href={projects}>{en ? "All projects" : "كل المشاريع"} {arrow}</a>
+          <a href={`${projects}#sakr`}>{en ? "Try Sakr" : "جرّب صقر"} {arrow}</a>
+          <a href={en ? "/en/digital-art/index.html" : "/digital-art/index.html"}>{en ? "Digital art" : "الفن الرقمي"} {arrow}</a>
+        </div>
+      </div>
+    </section>
+    {experiment && <section class="field-experiment">
+      <div>
+        <span class="field-label">{en ? "From the notebook" : "سلسلة تجارب"}</span>
+        <h2>{en ? "One model, two processors. Why share the weights?" : "كيف تستفيد من معالجين ونسخة واحدة من النموذج؟"}</h2>
+        <p>{en ? "My laptop reads the prompt on the NPU and writes the answer on the CPU. Here’s how I got both to use the same copy of the model." : "أقرأ السؤال على المعالج العصبي وأولّد الإجابة على المعالج المركزي. هذه تجاربي على لابتوب لينكس."}</p>
+        <a class="field-action" href={pageURL(String(experiment.slug))} hrefLang="en">{en ? "Read the experiment" : "اقرأ التجربة بالإنجليزية"} <span aria-hidden="true">{arrow}</span></a>
+      </div>
+      <img class="field-plate" src="/static/field/die.webp" width="1260" height="793" loading="lazy" alt="" />
+    </section>}
+    {series && <SeriesFeature path={series} />}
+    <section class="field-selection">
+      <div>
+        <span class="field-label">{en ? "Research" : "أبحاث"}</span>
+        <h2>{en ? "Selected papers" : "أوراق مختارة"}</h2>
+        <div class="field-resources">
+          <a href="/papers.html">{en ? "All research" : "كل الأبحاث"}</a>
+          <a href={scholar}>Google Scholar ↗</a>
+        </div>
+      </div>
+      <div>
+        {allPapers.filter(p => p.selected).map(p => <a class="field-row" href={p.link}>
+          <span class="field-number" dir="ltr">{p.year}</span>
+          <span lang="en" dir="ltr">{p.title}<small>{p.venue}</small></span>
+          <span aria-hidden="true">↗</span>
+        </a>)}
+        <div class="field-resources">{contribution(en)}</div>
+      </div>
+    </section>
+    <div class="field-evidence">
+      {!!stats.hfDownloads && <a href="https://huggingface.co/Abdelkareem"><b dir="ltr">{short(stats.hfDownloads)}</b> {en ? "model & dataset downloads" : "تنزيل للنماذج والبيانات"}</a>}
+      <a href="/papers.html"><b>{allPapers.length}</b> {en ? "research papers" : "أوراق بحثية"}</a>
+      {!!stats.hfModelCount && <a href="https://huggingface.co/models?author=Abdelkareem"><b>{stats.hfModelCount}</b> {en ? "models on Hugging Face" : "نموذجًا على Hugging Face"}</a>}
+    </div>
+  </div>
+}
 
 // Career journey, oldest first. `metrics` count up when the stop scrolls into view.
 const stopIcons: Record<string, string> = {
@@ -171,21 +409,8 @@ const journeySection = (en: boolean) => (
 export default (() => {
   const Home: QuartzComponent = ({ fileData, allFiles }) => {
     const slug = String(fileData.slug)
-    const s = readStats()
-    if (slug === "publish") {
-      const en = String(fileData.frontmatter?.lang ?? "ar").startsWith("en")
-      const t = labels(en)
-      return <div class="home projects-page" dir={en ? "ltr" : "rtl"}>
-        <p class="projects-intro">{en ? "Things I built or helped build, with links to the write-ups. Most are open source." : "مشاريع بنيتها أو شاركت في بنائها، ومعها روابط لما كتبته عنها. أغلبها مفتوح المصدر."}</p>
-        <div class="projects-grid">{projects.map(p => projectCard(p, en, s))}</div>
-        <p class="journey-more"><a href={en ? "/en/lab/index.html" : "/lab/index.html"}>{en ? "Explore Kobo Lab" : "تصفّح مختبر كوبو"}</a> · <a href={en ? "/en/digital-art/index.html" : "/digital-art/index.html"}>{en ? "Explore Digital Art" : "تصفّح معرض الفن الرقمي"}</a></p>
-        <h2 class="home-label">{t.drafts}</h2>
-        <div class="projects-grid">{drafts.map(d => <div class="pcard pcard-draft">
-          <div class="pcard-icon">{svg(icons.pen)}</div>
-          <div class="pcard-body"><h3>{en ? d.en : d.ar}</h3><p>{en ? d.enNote : d.arNote}</p><span class="pstat">{t.draft}</span></div>
-        </div>)}</div>
-      </div>
-    }
+    if (slug === "index" || slug === "en/index") return homePage(allFiles, slug === "en/index")
+    if (slug === "publish" || slug === "en/publish") return projectsPage(allFiles, slug === "en/publish")
     if (slug === "about" || slug === "en/about") {
       const en = slug === "en/about"
       return <div class="home about-page" dir={en ? "ltr" : "rtl"}>
@@ -201,12 +426,12 @@ export default (() => {
         <ul class="research-stats">
           <li><b>{allPapers.length}</b>{en ? "papers" : "أوراق بحثية"}</li>
           <li><b>{cites}</b>{en ? "citations" : "استشهاداً"}</li>
-          <li><b dir="ltr">NeurIPS · Nature · IEEE</b>{en ? "selected venues" : "من أماكن النشر"}</li>
+          <li><b dir="ltr">Scientific Reports · IEEE Access</b>{en ? "selected journals" : "من المجلات العلمية"}</li>
         </ul>
         {research.map(group => <section class="paper-group">
           <h2 class="home-label">{en ? group.en : group.ar}</h2>
           <div class="paper-list">{group.papers.map(p => <a class="paper-card" href={p.link}>
-            <span class="pcard-icon">{svg(stopIcons[group.icon] ?? icons[group.icon])}</span>
+            <span class="pcard-icon">{svg(group.icon === "ocr" ? ocrIcon : stopIcons[group.icon])}</span>
             <span class="paper-body">
               <span class="paper-meta" dir="ltr"><span class="paper-venue">{p.venue}</span><span>{p.year}</span>{p.cites ? <span>{p.cites} {en ? "citations" : "استشهاد"}</span> : null}</span>
               <span class="paper-title" dir="ltr" lang="en">{p.title}</span>
@@ -214,103 +439,56 @@ export default (() => {
             </span>
           </a>)}</div>
         </section>)}
+        <section class="paper-group">
+          <h2 class="home-label">{en ? "Benchmark contribution" : "مساهمة في تقييم النماذج"}</h2>
+          <p>{contribution(en)}</p>
+        </section>
       </div>
     }
-    if (slug !== "index" && slug !== "en/index") return null
-    const en = slug === "en/index"
-    const t = labels(en)
-    return <div class="home" dir={en ? "ltr" : "rtl"}>
-      <section class="hero">
-        <div class="hero-text">
-          {(() => {
-            // Announcement: the newest article (English homepage: newest English article).
-            const latest = allFiles.filter(f => f.frontmatter?.publish === true && f.frontmatter?.section === "blog" && f.frontmatter?.date && (!en || String(f.frontmatter?.lang ?? "").startsWith("en")))
-              .sort((a, b) => String(b.frontmatter?.date).localeCompare(String(a.frontmatter?.date)))[0]
-            return latest ? <a class="announce" href={`/${latest.slug}.html`}><span class="announce-tag">{en ? "New" : "جديد"}</span><span class="announce-text" dir="auto">{latest.frontmatter?.title}</span><span class="announce-arrow" aria-hidden="true">{en ? "→" : "←"}</span></a> : null
-          })()}
-          <img class="hero-portrait" src="/static/avatar.webp" alt="" width="56" height="64" />
-          <h1>{en ? "Abdelkareem Elkhateb" : "عبدالكريم الخطيب"}</h1>
-          <p class="hero-line">{t.line}</p>
-          <p class="hero-actions">
-            <a class="btn btn-primary" href="#projects">{t.projects}</a>
-            <a class="btn" href={t.writingHref}>{t.writing}</a>
-            <a class="btn" href="mailto:kareem01095134688@gmail.com">{t.contact}</a>
-          </p>
-          <ul class="hero-chips">
-            {s.hfDownloads ? <li><b>{short(s.hfDownloads)}</b> {t.downloads}</li> : null}
-            <li><b>{allPapers.length}</b> {t.papers}</li>
-            {s.hfModelCount ? <li><b>{s.hfModelCount}</b> {t.models}</li> : null}
-          </ul>
-        </div>
-        <figure class="term" dir="ltr" aria-label={en ? "What my projects do" : "ماذا تفعل مشاريعي"}>
-          <figcaption><span class="term-dot" />kareem@ai <span>~/projects</span></figcaption>
-          <ol class="term-lines">{terminal.map(([cmd, out]) => <li><code class="cmd">{cmd}</code><code class="out">{out}</code></li>)}</ol>
-        </figure>
-      </section>
-
-      <section class="projects-grid-wrap" id="projects">
-        <h2 class="home-label">{t.projectsTitle}</h2>
-        <div class="projects-grid">{projects.filter(p => !p.extra).map(p => projectCard(p, en, s))}</div>
-        <p class="journey-more"><a href="/publish.html">{t.allProjects}</a> · <a href={en ? "/en/lab/index.html" : "/lab/index.html"}>{en ? "Kobo Lab" : "مختبر كوبو"}</a> · <a href={en ? "/en/digital-art/index.html" : "/digital-art/index.html"}>{en ? "Digital Art" : "فن رقمي"}</a></p>
-      </section>
-
-      {journeySection(en)}
-    </div>
+    return null
   }
 
-  // One delegated handler copies any snippet with a [data-copy] button.
+  // Project examples and Lab recipes share the same clipboard behavior.
   const copyScript = `(() => {
     if (window.kareemCopyReady) return; window.kareemCopyReady = true;
-    document.addEventListener('click', async (event) => {
-      const button = event.target instanceof Element ? event.target.closest('[data-copy]') : null;
-      if (!button) return;
-      const code = button.closest('.codebox, figure, pre')?.querySelector('code');
+    const samples = document.querySelector('.sakr-samples');
+    if (samples) {
+      const choices = samples.querySelectorAll('.sakr-choices button');
+      const prompt = samples.querySelector('code bdi');
+      const copy = samples.querySelector('[data-copy]');
+      choices.forEach(choice => choice.addEventListener('click', () => {
+        choices.forEach(other => {
+          other.setAttribute('aria-pressed', String(other === choice));
+          document.getElementById(other.getAttribute('aria-controls')).hidden = other !== choice;
+        });
+        prompt.textContent = choice.textContent;
+        copy.textContent = copy.dataset.label;
+        copy.classList.remove('copied');
+      }));
+    }
+    document.querySelectorAll('[data-copy]').forEach(button => {
+      const code = button.closest('.field-example, .codebox, figure, pre')?.querySelector('code');
       if (!code) return;
-      const text = code.innerText.replace(/\\n$/, '');
-      let ok = false;
-      try { await navigator.clipboard.writeText(text); ok = true; } catch {}
-      if (!ok) { const area = document.createElement('textarea'); area.value = text; area.style.cssText = 'position:fixed;opacity:0'; document.body.append(area); area.select(); try { ok = document.execCommand('copy'); } catch {} area.remove(); }
-      if (!ok) return;
-      const label = button.textContent; button.textContent = document.documentElement.lang.startsWith('ar') ? 'تم النسخ ✓' : 'Copied ✓'; button.classList.add('copied');
-      setTimeout(() => { button.textContent = label; button.classList.remove('copied'); }, 1600);
+      const ar = document.documentElement.lang.startsWith('ar');
+      button.dataset.label = button.textContent;
+      let timer;
+      button.addEventListener('click', async () => {
+        const text = code.textContent.replace(/\\n$/, '');
+        let ok = false;
+        try { await navigator.clipboard.writeText(text); ok = true; } catch {
+          window.getSelection().selectAllChildren(code);
+          try { ok = document.execCommand('copy'); } catch {}
+          if (ok) window.getSelection().removeAllRanges();
+        }
+        if (code.textContent.replace(/\\n$/, '') !== text) return;
+        clearTimeout(timer);
+        button.textContent = ok ? (ar ? 'تم النسخ' : 'Copied') : (ar ? 'تم التحديد، انسخ يدويًا' : 'Selected — copy manually');
+        button.classList.toggle('copied', ok);
+        timer = setTimeout(() => { button.textContent = button.dataset.label; button.classList.remove('copied'); }, 2000);
+      });
     });
   })();`
-  // Types the terminal one line at a time while it is visible; static for reduced motion.
   Home.afterDOMLoaded = copyScript + `(() => {
-    const start = () => {
-      const term = document.querySelector('.term');
-      if (!term || term.dataset.ready) return;
-      term.dataset.ready = '1';
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const items = [...term.querySelectorAll('.term-lines li')];
-      const texts = items.map(li => [...li.querySelectorAll('code')].map(c => c.textContent));
-      let visible = true, timer;
-      const sleep = ms => new Promise(r => { timer = setTimeout(r, ms); });
-      const type = async (el, text, speed) => { el.textContent = ''; for (const ch of text) { if (!document.contains(el)) return; el.textContent += ch; await sleep(speed); } };
-      const loop = async () => {
-        term.classList.add('typing');
-        while (document.contains(term)) {
-          items.forEach(li => { li.hidden = true; li.classList.remove('done'); });
-          for (let i = 0; i < items.length; i++) {
-            while (!visible) await sleep(400);
-            const li = items[i], [cmd, out] = li.querySelectorAll('code');
-            li.hidden = false; out.textContent = '';
-            await type(cmd, texts[i][0], 28);
-            await sleep(220);
-            out.textContent = texts[i][1]; li.classList.add('done');
-            await sleep(500);
-          }
-          await sleep(3500);
-        }
-      };
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting && !document.hidden; }).observe(term);
-      document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
-      loop();
-    };
-    document.addEventListener('nav', start);
-    start();
-  })();
-  ;(() => {
     // Journey: cards slide in, the road fills as you scroll, metrics count when visible.
     const start = () => {
       const road = document.querySelector('.journey-road');

@@ -1,6 +1,6 @@
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
 import { PageTypeDispatcher } from "./quartz/plugins/pageTypes/dispatcher"
-import Navigation, { Social } from "./quartz/components/KareemNavigation"
+import Navigation from "./quartz/components/KareemNavigation"
 import Listing from "./quartz/components/KareemListing"
 import Contents, { SideContents, RecentSide } from "./quartz/components/KareemContents"
 import Tags, { tagLabel } from "./quartz/components/KareemTags"
@@ -26,22 +26,30 @@ for (const entry of config.plugins.pageTypes ?? []) if (entry.layout === "tag") 
 }
 const folderPage = config.plugins.pageTypes?.find(entry => entry.layout === "folder")
 const contentPage = config.plugins.pageTypes?.find(entry => entry.layout === "content")
+// These pages are composed from site data, not a second Markdown introduction.
+const isHub = (slug: string) => /^(?:en\/)?(?:index|publish)$/.test(slug) || slug === "blog/feed" || isLabHub(slug)
+if (contentPage) {
+  const body = contentPage.body
+  contentPage.body = options => {
+    const content = body(options)
+    return Object.assign(((props) => isHub(String(props.fileData.slug)) ? null : content(props)) as QuartzComponent, content)
+  }
+}
 if (folderPage && contentPage) {
   const folderBody = folderPage.body
   folderPage.body = options => {
     const folder = folderBody(options)
     const content = contentPage.body(undefined)
-    // en/index is the English homepage (hero + publications), not a folder listing.
-    return Object.assign(((props) => isDigitalArtGallery(String(props.fileData.slug)) || isLabHub(String(props.fileData.slug)) || props.fileData.slug === "en/index"
+    // Curated indexes supply their own links instead of the automatic folder tree.
+    return Object.assign(((props) => isDigitalArtGallery(String(props.fileData.slug)) || isHub(String(props.fileData.slug)) || props.fileData.frontmatter?.listing
       ? content(props) : folder(props)) as QuartzComponent, folder)
   }
 }
 const navigation = Navigation()
-const social = Social()
 navigation.afterDOMLoaded = `(() => {
   const system = matchMedia("(prefers-color-scheme: dark)");
   window.kareemApplyTheme = () => {
-    const mode = localStorage.getItem("theme") ?? "auto";
+    const mode = localStorage.getItem("theme") ?? "light";
     const theme = mode === "auto" ? (system.matches ? "dark" : "light") : mode;
     document.documentElement.setAttribute("saved-theme", theme);
     document.body.classList.remove("theme-light", "theme-dark");
@@ -54,12 +62,18 @@ navigation.afterDOMLoaded = `(() => {
   window.kareemApplyTheme();
   if (window.kareemHeaderReady) return;
   window.kareemHeaderReady = true;
+  for (const explorer of document.querySelectorAll(".explorer")) {
+    explorer.classList.add("collapsed");
+    explorer.setAttribute("aria-expanded", "false");
+    const button = explorer.querySelector(".mobile-explorer");
+    button?.classList.remove("hide-until-loaded");
+    button?.setAttribute("aria-expanded", "false");
+  }
   document.addEventListener("nav", () => window.kareemApplyTheme());
-  system.addEventListener("change", () => { if (!localStorage.getItem("theme")) window.kareemApplyTheme(); });
+  system.addEventListener("change", () => { if (localStorage.getItem("theme") === "auto") window.kareemApplyTheme(); });
   document.addEventListener("click", event => {
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest("button.darkmode")) {
-      // Every click flips what is on screen. Until a visitor chooses, the site follows the system ("auto").
       const shown = document.documentElement.getAttribute("saved-theme") === "dark" ? "dark" : "light";
       localStorage.setItem("theme", shown === "dark" ? "light" : "dark");
       window.kareemApplyTheme();
@@ -71,6 +85,7 @@ navigation.afterDOMLoaded = `(() => {
       explorer.setAttribute("aria-expanded", String(!closed));
       toggle.setAttribute("aria-expanded", String(!closed));
       document.documentElement.classList.toggle("mobile-no-scroll", !closed);
+      if (!closed) document.dispatchEvent(new CustomEvent("explorer-open", { detail: { url: document.body.dataset.slug } }));
     }
   });
   document.addEventListener("keydown", event => {
@@ -96,7 +111,16 @@ const uiWrappers = new Map<QuartzComponent, QuartzComponent>()
 function adaptUI(component: QuartzComponent): QuartzComponent {
   if (uiWrappers.has(component)) return uiWrappers.get(component)!
   const earlyScripts = Array.isArray(component.beforeDOMLoaded) ? component.beforeDOMLoaded : component.beforeDOMLoaded ? [component.beforeDOMLoaded] : []
-  component.beforeDOMLoaded = earlyScripts.map(script => script.replace(/for\(let e of document\.getElementsByClassName\("darkmode"\)\)e\.addEventListener\("click",n\),window\.addCleanup\(\(\)=>e\.removeEventListener\("click",n\)\);/g, ""))
+  // The toolbar bundles Quartz's system-theme listener. Only the site's toggle
+  // owns the saved preference; set it before first paint on every route.
+  component.beforeDOMLoaded = earlyScripts.map(script =>
+    script.includes("saved-theme") && script.includes("prefers-color-scheme")
+      ? `(() => {
+          const mode = localStorage.getItem("theme") ?? "light";
+          const dark = mode === "dark" || (mode === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.setAttribute("saved-theme", dark ? "dark" : "light");
+        })();`
+      : script)
   const scripts = Array.isArray(component.afterDOMLoaded) ? component.afterDOMLoaded : component.afterDOMLoaded ? [component.afterDOMLoaded] : []
   component.afterDOMLoaded = scripts.map(original => {
     if (original.includes("[Graph]")) {
@@ -120,9 +144,21 @@ function adaptUI(component: QuartzComponent): QuartzComponent {
       }
       return graphScript + `;(() => { const enhance = () => { for (const panel of document.querySelectorAll('.global-graph-container')) { if (!panel.querySelector('canvas') || panel.querySelector('.graph-help')) continue; const help = document.createElement('div'); help.className = 'graph-help'; help.innerHTML = '<strong>استكشف الملاحظات</strong><span>اسحب للتحريك · مرّر للتكبير · اضغط على ملاحظة لفتحها</span>'; const close = document.createElement('button'); close.className = 'graph-close'; close.type = 'button'; close.setAttribute('aria-label', 'إغلاق خريطة الروابط'); close.textContent = '×'; close.addEventListener('click', () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))); panel.append(help, close); } }; enhance(); new MutationObserver(enhance).observe(document.body, { childList: true, subtree: true }); document.addEventListener('nav', enhance); })();`
     }
-    if (original.includes("[Explorer]") || original.includes("[Graph]")) return original.replaceAll("await fetchData", "await fetchNavigationData")
-      .replace('l.addEventListener("click",o),s.push(()=>l.removeEventListener("click",o))', "")
-      .replace('n.checkVisibility&&n.checkVisibility()&&(t.classList.add("collapsed")', 'n.checkVisibility&&n.checkVisibility()&&t.getAttribute("aria-expanded")!=="true"&&(t.classList.add("collapsed")')
+    if (original.includes("[Explorer]")) {
+      // The drawer starts closed on both desktop and mobile. Don't fetch the
+      // navigation index or build the tree until the reader opens it.
+      const startup = 'document.addEventListener("nav",L);document.addEventListener("render",L);'
+      if (!original.includes(startup)) throw new Error("Explorer plugin changed; review drawer initialization")
+      return original.replaceAll("await fetchData", "await fetchNavigationData")
+        .replace('l.addEventListener("click",o),s.push(()=>l.removeEventListener("click",o))', "")
+        .replace('n.checkVisibility&&n.checkVisibility()&&(t.classList.add("collapsed")', 'n.checkVisibility&&n.checkVisibility()&&t.getAttribute("aria-expanded")!=="true"&&(t.classList.add("collapsed")')
+        .replace(startup, `document.addEventListener("explorer-open", async event => {
+          const tree = document.querySelector(".explorer-ul");
+          if (!tree || tree.hasAttribute("aria-busy") || tree.querySelector("a")) return;
+          tree.setAttribute("aria-busy", "true");
+          try { await L(event) } finally { tree.removeAttribute("aria-busy") }
+        });`)
+    }
     // Flex groups copy their children's scripts when the layout is constructed.
     if (!original.includes('async function Mn(){Ai(),await Ti(),await wi(),Li()}')) return original
     const replacements = [
@@ -135,7 +171,14 @@ function adaptUI(component: QuartzComponent): QuartzComponent {
       // Arabic on Arabic pages, the plugin's English on English pages.
       ] as const).map(([en, ar]) => [en, `(document.documentElement.lang.startsWith("ar")?${ar}:${en})`]),
     ]
-    let script = original
+    // The pinned plugin bundles FlexSearch and an unused Preact runtime before
+    // its browser UI. Keep the UI synchronous (especially focus on mobile).
+    const uiStart = original.indexOf('function _i(){return typeof document>"u"?"":document.body?.dataset?.basepath??""}')
+    if (uiStart < 0 || !original.startsWith("var Rn=Object.create;") ||
+        !original.includes("le=new ln.Document(")) {
+      throw new Error("Search plugin changed; review the deferred engine boundary")
+    }
+    let script = original.slice(uiStart).replace("le=new ln.Document(", "le,createIndex=ln=>new ln.Document(")
     for (const [before, after] of replacements) {
       if (!script.includes(before) && before.includes("=")) throw new Error(`Search plugin changed; review site adaptation: ${before}`)
       script = script.replaceAll(before, after)
@@ -143,7 +186,15 @@ function adaptUI(component: QuartzComponent): QuartzComponent {
     // Indexing is shared by clicks and keystrokes, including slow first searches.
     const initialization = "var Rt=!1;async function Ti(){Rt||(Z=await bi(),await ki(),Rt=!0)}"
     if (!script.includes(initialization)) throw new Error("Search plugin changed; review deferred indexing")
-    script = script.replace(initialization, "var Rt=!1,siteSearchReady;function Ti(){return siteSearchReady??=(async()=>{Z=await bi();await ki();Rt=!0})().catch(e=>{siteSearchReady=undefined;throw e})}")
+    script = script.replace(initialization, `var Rt=false,siteSearchReady;
+      function Ti(){
+        return siteSearchReady ??= Promise.all([bi(), import("flexsearch")]).then(async ([data, engine]) => {
+          Z = data;
+          le = createIndex(engine);
+          await ki();
+          Rt = true;
+        }).catch(e => { siteSearchReady = undefined; throw e })
+      }`)
     return script
   })
   let adapted = component
@@ -153,8 +204,16 @@ function adaptUI(component: QuartzComponent): QuartzComponent {
   if (component.name === "ArticleTitle") {
     adapted = Object.assign(((props) => {
       const slug = String(props.fileData.slug)
-      if (slug === "index" || slug === "en/index") return null // the hero has the page's only <h1>
-      return slug.startsWith("tags/") ? h("h1", { class: "article-title", dir: "rtl" }, tagLabel(slug.slice(5))) : component(props)
+      if (isHub(slug)) return null
+      if (slug.startsWith("tags/")) return h("h1", { class: "article-title", dir: "rtl" }, tagLabel(slug.slice(5)))
+      // Keep numeric ranges and their units in reading order inside Arabic headlines.
+      const title = props.fileData.frontmatter?.title
+      if (title && /\p{Script=Arabic}/u.test(title)) {
+        const parts = title.split(/(\d+(?:\.\d+)?[×%]?[-–]\d+(?:\.\d+)?[×%]?)/)
+        if (parts.length > 1) return h("h1", { class: "article-title", dir: "rtl" },
+          parts.map((part, i) => i % 2 ? h("bdi", { dir: "ltr" }, part) : part))
+      }
+      return component(props)
     }) as QuartzComponent, component)
   }
   if (component.name === "Footer") {
@@ -164,6 +223,11 @@ function adaptUI(component: QuartzComponent): QuartzComponent {
       const en = String(props.fileData.frontmatter?.lang ?? "ar").startsWith("en")
       const links: [string, string][] = [[en ? "Email" : "البريد", "mailto:kareem01095134688@gmail.com"], ["LinkedIn", "https://www.linkedin.com/in/abdelkareem-elkhateb-202b6b377/"], ["GitHub", "https://github.com/abdelkareemkobo"], ["Google Scholar", "https://scholar.google.com/citations?user=lF1wxvcAAAAJ"], ["YouTube", "https://www.youtube.com/@abdelkareemai"], ["RSS", "/index.xml"]]
       return cloneElement(footer, { dir: en ? "ltr" : "rtl", class: "kareem-footer" }, [
+        h("ul", { class: "footer-links" }, [
+          [en ? "Short notes" : "ملاحظات قصيرة", en ? "/til/index.html#en" : "/til/index.html"],
+          [en ? "Research" : "الأبحاث", "/papers.html"],
+          [en ? "Digital art" : "الفن الرقمي", en ? "/en/digital-art/index.html" : "/digital-art/index.html"],
+        ].map(([label, href]) => h("li", null, h("a", { href }, label)))),
         h("p", { class: "footer-name" }, en ? "Abdelkareem Elkhateb — AI engineer & Arabic NLP researcher" : "عبدالكريم الخطيب — مهندس ذكاء اصطناعي وباحث في معالجة اللغة العربية"),
         h("ul", { class: "footer-links" }, links.map(([label, href]) => h("li", null, h("a", { href }, label)))),
         en
@@ -194,12 +258,6 @@ function adaptUI(component: QuartzComponent): QuartzComponent {
       return cloneElement(explorer, { "data-data-fns": JSON.stringify({ ...JSON.parse(fns), mapFn: englishMap }) })
     }) as QuartzComponent, component)
   }
-  if (component.name === "PageTitle") {
-    adapted = Object.assign(((props) => {
-      const en = String(props.fileData.frontmatter?.lang ?? "ar").startsWith("en")
-      return en ? h("h2", { class: "page-title", dir: "ltr" }, h("a", { href: "/en/index.html" }, "Abdelkareem Elkhateb")) : component(props)
-    }) as QuartzComponent, component)
-  }
   if (component.name === "Backlinks") {
     adapted = Object.assign(((props) => {
       const links = component(props)
@@ -220,18 +278,21 @@ function adaptUI(component: QuartzComponent): QuartzComponent {
 for (const slots of [layout.defaults, ...Object.values(layout.byPageType)]) {
   if (slots.footer) slots.footer = adaptUI(slots.footer)
   for (const position of ["left", "right", "beforeBody", "afterBody", "header"] as const) slots[position] = slots[position]?.map(adaptUI)
-  slots.header = [...(slots.header ?? []), navigation]
-  if (slots.left?.length) slots.left = [slots.left[0], social, ...slots.left.slice(1)]
+  if (slots.left?.length) slots.left = [navigation, ...slots.left.filter(component => component.name !== "PageTitle")]
   slots.right = slots.right?.filter(component => component.name !== "TableOfContents")
   slots.right = [sideContents, recentSide, ...(slots.right ?? []).filter(component => component.name !== "Backlinks")]
-  slots.beforeBody = [...(slots.beforeBody ?? []), contents, home, digitalArt, lab]
-  slots.afterBody = [DigitalArtGallery, LabGallery, listing, articleEnd, backlinkTree, ...(slots.afterBody ?? [])]
+  // Topics are useful for further reading, not a prerequisite to starting a post.
+  const before = slots.beforeBody ?? []
+  const topics = before.filter(component => component.name === "TagList")
+  slots.beforeBody = [...before.filter(component => component.name !== "TagList"), contents, home, digitalArt, lab]
+  slots.afterBody = [DigitalArtGallery, LabGallery, listing, articleEnd, ...topics, backlinkTree, ...(slots.afterBody ?? [])]
   slots.beforeBody = slots.beforeBody?.map(component => {
     if (component.name !== "ContentMetadata") return component
     let wrapped = metadataWrappers.get(component)
     if (!wrapped) {
       // Own date + reading time: one digit style, with a separator between them.
       wrapped = Object.assign(((props) => {
+        if (isHub(String(props.fileData.slug))) return null
         const raw = props.fileData.frontmatter?.date
         if (!raw) return null
         const en = String(props.fileData.frontmatter?.lang ?? "ar").startsWith("en")

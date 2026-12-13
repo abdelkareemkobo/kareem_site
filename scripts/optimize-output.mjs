@@ -2,9 +2,16 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import sharp from 'sharp'
+import { Features, transform } from 'lightningcss'
 import { fromHtml } from 'hast-util-from-html'
 import { toHtml } from 'hast-util-to-html'
 import { visit } from 'unist-util-visit'
+import { fieldCovers } from './field-covers.mjs'
+
+// Compile the page-specific sheets too: older browsers otherwise drop nested rules.
+function minifyCSS(code, filename) {
+  return transform({ filename, code, minify: true, include: Features.Nesting }).code
+}
 
 async function allFiles(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true })
@@ -14,8 +21,17 @@ async function allFiles(dir) {
 export async function optimizeOutput(output) {
   const paths = new Set((await allFiles(output)).map(file => path.relative(output, file).split(path.sep).join('/')))
   const assetVersions = new Map()
-  for (const name of ['index.css', 'prescript.js', 'postscript.js']) {
-    if (paths.has(name)) assetVersions.set(name, createHash('sha256').update(await fs.readFile(path.join(output, name))).digest('hex').slice(0, 16))
+  const inlineStyles = new Map()
+  for (const name of paths) {
+    if (/^(?:index\.css|static\/[^/]+\.css|(?:pre|post)script\.js)$/.test(name)) {
+      const file = path.join(output, name)
+      let bytes = await fs.readFile(file)
+      if (name.startsWith('static/')) {
+        bytes = minifyCSS(bytes, name)
+        await fs.writeFile(file, bytes)
+      }
+      assetVersions.set(name, createHash('sha256').update(bytes).digest('hex').slice(0, 16))
+    }
   }
   const localURL = (ref, file) => {
     try {
@@ -64,6 +80,7 @@ export async function optimizeOutput(output) {
     thumbs.set(relative, result)
     return result
   }
+  const renderCover = fieldCovers(output)
   const cards = new Map()
   async function socialCard(relative) {
     if (cards.has(relative)) return cards.get(relative)
@@ -79,8 +96,10 @@ export async function optimizeOutput(output) {
     cards.set(relative, result)
     return result
   }
-  // A small, correctly typed favicon replaces the old SVG stored in an .ico file.
-  try { await sharp(path.join(output, 'static/favicon.ico')).resize(48, 48).png().toFile(path.join(output, 'static/favicon.png')) } catch {}
+  const mark = 'static/field/star.svg'
+  if (paths.has(mark)) {
+    await sharp(path.join(output, mark)).resize(48, 48).png().toFile(path.join(output, 'static/favicon.png'))
+  }
   const searchFile = path.join(output, 'static/contentIndex.json')
   const search = JSON.parse(await fs.readFile(searchFile, 'utf8'))
   const navigation = {}
@@ -99,10 +118,10 @@ export async function optimizeOutput(output) {
     let hasMath = false
     let hasMermaid = false
     let hasCode = false
-    const thumbNodes = new Set()
-    visit(tree, 'element', (node, _index, parent) => {
+    const og = new Map()
+    visit(tree, 'element', node => {
       const p = node.properties
-      if (node.tagName === 'img' && parent?.tagName === 'a' && Array.isArray(parent.properties.className) && parent.properties.className.includes('note-cover')) thumbNodes.add(node)
+      if (node.tagName === 'meta' && p.property?.startsWith('og:')) og.set(p.property, p)
       for (const key of node.tagName === 'link' ? ['href'] : node.tagName === 'script' ? ['src'] : []) {
         const local = localURL(p[key], file)
         if (local && assetVersions.has(local.relative)) p[key] = `/${local.relative}?v=${assetVersions.get(local.relative)}`
@@ -124,27 +143,34 @@ export async function optimizeOutput(output) {
         if (page === '' || page.endsWith('.html') && paths.has(page)) p.href = '/' + page + local.url.search + local.url.hash
       }
     })
-    if (!hasMath) visit(tree, 'element', node => {
-      if (!Array.isArray(node.children)) return
-      node.children = node.children.filter(child => !(child.type === 'element' && ['link', 'script'].includes(child.tagName) && /katex@/.test(String(child.properties.href ?? child.properties.src ?? ''))))
-    })
-    visit(tree, 'element', node => {
-      if (node.tagName === 'script' && !node.properties.src) for (const child of node.children) if (child.type === 'text' && child.value.includes('clipboard-button')) child.value = child.value.replaceAll('"Copy source"', '"نسخ الكود"')
-      if (!Array.isArray(node.children)) return
-      node.children = node.children.filter(child => {
-        if (child.type !== 'element' || child.tagName !== 'script' || child.properties.src) return true
-        const script = child.children.map(c => c.value ?? '').join('')
-        return !(!hasMermaid && script.includes('mermaid-controls') || !hasCode && script.includes('clipboard-button'))
-      })
+    // Quartz injects plugin styles and scripts even on pages without the feature.
+    visit(tree, 'element', (node, index, parent) => {
+      const { tagName, properties: p } = node
+      if (tagName !== 'link' && tagName !== 'script' && tagName !== 'style') return
+      if (tagName === 'script' && p.type === 'application/ld+json') return
+      const text = node.children[0]
+      const source = text?.type === 'text' ? text.value : ''
+      if ((!hasMath && /katex@/.test(p.href ?? p.src ?? '')) ||
+          (!hasMermaid && source.includes('mermaid-controls')) ||
+          (!hasCode && source.includes('clipboard-button'))) {
+        parent.children.splice(index, 1)
+        return index
+      }
+      if (tagName === 'style' && source) {
+        if (!inlineStyles.has(source)) inlineStyles.set(source, minifyCSS(Buffer.from(source), file).toString())
+        text.value = inlineStyles.get(source)
+      }
+      if (tagName === 'script' && source.includes('clipboard-button')) text.value = source.replaceAll('"Copy source"', '"نسخ الكود"')
+      if ((tagName === 'script' && p.type === 'application/javascript') ||
+          (tagName === 'link' && p.type === 'text/css' && p.rel?.includes('stylesheet'))) delete p.type
     })
     for (const [index, node] of images.entries()) {
       const p = node.properties
       p.decoding ??= 'async'
       p.loading ??= index === 0 ? 'eager' : 'lazy'
-      if (file === 'index.html' && index === 0) p.fetchPriority = 'high'
       const local = localURL(p.src, file)
       if (!local || !paths.has(local.relative)) continue
-      if (thumbNodes.has(node)) {
+      if (p.className?.includes('field-thumb') && !local.relative.endsWith('.svg')) {
         const small = await thumbnail(local.relative)
         if (small) { p.src = '/' + small; p.width = 256; p.height = 192; delete p.srcSet; delete p.sizes; continue }
       }
@@ -155,16 +181,27 @@ export async function optimizeOutput(output) {
       else if (p.height && !p.width && Number(p.height)) p.width = Math.round(Number(p.height) * info.width / info.height)
       if (info.variants.length && !p.srcSet) {
         p.srcSet = [...info.variants.map(v => `/${v.file} ${v.width}w`), ...(info.variants.some(v => v.width === info.width) ? [] : [`${p.src} ${info.width}w`])].join(', ')
-        p.sizes = '(max-width: 800px) calc(100vw - 32px), (max-width: 1200px) calc(100vw - 290px), 750px'
+        p.sizes ??= (p.loading === 'lazy' ? 'auto, ' : '') + '(max-width: 800px) calc(100vw - 32px), (max-width: 1200px) calc(100vw - 290px), 750px'
       }
     }
     // Social previews: a 1200×630 JPEG works on every network (WebP and multi-MB
     // images often show no preview on LinkedIn/WhatsApp).
-    let social
-    visit(tree, 'element', node => { if (node.tagName === 'meta' && node.properties.property === 'og:image') social = node.properties.content })
+    const image = og.get('og:image')
+    const social = image?.content
     const socialFile = social && localURL(social, file)
+    if (image?.dataEdition && !paths.has(socialFile?.relative)) throw new Error(`${file}: missing cover artwork ${social}`)
     if (socialFile && paths.has(socialFile.relative)) {
-      const card = await socialCard(socialFile.relative)
+      let card
+      if (image.dataEdition) {
+        const bytes = await renderCover(socialFile.relative, og.get('og:image:alt').content.trim(), og.get('og:locale').content === 'ar_AR', image.dataEdition)
+        delete image.dataEdition
+        const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 24)
+        card = `assets/og/${hash}-1200x630.jpg`
+        await fs.mkdir(path.join(output, 'assets/og'), { recursive: true })
+        await fs.writeFile(path.join(output, card), bytes)
+      } else {
+        card = await socialCard(socialFile.relative)
+      }
       if (card) {
         const url = `https://kareemai.com/${card}`
         visit(tree, 'element', node => {
@@ -172,12 +209,18 @@ export async function optimizeOutput(output) {
           if (node.tagName === 'meta' && ['og:image', 'og:image:url'].includes(p.property)) p.content = url
           if (node.tagName === 'meta' && p.name === 'twitter:image') p.content = url
           if (node.tagName === 'meta' && p.property === 'og:image:type') p.content = 'image/jpeg'
-          if (node.tagName === 'script' && p.type === 'application/ld+json') for (const child of node.children) if (child.type === 'text') child.value = child.value.replaceAll(social, url)
+          if (node.tagName === 'script' && p.type === 'application/ld+json') for (const child of node.children) if (child.type === 'text') {
+            const schema = JSON.parse(child.value)
+            for (const entry of schema['@graph'] ?? [schema]) {
+              if (entry['@type'] === 'BlogPosting' && entry.image === social) entry.image = url
+            }
+            child.value = JSON.stringify(schema).replaceAll('<', '\\u003c')
+          }
           if (node.tagName === 'head') for (const [key, value] of [['width', 1200], ['height', 630]]) node.children.push({ type: 'element', tagName: 'meta', properties: { property: 'og:image:' + key, content: String(value) }, children: [] })
         })
       }
     }
-    await fs.writeFile(target, toHtml(tree, { allowDangerousHtml: true }))
+    await fs.writeFile(target, toHtml(tree, { allowDangerousHtml: true, collapseEmptyAttributes: true }))
   }
   console.log(`Optimized images and metadata; ${Object.keys(navigation).length} notes in the lightweight navigation index.`)
 }

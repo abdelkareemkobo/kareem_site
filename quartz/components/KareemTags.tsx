@@ -1,4 +1,5 @@
 import { QuartzComponent, QuartzComponentConstructor } from "./types"
+import { coverArt } from "./KareemCover"
 
 const internalTags = new Set(["publish", "note", "projects", "idea_forge", "blogging", "til"])
 const labels: Record<string, string> = { embedding: "نماذج التضمين", nlp: "معالجة اللغة الطبيعية", arabic: "اللغة العربية", qdrant: "Qdrant", sparse: "البحث المتناثر", transformers: "المحوّلات", vector_db: "قواعد البيانات المتجهية", benchmark: "اختبارات الأداء", papers: "أوراق بحثية", architecture: "بنية النماذج", llm: "النماذج اللغوية", "fine-tuning": "الضبط الدقيق", "tool-calling": "استدعاء الأدوات" }
@@ -20,7 +21,9 @@ export default (() => {
       const topics = (note.frontmatter?.tags ?? []).filter(topic => topic && topic !== tag && !internalTags.has(topic)).slice(0, 3)
       const date = String(note.frontmatter?.date ?? "")
       return <article class="note-card" lang={String(note.frontmatter?.lang ?? "ar")} dir={note.frontmatter?.dir === "ltr" ? "ltr" : "rtl"}>
-        <a class="note-cover" href={href} tabIndex={-1} aria-hidden="true">{note.frontmatter?.socialImage ? <img src={String(note.frontmatter.socialImage)} alt="" loading="lazy" decoding="async" /> : <span class="tag-cover-placeholder">{tagLabel(tag)}</span>}</a>
+        <a class="note-cover" href={href} tabIndex={-1} aria-hidden="true">
+          <img class="field-plate field-thumb" src={coverArt(note)} width="128" height="96" alt="" loading="lazy" decoding="async" />
+        </a>
         <div class="note-card-body">{date && <time dateTime={date}>{date}</time>}<h2><a href={href}>{note.frontmatter?.title}</a></h2><p>{String(note.frontmatter?.description ?? note.description ?? "").slice(0, 240)}</p><div class="topic-links">{topics.map(topic => <a href={tagURL(topic)}>{tagLabel(topic)}</a>)}</div></div>
       </article>
     })}</div></section>

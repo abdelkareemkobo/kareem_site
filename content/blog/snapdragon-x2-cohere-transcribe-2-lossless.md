@@ -1,6 +1,8 @@
 ---
 permalink: /blog/snapdragon-x2-cohere-transcribe-2-lossless
 section: blog
+series: local-ai
+seriesStep: 40
 title: "Cohere Transcribe 2.0: 65×–137× Real-Time, Without Losing a Word"
 description: "Universal lossless lessons from profiling Cohere Transcribe 2.0 Nano (450M) and 2B: why naive INT8 clips on a 2,954x outlier, 6 hardware-agnostic speedups that cut RAM in half, and our Snapdragon X2 Elite test bench hitting 65.7x-89.3x real-time with 64/64 + 42/42 exact parity."
 author: kareem
@@ -20,7 +22,10 @@ tags:
 socialImage: cohere-transcribe-2-lossless-cover.webp
 ---
 
-![Cohere Transcribe 2.0 100% lossless speech-to-text cover showing 24-layer encoder activation scales with 2,954x outlier spikes on layers 12-23 crossing the INT8 clip zone](cohere-transcribe-2-lossless-cover.webp)
+<figure class="article-plate">
+  <img class="field-plate" src="/static/field/plates/mic.svg" alt="A studio microphone with a sound wave." width="480" height="360">
+  <figcaption>Cohere Transcribe 2 Nano<br>The median encoder activation scale was 4.35. The largest was 2,954. <a href="cohere-transcribe-2-lossless-cover.webp">View the original chart</a></figcaption>
+</figure>
 
 <p class="post-lang-link"><a href="/blog/snapdragon-x2-cohere-transcribe-2-lossless-ar.html" hreflang="ar" lang="ar" dir="rtl">اقرأ هذا المقال بالعربية</a></p>
 

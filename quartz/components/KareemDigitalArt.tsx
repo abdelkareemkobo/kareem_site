@@ -1,7 +1,5 @@
 import type { ComponentChildren } from "preact"
 import type { QuartzComponent, QuartzComponentConstructor } from "./types"
-// @ts-ignore Quartz bundles .inline.ts files as browser scripts.
-import script from "./scripts/digital-art.inline"
 
 const artwork = "/static/digital-art"
 const pieces = [
@@ -10,6 +8,11 @@ const pieces = [
   { id: "freebuds", image: "freebuds", width: 592, height: 817, en: "Omarchy plugin", ar: "إضافة لـ Omarchy", altEn: "Huawei FreeBuds 7i panel on the Omarchy desktop with battery levels and music controls", altAr: "لوحة سماعات Huawei FreeBuds 7i على سطح مكتب Omarchy تعرض البطارية والتحكم في الموسيقى" },
   { id: "watch-gt4", image: "watch-gt4", width: 429, height: 579, en: "Omarchy plugin", ar: "إضافة لـ Omarchy", altEn: "Huawei Watch GT 4 panel on the Omarchy desktop showing the watch connection and daily activity", altAr: "لوحة ساعة Huawei Watch GT 4 على سطح مكتب Omarchy تعرض حالة الاتصال والنشاط اليومي" },
 ] as const
+
+export function galleryCover(slug: string) {
+  const piece = pieces.find(item => item.id === slug.split("/").at(-1))
+  return `${artwork}/${piece?.image ?? "collection-preview"}.png`
+}
 
 const themes = [
   { id: "tokyo-night", name: "Tokyo Night", colors: ["#1a1b26", "#7aa2f7", "#bb9af7", "#c0caf5"] },
@@ -203,6 +206,6 @@ export default (() => {
       <Simulator en={en} />
     </div>
   }
-  DigitalArt.afterDOMLoaded = script
+  DigitalArt.afterDOMLoaded = `if (document.querySelector("[data-art-demo]")) import("./quartz/components/scripts/digital-art.inline.ts")`
   return DigitalArt
 }) satisfies QuartzComponentConstructor

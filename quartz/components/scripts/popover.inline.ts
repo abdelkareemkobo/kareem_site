@@ -1,6 +1,4 @@
-import { computePosition, flip, inline, shift } from "@floating-ui/dom"
-import { normalizeRelativeURLs } from "../../util/path"
-import { fetchCanonical } from "./util"
+import { fetchCanonical, normalizeRelativeURLs } from "./util"
 
 const p = new DOMParser()
 let activeAnchor: HTMLAnchorElement | null = null
@@ -13,6 +11,22 @@ async function mouseEnterHandler(
   if (link.dataset.noPopover === "true") {
     return
   }
+
+  const targetUrl = new URL(link.href)
+  const hash = decodeURIComponent(targetUrl.hash)
+  targetUrl.hash = ""
+  targetUrl.search = ""
+  const popoverId = `popover-${link.pathname}`
+  const cached = document.getElementById(popoverId)
+  const [positioning, response] = await Promise.all([
+    import("@floating-ui/dom"),
+    cached ? undefined : fetchCanonical(targetUrl),
+  ]).catch((err) => {
+    console.error(err)
+    return [] as const
+  })
+  if (!positioning || activeAnchor !== link) return
+  const { computePosition, flip, inline, shift } = positioning
 
   async function setPosition(popoverElement: HTMLElement) {
     const { x, y } = await computePosition(link, popoverElement, {
@@ -30,7 +44,8 @@ async function mouseEnterHandler(
     setPosition(popoverElement as HTMLElement)
 
     if (hash !== "") {
-      const targetAnchor = `#popover-internal-${hash.slice(1)}`
+      const popoverInner = popoverElement.querySelector<HTMLElement>(".popover-inner")!
+      const targetAnchor = `#popover-internal-${CSS.escape(hash.slice(1))}`
       const heading = popoverInner.querySelector(targetAnchor) as HTMLElement | null
       if (heading) {
         // leave ~12px of buffer when scrolling to a heading
@@ -39,23 +54,10 @@ async function mouseEnterHandler(
     }
   }
 
-  const targetUrl = new URL(link.href)
-  const hash = decodeURIComponent(targetUrl.hash)
-  targetUrl.hash = ""
-  targetUrl.search = ""
-  const popoverId = `popover-${link.pathname}`
-  const prevPopoverElement = document.getElementById(popoverId)
-
-  // dont refetch if there's already a popover
-  if (!!document.getElementById(popoverId)) {
-    showPopover(prevPopoverElement as HTMLElement)
+  if (cached) {
+    showPopover(cached)
     return
   }
-
-  const response = await fetchCanonical(targetUrl).catch((err) => {
-    console.error(err)
-  })
-
   if (!response) return
   const [contentType] = response.headers.get("Content-Type")!.split(";")
   const [contentTypeCategory, typeInfo] = contentType.split("/")
@@ -99,6 +101,14 @@ async function mouseEnterHandler(
       const elts = [...html.getElementsByClassName("popover-hint")]
       if (elts.length === 0) return
 
+      // Preview fragments can contain a recipe or CV on a page without its styles.
+      const sheet = html.head.querySelector<HTMLLinkElement>("link[rel=stylesheet][data-popover-style]")
+      if (sheet && sheet.href.startsWith(location.origin + "/static/field-")) {
+        const name = CSS.escape(sheet.dataset.popoverStyle!)
+        if (!document.head.querySelector(`link[data-popover-style="${name}"]`)) {
+          document.head.appendChild(sheet)
+        }
+      }
       elts.forEach((elt) => popoverInner.appendChild(elt))
   }
 

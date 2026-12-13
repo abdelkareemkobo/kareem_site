@@ -3,6 +3,8 @@ permalink: /en/lab/cohere-transcribe-2-nano
 title: "Cohere Transcribe 2 Nano · Lossless X2 Elite ASR"
 description: "Kobo Lab recipe: Cohere Transcribe 2.0 Nano (450M) and 2B lossless BF16/FP16 on Snapdragon X2 Elite under Omarchy Linux. 8.9x faster Arabic ASR (65.7x RT, 152.6 ms for 10s), 89.3x RT English, 59.0 C DSP, 64/64 + 42/42 exact parity."
 section: lab
+series: local-ai
+seriesStep: 40
 date: 2026-12-08
 lang: en
 dir: ltr

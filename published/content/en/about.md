@@ -10,7 +10,7 @@ comments: false
 toc: false
 publish: true
 seoTitle: About Abdelkareem Elkhateb | Arabic NLP Researcher & AI Engineer
-socialImage: /assets/9a80a90db120ccc59edca0a4.webp
+plate: pen
 ---
 
 <section class="cv">

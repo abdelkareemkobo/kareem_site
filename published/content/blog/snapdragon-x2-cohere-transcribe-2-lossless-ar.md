@@ -1,5 +1,7 @@
 ---
 section: blog
+series: local-ai
+seriesStep: 40
 title: تشغيل Cohere Transcribe 2.0 بسرعة 65×–137× بلا خسارة
 description: >-
   دروس عامة من تحليل أداء Cohere Transcribe 2.0 Nano ‏(450M) و2B: لماذا يفشل
@@ -24,7 +26,10 @@ tags:
 socialImage: /assets/4776684d142498c1d6324d4b.webp
 ---
 
-![غلاف مقال Cohere Transcribe 2.0 لتحويل الصوت بلا خسارة: مقاييس التنشيط في 24 طبقة من المُشفِّر، مع قفزات شاذة تبلغ 2,954× في الطبقات 12–23 تتجاوز منطقة القص في INT8](/assets/4776684d142498c1d6324d4b.webp)
+<figure class="article-plate">
+  <img class="field-plate" src="/static/field/plates/mic.svg" alt="ميكروفون استوديو وموجة صوتية." width="480" height="360">
+  <figcaption><bdi>Cohere Transcribe 2 Nano</bdi><br>بلغ وسيط مقاييس التنشيط في المُشفِّر 4.35، ووصلت أعلى قيمة إلى 2,954. <a href="/assets/4776684d142498c1d6324d4b.webp">شاهد الرسم الأصلي</a></figcaption>
+</figure>
 
 <p class="post-lang-link"><a href="/blog/snapdragon-x2-cohere-transcribe-2-lossless.md" hreflang="en" lang="en" dir="ltr">Read this post in English</a></p>
 

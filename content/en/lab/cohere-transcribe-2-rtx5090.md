@@ -3,6 +3,8 @@ permalink: /en/lab/cohere-transcribe-2-rtx5090
 title: "Cohere Transcribe 2.0 · RTX 5090 + Ryzen 9 9950X"
 description: "Kobo Lab recipe: Cohere Transcribe 2.0 Nano (450M) and 2B verified on RTX 5090 (32 GB) + AMD Ryzen 9 9950X. 551x RT Arabic (18.2 ms) and 742x RT English (13.5 ms) on CUDA Graph, 2,074x RT 8-layer alignment (4.8 ms), and 107x RT on Zen 5 AVX-512 with 64/64 + 42/42 exact parity."
 section: lab
+series: local-ai
+seriesStep: 40
 date: 2026-12-08
 lang: en
 dir: ltr
