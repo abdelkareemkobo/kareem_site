@@ -71,7 +71,7 @@ GPUvec ranks them by price, performance, and specs like vCPUs and storage. The t
 Stay ahead with our weekly newsletter—updates on **NVIDIA GPU pricing**, new providers, and exclusive deals. Get insights to make smarter choices for your projects.  
 
 
-[Subscribe Now](https://open.substack.com/pub/gpuvec/p/coming-soon?r=5h4pn1&utm_campaign=post&utm_medium=web&showWelcomeOnShare=false)  
+[Subscribe Now](https://gpuvec.substack.com/)
 
 ## GPU Benchmarks  
 
