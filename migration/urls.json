@@ -498,6 +498,12 @@
     "force": true
   },
   {
+    "old": "/blog/hexengine-snapdragon-blood",
+    "current": "/blog/hexengine-snapdragon-blood.html",
+    "redirect": true,
+    "force": true
+  },
+  {
     "old": "/blog/posts/courses/havrard-cs197-ai-research-experiences",
     "current": "/blog/posts/courses/havrard-cs197-ai-research-experiences.html",
     "redirect": true,

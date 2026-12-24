@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="280" viewBox="0 0 840 280" role="img" aria-labelledby="title desc" font-family="Arial, Liberation Sans, sans-serif" font-size="20" text-anchor="middle" fill="#94a3b8">
+  <title id="title">Private RAM versus one shared RAM bus</title>
+  <desc id="desc">The old assumption gives a CPU or GPU its own RAM. On Snapdragon, the NPU, CPU and GPU all use the same narrow path to RAM.</desc>
+  <rect width="840" height="280" fill="#14161b"/>
+
+  <g stroke="#94a3b8" stroke-width="2" fill-opacity="0.08">
+    <rect x="78" y="48" width="264" height="76" rx="9"/>
+    <rect x="474" y="48" width="96" height="76" rx="9"/>
+    <rect x="582" y="48" width="96" height="76" rx="9"/>
+    <rect x="690" y="48" width="96" height="76" rx="9"/>
+  </g>
+  <g font-weight="700" font-size="22">
+    <text x="210" y="94">CPU / GPU</text>
+    <text x="522" y="94">NPU</text>
+    <text x="630" y="94">CPU</text>
+    <text x="738" y="94">GPU</text>
+  </g>
+
+  <path d="M201 124h18v52h10l-19 19-19-19h10Z"/>
+  <g fill="#e11d38">
+    <path d="M522 124v6q0 8 10 10l98 20 98-20q10-2 10-10v-6M630 124v36" fill="none" stroke="#e11d38" stroke-width="4"/>
+    <path d="M627 159h6v22h9l-12 14-12-14h9Z"/>
+  </g>
+
+  <text x="210" y="229">Old assumption: <tspan font-weight="700">private RAM</tspan></text>
+  <text x="630" y="229">Snapdragon reality: <tspan font-weight="700">1 shared RAM bus</tspan></text>
+</svg>

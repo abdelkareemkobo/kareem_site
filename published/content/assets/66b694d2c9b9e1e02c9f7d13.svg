@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="280" viewBox="0 0 840 280" role="img" aria-labelledby="title desc" font-family="Arial, Liberation Sans, sans-serif" font-size="20" text-anchor="middle" fill="#94a3b8" color="#94a3b8">
+  <title id="title">Reading DDR once for eight tokens</title>
+  <desc id="desc">HMX produces one token per read of the 8B weights at 31.0 tok/s. Reading the same weights once for eight tokens reaches 140.6 tok/s, a 4.53x speedup.</desc>
+  <rect width="840" height="280" fill="#14161b"/>
+
+  <g id="flow">
+    <path d="M280 76h21v-5l10 7-10 7v-5h-21Z M421 76h21v-5l10 7-10 7v-5h-21Z"/>
+    <rect x="326" y="57" width="80" height="42" rx="9" fill-opacity="0.08" stroke="currentColor" stroke-width="2"/>
+    <text x="366" y="86" font-weight="700" font-size="22">HMX</text>
+    <rect id="token" x="467" y="66" width="16" height="24" rx="4" fill-opacity="0.08" stroke="currentColor" stroke-width="2"/>
+  </g>
+  <text x="265" y="85" text-anchor="end" font-weight="700">Read 8B weights</text>
+  <text x="501" y="85" text-anchor="start">31.0 tok/s</text>
+
+  <g transform="translate(0 124)" fill="#e11d38" color="#e11d38">
+    <text x="265" y="85" text-anchor="end" font-weight="700">Read same weights ONCE</text>
+    <use href="#flow"/>
+    <use href="#token" x="21"/>
+    <use href="#token" x="42"/>
+    <use href="#token" x="63"/>
+    <use href="#token" x="84"/>
+    <use href="#token" x="105"/>
+    <use href="#token" x="126"/>
+    <use href="#token" x="147"/>
+    <text x="648" y="85" text-anchor="start">140.6 tok/s · <tspan font-weight="700">4.53x</tspan></text>
+  </g>
+</svg>
