@@ -2,6 +2,7 @@
   "notes": [
     "about.md",
     "blog/feed.md",
+    "blog/hexengine-snapdragon-blood.md",
     "blog/posts/courses/havrard-cs197-ai-research-experiences.md",
     "blog/posts/ds_and_algo/master_ds.md",
     "blog/posts/dspy/opencode.md",
@@ -105,6 +106,16 @@
     "til/tils/start_youtube_channel_as_ai_developer.md"
   ],
   "attachments": [
+    "assets/2890c8afe643e01f106b126d.mp4",
+    "assets/5f22bc2d5d80c149624b3c2c.svg",
+    "assets/2380eec57f4395b8815b29d1.svg",
+    "assets/fadf489dacd2ce883934fdef.svg",
+    "assets/faa5e3d2e8c9471f5d21dea6.svg",
+    "assets/e776232d8edea1a5e341a90c.svg",
+    "assets/66b694d2c9b9e1e02c9f7d13.svg",
+    "assets/03e7041ce02c15482dae8565.svg",
+    "assets/dfacdaab27c398b5daf9df7f.svg",
+    "assets/d7a2f900267b77724ee89b47.webp",
     "assets/a549e7cebe09955213b3ab9f.webp",
     "assets/b76a68ad8c9b380e3b701f30.webp",
     "assets/1b3c573e7a1a42ae2dceb86d.webp",
@@ -214,6 +225,11 @@
       "note": "blog/feed.md",
       "permalink": "/blog/feed",
       "section": "page"
+    },
+    {
+      "note": "blog/hexengine-snapdragon-blood.md",
+      "permalink": "/blog/hexengine-snapdragon-blood",
+      "section": "blog"
     },
     {
       "note": "blog/posts/courses/havrard-cs197-ai-research-experiences.md",
