@@ -4,11 +4,7 @@ series: local-ai
 seriesStep: 60
 title: Why I Built My Own Inference Engine for Snapdragon
 seoTitle: 'HexEngine: Building a Snapdragon NPU Inference Engine in Blood'
-description: >-
-  I started with llama.cpp and ended up building HexEngine in Pure Blood. Here
-  is how designing around Snapdragon's shared 152 GB/s memory bus unlocked
-  Hexagon HMX batching, Arabic ASR, and standalone Android inference on a stock
-  OnePlus Pad 3.
+description: "How I built HexEngine in Pure Blood around Snapdragon's 152 GB/s memory bus—unlocking Hexagon HMX batching, Arabic ASR, and standalone Android inference."
 author: kareem
 publish: true
 plate: chip

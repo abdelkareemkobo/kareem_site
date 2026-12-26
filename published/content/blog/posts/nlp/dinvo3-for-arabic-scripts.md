@@ -1,11 +1,7 @@
 ---
 section: blog
 title: Using Dinov3 Search to Identify Fonts in Historical Arabic Books
-description: >-
-  Building OCR for historical Arabic manuscripts is hard when you don't know
-  what fonts the text resembles. I built a simple image similarity pipeline
-  using DINOv3 and Qdrant to match page scans against 300 Arabic fonts — and
-  found one font dominates 93% of pages.
+description: "Using DINOv3 and Qdrant image similarity to match historical Arabic manuscript scans against 300 Arabic fonts—finding one font dominates 93% of pages."
 lang: en
 dir: ltr
 author: kareem

@@ -27,7 +27,7 @@ comments: false
 
 1. **Profiling caught a hidden scalar BF16 loop (`653 ms`, 33% of prefill).** A 19-line ARMv8.6 `BFDOT` kernel (`#33837`), 2×2 `i8mm` MoE tiles (`#33872`), and QSA prefix bypass (`#33873`) pushed plain lossless decode past `32 tok/s` (`57.7 tok/s` warm `mtp+ngram`, `64/64` exact).
 2. **Async `CPU ‖ NPU` overlap.** Packing 405 dense `Q8_0` ops into `1.68 GiB` dma-buf on Hexagon v81 HMX lifted `pp214` prefill from `68.7 -> 184.4 tok/s` (`2.68×`) and sped up `768×768` multimodal vision encode `2.54×` (`4,658 -> 1,837 ms`).
-3. **Honest thermal and physics boundaries.** Locking Prime cores to `2.611 GHz` keeps a `33.75 GiB` model repeatable at `61.7 °C` (`4.454 GHz` hit `89.6 °C` and was discarded), against a `47.02 tok/s` DRAM physics ceiling (`142 GB/s`).
+3. **Honest thermal and physics boundaries.** Locking Prime cores to `2.611 GHz` keeps a `33.75 GiB` model repeatable at `61.7 °C` (`4.454 GHz` hit `89.6 °C` and was discarded), against a `47.02 tok/s` one-engine DRAM ceiling (`142 GB/s`). With all engines reading at once, the RAM gives `186.6 GB/s`, which raises the ceiling to about `62 tok/s`.
 
 ## Run this today
 

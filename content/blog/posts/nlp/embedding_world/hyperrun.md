@@ -3,10 +3,7 @@ permalink: "/blog/posts/nlp/embedding_world/hyperrun"
 section: "blog"
 series: "embedding"
 title: 'HyperRun + ColGrep: A Self-Hosted Alternative to RunLLM'
-description: HyperRun is an open-source, self-hosted alternative to RunLLM. Add an
-  AI-powered "Ask AI" chat widget to any docs site using ColGrep semantic code search,
-  Lisette LLM orchestration, and FastHTML. Supports BYOK, multi-provider, and embeds
-  with one line of code.
+description: "HyperRun is a self-hosted RunLLM alternative: add an Ask AI widget to any docs site with ColGrep semantic search, Lisette, FastHTML, and BYOK support."
 lang: en
 dir: ltr
 author: kareem

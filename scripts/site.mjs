@@ -95,12 +95,13 @@ export async function finish(manifest, options = {}) {
   for (const route of urls) if (route.redirect) aliases.push(`${encodeURI(route.old)} ${encodeURI(route.current)} 301!`)
   await fs.writeFile(path.join(output, '_redirects'), aliases.join('\n') + '\n')
   // GitHub Pages has no _redirects support. Carry legacy URLs as instant HTML
-  // redirects, with canonical targets and noindex. Never overwrite the homepage.
+  // redirects with canonical targets (without noindex, so link equity consolidates).
+  // Never overwrite the homepage.
   for (const route of urls.filter(r => r.redirect && r.old.endsWith('.html') && r.old !== '/index.html')) {
     const file = path.join(output, decodeURI(route.old).slice(1))
     const target = encodeURI(route.current)
     const canonical = 'https://kareemai.com' + target
-    const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${canonical}"><meta http-equiv="refresh" content="0;url=${target}"><title>الانتقال إلى الصفحة</title></head><body><a href="${target}">الانتقال إلى الصفحة</a><script>const target=new URL(${JSON.stringify(target)},location.origin);target.search=location.search;target.hash=location.hash;location.replace(target.href)</script></body></html>`
+    const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="canonical" href="${canonical}"><meta http-equiv="refresh" content="0;url=${target}"><title>الانتقال إلى الصفحة</title></head><body><a href="${target}">الانتقال إلى الصفحة</a><script>const target=new URL(${JSON.stringify(target)},location.origin);target.search=location.search;target.hash=location.hash;location.replace(target.href)</script></body></html>`
     await fs.mkdir(path.dirname(file), { recursive: true })
     await fs.writeFile(file, html)
   }

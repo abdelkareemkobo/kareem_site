@@ -106,7 +106,7 @@ for (const route of JSON.parse(await fs.readFile('migration/urls.json', 'utf8'))
   if (route.redirect) assert(redirects.includes(`${encodeURI(route.old)} ${encodeURI(route.current)} 301`), `Missing redirect for ${route.old}`)
   if (route.redirect && route.old.endsWith('.html') && route.old !== '/index.html') {
     const page = await fs.readFile(path.join('public', decodeURI(route.old).slice(1)), 'utf8')
-    assert(page.includes('http-equiv="refresh"') && page.includes('noindex,follow') && page.includes('https://kareemai.com' + encodeURI(route.current)), `Missing GitHub Pages redirect for ${route.old}`)
+    assert(page.includes('http-equiv="refresh"') && !page.includes('noindex') && page.includes('https://kareemai.com' + encodeURI(route.current)), `Missing GitHub Pages redirect for ${route.old}`)
   }
 }
 const home = await fs.readFile('public/index.html', 'utf8')

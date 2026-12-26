@@ -2,9 +2,7 @@
 permalink: "/blog/posts/nlp/embedding_world/index"
 section: "page"
 title: Embedding Models & Vector Search Hub
-description: Deep dives into text embeddings, vector databases, sparse retrieval,
-  and semantic search. A curated collection of articles on building production-ready
-  search systems.
+description: "Deep dives into text embeddings, vector databases, sparse retrieval, and semantic search—a curated guide to production search systems."
 lang: en
 dir: ltr
 comments: false

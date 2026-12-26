@@ -2,9 +2,7 @@
 permalink: "/blog/posts/dspy/opencode"
 section: "blog"
 title: 'OpenCode: Why It''s Different and How to Use It with Python'
-description: Learn how OpenCode works as programmable AI coding infrastructure. Built
-  in TypeScript, controlled with Python — covering agents, skills, PLAN.md, and MLflow
-  integration.
+description: "How OpenCode works as programmable AI coding infrastructure—built in TypeScript and controlled from Python with agents, skills, PLAN.md, and MLflow."
 lang: en
 dir: ltr
 author: kareem

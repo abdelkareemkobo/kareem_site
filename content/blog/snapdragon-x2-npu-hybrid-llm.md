@@ -10,7 +10,7 @@ publish: true
 lang: en
 dir: ltr
 date: 2026-12-03
-modified: 2026-12-05
+modified: 2026-12-11
 tags:
   - ai-inference
   - qualcomm-snapdragon-x2-elite
@@ -26,7 +26,7 @@ socialImage: snapdragon-x2-npu-card.jpg
 
 Running a 26B Mixture-of-Experts model on a thin laptop usually forces a bad trade: either the NPU sits idle while the CPU crawls at `5 tok/s`, or you double your RAM by loading one copy of the weights for the NPU and another for the CPU.
 
-On a unified-memory ARM64 laptop (**Snapdragon X2 Elite**, `48 GB` LPDDR5X at `136 GB/s`, Omarchy Linux), you can break that trade completely. By sharing **one** in-place weight buffer between the Hexagon NPU (for prompt prefill) and the Oryon CPU (for token-by-token decode), we pushed **Inkling 2 Mini** (`26.4B` MoE) from `5.0 tok/s` to **`247.7 tok/s` prefill** and **`22.7–30.5 tok/s` decode** with zero extra RAM and `0 ms` handoff.
+On a unified-memory ARM64 laptop (**Snapdragon X2 Elite**, `48 GB` LPDDR5X at `136 GB/s` for one engine alone, Omarchy Linux), you can break that trade completely. By sharing **one** in-place weight buffer between the Hexagon NPU (for prompt prefill) and the Oryon CPU (for token-by-token decode), we pushed **Inkling 2 Mini** (`26.4B` MoE) from `5.0 tok/s` to **`247.7 tok/s` prefill** and **`22.7–30.5 tok/s` decode** with zero extra RAM and `0 ms` handoff.
 
 <figure class="article-plate">
   <img class="field-plate" src="/static/field/die.webp" alt="Exploded view of a processor package." width="320">
@@ -35,6 +35,12 @@ On a unified-memory ARM64 laptop (**Snapdragon X2 Elite**, `48 GB` LPDDR5X at `1
 
 > [!tip] Dec 5 Update — Newer numbers live in Kobo Lab
 > The story below is the Dec 3 baseline. Follow-up work pushed **Inkling-2-Mini** to **`45.61 tok/s`** ([recipe](/en/lab/inkling-2-mini.html)), **Llama-3.2-1B** prefill to **`13,716 tok/s`** ([recipe](/en/lab/llama-3-2-1b.html)), and **Qwen4-35B-A3B** prefill to **`184.4 tok/s`** ([recipe](/en/lab/qwen4-35b-a3b.html)) — all verified `64/64` exact in [Kobo Lab](/en/lab/index.html).
+
+> [!warning] Dec 11 Correction — Two claims below were wrong
+> - `136 GB/s` is what one engine can read by itself. It is not the RAM limit. With CPU, GPU and NPU reading at once, I measured **`186.6 GB/s`** (about 82% of the `228 GB/s` wire rate).
+> - CPU and NPU together are not always slower. I split one matrix by each engine's speed (NPU 80%, CPU 20%), and each engine read different weights. Together they moved about **`150 GB/s`** and ran `1.2×` faster than the NPU alone.
+> - On a real speech model (the Parakeet 0.6B encoder), the same split ran **`1.30×`** faster, and an 11 s clip gave byte-identical text.
+> - The Dec 3 numbers below stay as measured. Notes marked "Dec 11" explain what changed.
 
 What happens next:
 
@@ -82,7 +88,7 @@ After moving to a **zero-copy hybrid setup** (Hexagon v81 NPU for prefill, and 1
 What stands out from these numbers:
 
 - **Zero extra RAM**: One shared NPU/CPU buffer (`13.9 to 16.35 GiB`), `0 ms` handoff between NPU and CPU, and about `5.5 s` cold load.
-- **Full memory bus saturation**: ARM64 NEON `vdotq_s32` reads Hexagon's `32×32` HTP tiles directly at `135 to 145 GB/s` on a `136 GB/s` LPDDR5X bus.
+- **Full memory bus saturation**: ARM64 NEON `vdotq_s32` reads Hexagon's `32×32` HTP tiles directly at `135 to 145 GB/s` on a `136 GB/s` LPDDR5X bus. *(Dec 11: `136 GB/s` is one engine's limit. All engines together reach `186.6 GB/s`.)*
 - **Upstreamed fixes**: [omacom/omarchy#21464](https://github.com/omacom/omarchy/pull/21464) (NPU udev permissions), [ggml-org/llama.cpp#33604](https://github.com/ggml-org/llama.cpp/pull/33604) (`NVFP4` HMX accuracy fix), and [ggml-org/llama.cpp#33606](https://github.com/ggml-org/llama.cpp/pull/33606) (fused HVX `SiTU`).
 
 ---
@@ -115,7 +121,7 @@ The GPU numbers below come from Unsloth's published Inkling 2 Mini benchmarks, a
 On a unified-memory laptop SoC, prefill and decode hit opposite bottlenecks:
 
 - **Prefill (`n_tokens > 1`) is compute-bound**: Hexagon v81's HMX systolic array reuses each loaded weight tile across hundreds of tokens, hitting **`247.7 tok/s`**. That is **3.9× faster** than 12 Prime Oryon CPU cores (`63.7 tok/s`).
-- **Decode (`n_tokens == 1`) is memory-bandwidth-bound**: Each token reads **`3.63 GB`** of active weights (`2.71 GB` in `Q4_0`, `2.34 GB` in `Q2_K`). 12 Prime Oryon cores (`cpu6` to `cpu17` at `4.45 GHz`) saturate the shared `136 GB/s` bus (`135 to 145 GB/s` measured), beating 8 Hexagon HVX threads by **1.7×** (`22.7` vs `13.5 tok/s`).
+- **Decode (`n_tokens == 1`) is memory-bandwidth-bound**: Each token reads **`3.63 GB`** of active weights (`2.71 GB` in `Q4_0`, `2.34 GB` in `Q2_K`). 12 Prime Oryon cores (`cpu6` to `cpu17` at `4.45 GHz`) saturate the shared `136 GB/s` bus (`135 to 145 GB/s` measured), beating 8 Hexagon HVX threads by **1.7×** (`22.7` vs `13.5 tok/s`). *(Dec 11: this is the one-engine limit. The RAM itself gave `186.6 GB/s` with all engines reading at once.)*
 
 Instead of loading the model twice, my **Unified #2B** path keeps one copy of the weights in one NPU/CPU shared buffer using `32×32` HTP-tiled layout. During `n_tokens == 1`, `llama-context.cpp` routes the graph to `backend_cpu` with a dedicated ~30 MiB allocator, and custom ARM64 NEON `vdotq_s32` kernels (`htp-tiled-cpu.h`) read `Q8_0`, `NVFP4`, `Q4_0`, `Q2_K`, and `F16` tiles directly in place.
 
@@ -146,8 +152,10 @@ Instead of loading the model twice, my **Unified #2B** path keeps one copy of th
 > 1. **Using all 18 cores (`-t 18`)**: Decode dropped from `22.3` down to `7.30 tok/s` because of 3-cluster barrier thrash and slower `3.61 GHz` Perf cores. Pinning `taskset -c 6-17 -t 12` (12 Prime cores, `GGML_OPENMP=OFF`) is much faster.
 > 2. **Caching weights in Oryon FlexCache (`PRFM PLDL1KEEP`)**: `NVFP4` bandwidth dropped from `145.2` to `136.1 GB/s`. `2.7 GB` of weights is 85× larger than the 32 MB L2 FlexCache, so caching weights just evicts activations and KV cache. Streaming (`PLDL1STRM`) won.
 > 3. **ARM64 `ldxr + wfe` barriers**: Wakeup latency (~1.5 µs) across 4,500 barriers per token doubled barrier overhead (`6.1` to `13.0 ms`, dropping decode from `28.8` to `24.6 tok/s`). Hot-spin `yield` won.
-> 4. **Running CPU and NPU concurrently on the same layer (Fiddler style)**: `0.242 ms` (CPU) and `0.314 ms` (NPU) slowed down to `0.492 to 0.573 ms` together because 12 Prime cores already saturate the shared bus.
-> 5. **Speculative decoding on a 128-expert sparse MoE**: Verifying `m` tokens activates `3.6× to 10×` more experts (`13.46` down to `7.7 to 12.9 tok/s`). It does work well on **dense models**: on `Llama-3.2-1B-Q4_0`, Hexagon HMX verified **49 tree nodes in `24.36 ms` (`2,011 tok/s`)**, only `+1.13 ms` more than 32 nodes.
+> 4. **Running CPU and NPU concurrently on the same layer (Fiddler style)**: `0.242 ms` (CPU) and `0.314 ms` (NPU) slowed down to `0.492 to 0.573 ms` together because 12 Prime cores already saturate the shared bus.\
+>    **Update (Dec 11):** A newer test split one `Q8_0` matrix by columns, so each engine read different weights, with 6 CPU cores instead of 12. NPU alone took `0.154 ms`. NPU 80% / CPU 20% took `0.128 ms` (`1.2×`) and moved `147–150 GB/s`, above the NPU's `126.6 GB/s` solo limit. A 70/30 split was worse (`0.142 ms`). Lesson: split work by each engine's speed and give each engine different data. An uneven split with too many CPU threads crowds the bus.
+> 5. **Speculative decoding on a 128-expert sparse MoE**: Verifying `m` tokens activates `3.6× to 10×` more experts (`13.46` down to `7.7 to 12.9 tok/s`). It does work well on **dense models**: on `Llama-3.2-1B-Q4_0`, Hexagon HMX verified **49 tree nodes in `24.36 ms` (`2,011 tok/s`)**, only `+1.13 ms` more than 32 nodes.\
+>    **Update (Dec 5):** Later work overturned this. With an expert budget gate, spec decoding on Inkling 2 Mini reached **`45.61 tok/s`** lossless ([recipe](/en/lab/inkling-2-mini.html)).
 
 ---
 
