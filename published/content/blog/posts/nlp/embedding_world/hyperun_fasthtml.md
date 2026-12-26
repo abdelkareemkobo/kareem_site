@@ -2,12 +2,7 @@
 section: blog
 series: embedding
 title: 'HyperRun Deep Dive: Streaming Chat with FastHTML, HTMX, and SSE'
-description: >-
-  How I built a real-time AI chat widget with zero React, zero WebSockets, and
-  almost zero custom JavaScript. A deep dive into FastHTML's server-rendered
-  approach — SSE streaming, DaisyUI modals with checkbox toggles, OOB swaps,
-  session-based state, and an embed trick that works on any static site with one
-  line of code.
+description: "How I built a real-time AI chat widget with zero React and zero WebSockets using FastHTML, HTMX, SSE streaming, OOB swaps, and a one-line static embed."
 lang: en
 dir: ltr
 author: kareem
